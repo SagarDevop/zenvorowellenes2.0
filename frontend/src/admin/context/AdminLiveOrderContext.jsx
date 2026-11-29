@@ -172,7 +172,7 @@ export const AdminLiveOrderProvider = ({ children }) => {
 
         es.onopen = () => {
           if (!isSubscribed) return;
-          console.log('[AdminLiveContext] 🟢 Live SSE Stream Connected to ASM Shine Backend.');
+          console.log('[AdminLiveContext] 🟢 Live SSE Stream Connected to ZENVORO Backend.');
           setIsLiveConnected(true);
         };
 

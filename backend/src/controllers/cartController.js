@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+﻿const mongoose = require('mongoose');
 const Cart = require('../models/Cart');
 const Product = require('../models/Product');
 
@@ -97,7 +97,7 @@ const buildCartResponse = async (cart) => {
         image: selectedImage,
         inStock: product.inStock !== false,
         category: product.category,
-        brand: product.brand || 'ASM SHINE'
+        brand: product.brand || 'ZENVORO Wellness'
       },
       itemMRP,
       itemTotal,
@@ -447,3 +447,4 @@ module.exports = {
   clearCart,
   syncGuestCart
 };
+

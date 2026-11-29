@@ -15,7 +15,10 @@ import {
   CookingPot,
   Shirt,
   Droplets,
-  X
+  X,
+  Zap,
+  Brain,
+  Moon
 } from 'lucide-react';
 import { useNavigate, useLocation, useParams, useSearchParams, Link } from 'react-router-dom';
 import { useCartWishlist } from '../context/CartWishlistContext';
@@ -34,21 +37,17 @@ import {
 const categoryIconMap = {
   all: Layers,
   'all-products': Layers,
-  'toilet-cleaner': ShieldCheck,
-  'bathroom-tiles': Bath,
-  'glass-colin': SprayCan,
-  'floor-cleaner': Brush,
-  'dish-wash-gel': Utensils,
-  'kitchen-chimney': CookingPot,
-  'laundry-detergent': Shirt,
-  'hand-hygiene': Droplets,
-  toilet_care: ShieldCheck,
-  bathroom_care: Bath,
-  glass_care: SprayCan,
-  floor_care: Brush,
-  dishwash: Utensils,
-  kitchen_care: CookingPot,
-  laundry_care: Shirt
+  inner_power: Zap,
+  brain_focus: Brain,
+  deep_recovery: Moon,
+  trio_ritual: Sparkles,
+  toilet_care: Zap,
+  bathroom_care: Brain,
+  glass_care: Moon,
+  floor_care: Sparkles,
+  dishwash: Layers,
+  kitchen_care: Layers,
+  laundry_care: Layers
 };
 
 export const CategoriesPage = ({
@@ -162,7 +161,7 @@ export const CategoriesPage = ({
 
     let channel = null;
     try {
-      channel = new BroadcastChannel('asm_admin_sync');
+      channel = new BroadcastChannel('zenvoro_admin_sync');
       channel.addEventListener('message', handleSync);
     } catch {}
 
@@ -177,7 +176,7 @@ export const CategoriesPage = ({
   );
 
   const allCategoriesList = [
-    { id: 'all-products', name: 'All Products', desc: 'ASM Shine Home Hygiene & Cleaning Collection' },
+    { id: 'all-products', name: 'All Products', desc: 'ZENVORO Ayurvedic Functional Gummy Rituals' },
     ...distinctCategories
   ];
 
@@ -200,12 +199,12 @@ export const CategoriesPage = ({
   const isProductsListing = location.pathname === '/products';
   const isAll = selectedCat === 'all' || selectedCat === 'all-products';
   const pageTitle = isProductsListing || isAll
-    ? 'All Products — ASM Shine Cleaning & Hygiene Essentials | Official Store'
-    : `${currentCategoryObj.name} — Buy Authentic Cleaners Online | ASM Shine`;
+    ? 'All Products — ZENVORO Daily Wellness Gummies | Official Store'
+    : `${currentCategoryObj.name} — Buy Authentic Wellness Gummies | ZENVORO`;
 
   const pageDescription = isProductsListing || isAll
-    ? "Explore ASM Shine's complete collection of hospital-grade home cleaning essentials. High-performance toilet cleaners, floor cleaners, glass sprays, dishwash gels, and laundry detergents."
-    : `Shop authentic ASM Shine ${currentCategoryObj.name}. Advanced limescale removal, 99.9% germ protection, and hospital-grade home freshness formulated for Indian homes.`;
+    ? "Explore ZENVORO's complete collection of premium 100% pectin vegan wellness gummies. High-potency Multivitamin, KSM-66® Ashwagandha, and Himalayan Shilajit."
+    : `Shop authentic ZENVORO ${currentCategoryObj.name}. Premium 100% vegan pectin gummies with standardized bioactives and lab-certified purity.`;
 
   const canonicalUrl = isProductsListing
     ? '/products'
@@ -244,8 +243,8 @@ export const CategoriesPage = ({
           <ArrowLeft size={22} />
         </button>
         <div className="page-header-title-box">
-          <span className="page-header-title">ASM Shine Cleaning Range</span>
-          <span className="page-header-subtitle">Spotless Hygiene &amp; Care</span>
+          <span className="page-header-title">ZENVORO Wellness Formulations</span>
+          <span className="page-header-subtitle">Daily Wellness &amp; Vitality</span>
         </div>
         <div className="pdp-cart-icon-wrap" onClick={handleOpenCart}>
           <button type="button" className="page-action-btn" aria-label="Cart">
@@ -324,7 +323,7 @@ export const CategoriesPage = ({
         <main className="cat-content-pane no-scrollbar">
           {/* Active Category Header Banner */}
           <div className="cat-banner-card">
-            <div className="cat-banner-tag">AUTHENTIC ASM SHINE HYGIENE</div>
+            <div className="cat-banner-tag">ZENVORO AYURVEDIC FORMULATIONS</div>
             <h1 className="cat-banner-title">{currentCategoryObj.name}</h1>
             <p className="cat-banner-sub">
               {loading ? 'Loading authentic collection...' : `${filteredProducts.length} varieties available in collection`}
@@ -340,8 +339,8 @@ export const CategoriesPage = ({
             </div>
           ) : filteredProducts.length === 0 ? (
             <div className="cat-empty-state">
-              <Sparkles size={32} color="#0284C7" />
-              <p>No cleaning products found matching your search</p>
+              <Sparkles size={32} color="#654332" />
+              <p>No wellness products found matching your search</p>
               <button
                 type="button"
                 className="cat-reset-btn"
@@ -373,7 +372,7 @@ export const CategoriesPage = ({
                       )}
                       <img
                         src={getOptimizedImageUrl(product.image, { width: 220 })}
-                        alt={`${product.name} - ASM Shine`}
+                        alt={`${product.name} - ZENVORO`}
                         className="cat-prod-img"
                         loading="lazy"
                         decoding="async"

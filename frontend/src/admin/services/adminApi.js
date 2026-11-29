@@ -1,10 +1,10 @@
-// ASM SHINE — Dedicated Admin API Client
+// ZENVORO — Dedicated Admin API Client
 export const getApiBase = () => {
   if (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_URL && import.meta.env.VITE_API_URL.trim() !== '') {
     return String(import.meta.env.VITE_API_URL).trim().replace(/\/$/, '');
   }
   if (typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
-    return 'https://asmshine.onrender.com';
+    return 'https://zenvoro.onrender.com';
   }
   return '';
 };
@@ -97,7 +97,7 @@ export const adminApi = {
     });
   },
 
-  uploadProductImage: async (imageBase64, folder = 'asm-shine/products') => {
+  uploadProductImage: async (imageBase64, folder = 'zenvoro/products') => {
     return adminFetch('/api/v1/admin/products/upload-image', {
       method: 'POST',
       body: JSON.stringify({ imageBase64, folder })

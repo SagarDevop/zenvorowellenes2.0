@@ -31,8 +31,8 @@ export const ProductDetailSkeleton = ({ onBack }) => {
         </button>
 
         <div className="pdp-header-brand" onClick={() => navigate('/')}>
-          <img src="/images/logo.png" alt="ASM SHINE" className="pdp-logo-mini" style={{ width: '28px', height: '28px', objectFit: 'contain' }} />
-          <span className="pdp-brand-text">ASM SHINE</span>
+          <img src="/images/logo.png" alt="ZENVORO" className="pdp-logo-mini" style={{ width: '28px', height: '28px', objectFit: 'contain' }} />
+          <span className="pdp-brand-text">ZENVORO</span>
         </div>
 
         <div className="pdp-header-actions">

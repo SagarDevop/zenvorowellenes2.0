@@ -32,13 +32,13 @@ const sendViaBrevo = async ({ to, name, subject, htmlContent, textContent }) => 
   const senderEmail = (
     process.env.BREVO_SENDER_EMAIL ||
     process.env.EMAIL_FROM_ADDRESS ||
-    'contact@asmshine.com'
+    'contact@zenvoro.com'
   ).trim();
 
   const senderName = (
     process.env.BREVO_SENDER_NAME ||
     process.env.EMAIL_FROM_NAME ||
-    'ASM Shine'
+    'ZENVORO Wellness'
   ).trim();
 
   const payload = {
@@ -93,25 +93,25 @@ exports.sendOtpEmail = async ({ to, name, otp, purpose = 'SIGNUP' }) => {
     ? 'Login Verification Code'
     : isReset
     ? 'Password Reset Code'
-    : 'Welcome to ASM Shine';
+    : 'Welcome to ZENVORO Wellness';
 
   const subtitle = isLogin
-    ? 'Sign in to your ASM Shine account'
+    ? 'Sign in to your ZENVORO Wellness account'
     : isReset
-    ? 'Reset your ASM Shine account password'
-    : 'Activate your clean home hygiene account';
+    ? 'Reset your ZENVORO Wellness account password'
+    : 'Activate your ZENVORO Wellness account';
 
   const introText = isLogin
-    ? `Use the 6-digit verification code below to log in to your ASM Shine account.`
+    ? `Use the 6-digit verification code below to log in to your ZENVORO Wellness account.`
     : isReset
     ? `We received a request to reset your password. Use the verification code below to proceed:`
-    : `Thank you for registering with ASM Shine. Use the verification code below to verify your email address and activate your account:`;
+    : `Thank you for registering with ZENVORO Wellness. Use the verification code below to verify your email address and activate your account:`;
 
   const subject = isLogin
-    ? `Your ASM Shine Login Code: ${otp}`
+    ? `Your ZENVORO Wellness Login Code: ${otp}`
     : isReset
-    ? `Your ASM Shine Password Reset Code: ${otp}`
-    : `Your ASM Shine Verification Code: ${otp}`;
+    ? `Your ZENVORO Wellness Password Reset Code: ${otp}`
+    : `Your ZENVORO Wellness Verification Code: ${otp}`;
 
   const htmlContent = `
     <!DOCTYPE html>
@@ -130,9 +130,9 @@ exports.sendOtpEmail = async ({ to, name, otp, purpose = 'SIGNUP' }) => {
               <!-- Brand Header Strip -->
               <tr>
                 <td style="background: linear-gradient(135deg, #1C8E8F 0%, #0D6E6F 100%); padding: 24px 28px; text-align: center;">
-                  <img src="https://www.asmshine.com/images/logo.png" alt="ASM SHINE" width="56" height="56" style="margin-bottom: 8px; border-radius: 8px; vertical-align: middle;" />
-                  <h1 style="margin: 0; color: #FFFFFF; font-size: 24px; font-weight: 800; letter-spacing: -0.5px;">ASM SHINE</h1>
-                  <p style="margin: 4px 0 0 0; color: #E0F2FE; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;">Pure Home Hygiene &amp; Clean Care</p>
+                  <img src="https://www.zenvoro.com/images/logo.png" alt="ZENVORO Wellness" width="56" height="56" style="margin-bottom: 8px; border-radius: 8px; vertical-align: middle;" />
+                  <h1 style="margin: 0; color: #FFFFFF; font-size: 24px; font-weight: 800; letter-spacing: -0.5px;">ZENVORO Wellness</h1>
+                  <p style="margin: 4px 0 0 0; color: #E0F2FE; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;">Luxury Ayurvedic Maison &amp; Wellness</p>
                 </td>
               </tr>
 
@@ -171,8 +171,8 @@ exports.sendOtpEmail = async ({ to, name, otp, purpose = 'SIGNUP' }) => {
               <tr>
                 <td style="border-top: 1px solid #F1F5F9; padding: 16px 28px; background-color: #FAFAFA; text-align: center;">
                   <p style="margin: 0; font-size: 11px; color: #94A3B8;">
-                    © 2026 ASM Shine Official Store. All rights reserved.<br/>
-                    Spotless Hygiene • Certified Formulations • Express Indian Dispatch
+                    © 2026 ZENVORO Wellness Official Store. All rights reserved.<br/>
+                    Authentic Ayurveda • Certified Purity • Express Pan-India Delivery
                   </p>
                 </td>
               </tr>
@@ -185,7 +185,7 @@ exports.sendOtpEmail = async ({ to, name, otp, purpose = 'SIGNUP' }) => {
     </html>
   `;
 
-  const textContent = `Hello ${name || 'Member'},\n\n${introText}\n\nYour Verification Code: ${otp}\n(Valid for 10 minutes. Do not share with anyone.)\n\n© 2026 ASM Shine`;
+  const textContent = `Hello ${name || 'Member'},\n\n${introText}\n\nYour Verification Code: ${otp}\n(Valid for 10 minutes. Do not share with anyone.)\n\n© 2026 ZENVORO Wellness`;
 
   // 1. Try Brevo REST API first (recommended for production & cloud deployment)
   const brevoApiKey = process.env.BREVO_API_KEY || process.env.BRAVO_API_KEY;
@@ -209,7 +209,7 @@ exports.sendOtpEmail = async ({ to, name, otp, purpose = 'SIGNUP' }) => {
   // 2. Try SMTP Transport fallback
   const transporter = getSmtpTransporter();
   if (transporter) {
-    const fromEmail = process.env.EMAIL_FROM || '"ASM Shine Hygiene" <no-reply@asmshine.com>';
+    const fromEmail = process.env.EMAIL_FROM || '"ZENVORO Wellness" <no-reply@zenvoro.com>';
     try {
       const info = await transporter.sendMail({
         from: fromEmail,
@@ -245,3 +245,4 @@ exports.sendOtpEmail = async ({ to, name, otp, purpose = 'SIGNUP' }) => {
     simulated: true
   };
 };
+

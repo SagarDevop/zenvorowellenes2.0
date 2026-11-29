@@ -1,4 +1,4 @@
-// ASM SHINE - Client API Layer (Connected to Express REST API & MongoDB Database)
+// ZENVORO - Client API Layer (Connected to Express REST API & MongoDB Database)
 import { resolvePincodeLocal } from '../utils/pincodeData';
 
 // Base API configuration (Supports Vercel & Render production hosting)
@@ -8,7 +8,7 @@ const getApiBase = () => {
   }
   // In production (e.g. Vercel deployment), fallback to live Render backend
   if (typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
-    return 'https://asmshine.onrender.com';
+    return 'https://zenvoro.onrender.com';
   }
   return '';
 };

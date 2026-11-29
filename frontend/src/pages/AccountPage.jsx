@@ -36,7 +36,8 @@ import {
   Check,
   X,
   SprayCan,
-  Utensils
+  Utensils,
+  Moon
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -312,16 +313,16 @@ export const AccountPage = () => {
     <div className="fk-account-page-wrapper">
       {activeTab === 'menu' ? (
         <div className="fk-account-mobile-hub">
-          {/* 1. ASM Shine User Profile Card */}
-          <div className="fk-hub-user-card">
+          {/* 1. ZENVORO User Profile Card */}
+          <div className="fk-hub-user-card" style={{ background: '#FAF7F0', border: '1px solid #E9DDCC' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '12px' }}>
               <div
                 style={{
                   width: '54px',
                   height: '54px',
                   borderRadius: '50%',
-                  background: 'linear-gradient(135deg, #1E3A8A 0%, #2874F0 100%)',
-                  color: '#FFFFFF',
+                  background: 'linear-gradient(135deg, #38251E 0%, #654332 100%)',
+                  color: '#FAF7F0',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -334,14 +335,14 @@ export const AccountPage = () => {
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                  <h3 style={{ margin: 0, fontSize: '17px', fontWeight: 800, color: '#0F172A' }}>
+                  <h3 style={{ margin: 0, fontSize: '17px', fontWeight: 800, color: '#38251E' }}>
                     {user.name}
                   </h3>
                   <span
                     style={{
-                      backgroundColor: '#EFF6FF',
-                      border: '1px solid #BFDBFE',
-                      color: '#1D4ED8',
+                      backgroundColor: '#E9DDCC',
+                      border: '1px solid #A77B5B',
+                      color: '#38251E',
                       fontSize: '11px',
                       fontWeight: 700,
                       padding: '2px 8px',
@@ -351,18 +352,18 @@ export const AccountPage = () => {
                       gap: '4px'
                     }}
                   >
-                    <Sparkles size={11} color="#2563EB" /> ASM Shine Member
+                    <Sparkles size={11} color="#654332" /> ZENVORO Patron
                   </span>
                 </div>
-                <p style={{ margin: '3px 0 0 0', fontSize: '12.5px', color: '#64748B', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <p style={{ margin: '3px 0 0 0', fontSize: '12.5px', color: '#654332', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {user.email} {user.phone ? `• +91 ${user.phone}` : ''}
                 </p>
               </div>
             </div>
 
-            <div style={{ borderTop: '1px solid #E2E8F0', paddingTop: '10px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '12px', color: '#475569' }}>
-              <span>Official ASM Shine Hygiene Store</span>
-              <span style={{ fontWeight: 600, color: '#0284C7' }}>Member since {memberSince}</span>
+            <div style={{ borderTop: '1px solid #E9DDCC', paddingTop: '10px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '12px', color: '#654332' }}>
+              <span>Official ZENVORO Wellness Maison</span>
+              <span style={{ fontWeight: 600, color: '#38251E' }}>Patron since {memberSince}</span>
             </div>
           </div>
 
@@ -513,7 +514,7 @@ export const AccountPage = () => {
                 <Edit3 size={20} className="fk-hub-row-icon" />
                 <div className="fk-hub-row-text">
                   <span className="fk-hub-row-title">My Product Reviews</span>
-                  <span className="fk-hub-row-sub">Share feedback on ASM Shine cleaners</span>
+                  <span className="fk-hub-row-sub">Share feedback on ZENVORO wellness formulations</span>
                 </div>
               </div>
               <ChevronRight size={17} className="fk-hub-row-chevron" />
@@ -523,8 +524,8 @@ export const AccountPage = () => {
               <div className="fk-hub-row-left">
                 <MessageSquare size={20} className="fk-hub-row-icon" />
                 <div className="fk-hub-row-text">
-                  <span className="fk-hub-row-title">Cleaning &amp; Dilution Guides</span>
-                  <span className="fk-hub-row-sub">Usage guidelines for toilet, floor and glass care</span>
+                  <span className="fk-hub-row-title">Ayurvedic Daily Ritual Protocols</span>
+                  <span className="fk-hub-row-sub">Timing &amp; dosage recommendations for peak benefits</span>
                 </div>
               </div>
               <ChevronRight size={17} className="fk-hub-row-chevron" />
@@ -533,14 +534,14 @@ export const AccountPage = () => {
 
           {/* 5. Business & Wholesale */}
           <div className="fk-hub-section-group">
-            <h3 className="fk-hub-section-title">Business &amp; Wholesale</h3>
+            <h3 className="fk-hub-section-title">Institutional &amp; Corporate</h3>
 
             <button type="button" className="fk-hub-row-item" onClick={() => setModalView('partner')}>
               <div className="fk-hub-row-left">
                 <Store size={20} className="fk-hub-row-icon" />
                 <div className="fk-hub-row-text">
-                  <span className="fk-hub-row-title">Wholesale &amp; Bulk Dealership</span>
-                  <span className="fk-hub-row-sub">Bulk supply for hotels, offices, societies &amp; distributors</span>
+                  <span className="fk-hub-row-title">Corporate Wellness &amp; Bulk Supply</span>
+                  <span className="fk-hub-row-sub">Curated gummy hampers for corporations &amp; wellness centers</span>
                 </div>
               </div>
               <ChevronRight size={17} className="fk-hub-row-chevron" />
@@ -589,7 +590,7 @@ export const AccountPage = () => {
                 <HelpCircle size={20} className="fk-hub-row-icon" />
                 <div className="fk-hub-row-text">
                   <span className="fk-hub-row-title">Frequently Asked Questions</span>
-                  <span className="fk-hub-row-sub">Delivery times, septic safety &amp; packaging FAQs</span>
+                  <span className="fk-hub-row-sub">Delivery times, dosage &amp; ingredient FAQs</span>
                 </div>
               </div>
               <ChevronRight size={17} className="fk-hub-row-chevron" />
@@ -599,7 +600,7 @@ export const AccountPage = () => {
           {/* 7. Log Out Card */}
           <div className="fk-hub-logout-card" onClick={handleLogout} id="account-hub-logout-btn">
             <LogOut size={18} color="#DC2626" />
-            <span>Log Out from ASM Shine</span>
+            <span>Log Out from ZENVORO</span>
           </div>
         </div>
       ) : (
@@ -746,9 +747,9 @@ export const AccountPage = () => {
                   </div>
                 </div>
 
-                <div style={{ padding: '12px 14px', backgroundColor: '#F8FAFC', borderRadius: '8px', border: '1px solid #E2E8F0' }}>
-                  <div style={{ fontSize: '11.5px', color: '#64748B', fontWeight: 600 }}>ASM SHINE MEMBER SINCE</div>
-                  <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#0F172A', marginTop: '4px' }}>
+                <div style={{ padding: '12px 14px', backgroundColor: '#FAF7F0', borderRadius: '8px', border: '1px solid #E9DDCC' }}>
+                  <div style={{ fontSize: '11.5px', color: '#A77B5B', fontWeight: 600 }}>ZENVORO PATRON SINCE</div>
+                  <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#38251E', marginTop: '4px' }}>
                     {memberSince}
                   </div>
                 </div>
@@ -962,7 +963,7 @@ export const AccountPage = () => {
                 </div>
                 <h3 className="fk-empty-state-title">No Addresses Found</h3>
                 <p className="fk-empty-state-desc">
-                  Please add your delivery address so we can ship your home hygiene orders directly to your doorstep.
+                  Please add your delivery address so we can ship your wellness orders directly to your doorstep.
                 </p>
                 {!showAddAddressForm && (
                   <button
@@ -1075,7 +1076,7 @@ export const AccountPage = () => {
                 </div>
                 <h3 className="fk-empty-state-title">You have no orders yet</h3>
                 <p className="fk-empty-state-desc">
-                  Explore our high-performance home, kitchen and toilet hygiene cleaners to place your first order.
+                  Explore our high-potency daily wellness and functional gummies to place your first order.
                 </p>
                 <button
                   type="button"
@@ -1338,7 +1339,7 @@ export const AccountPage = () => {
       )}
 
       {/* ------------------------------------------------------------------ */}
-      {/* Authentic ASM Shine Modals & Info Drawers                          */}
+      {/* Authentic ZENVORO Modals & Info Drawers                            */}
       {/* ------------------------------------------------------------------ */}
       {modalView && (
         <div className="addr-modal-overlay" onClick={() => setModalView(null)}>
@@ -1346,16 +1347,16 @@ export const AccountPage = () => {
             <div className="addr-modal-header">
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <span className="addr-modal-title">
-                  {modalView === 'coupons' && 'Available ASM Shine Coupons'}
-                  {modalView === 'help' && '24x7 Customer Support & Help'}
-                  {modalView === 'cards' && 'Payment Preferences (UPI & COD)'}
+                  {modalView === 'coupons' && 'Available ZENVORO Coupons'}
+                  {modalView === 'help' && 'Concierge Support & Assistance'}
+                  {modalView === 'cards' && 'Payment Preferences (UPI, Cards & COD)'}
                   {modalView === 'language' && 'Select App Language'}
                   {modalView === 'devices' && 'Active Login Sessions'}
                   {modalView === 'notifications' && 'Notification Preferences'}
                   {modalView === 'privacy' && 'Privacy & Account Security'}
-                  {modalView === 'reviews' && 'My Product Reviews'}
-                  {modalView === 'qa' && 'Cleaning & Dilution Guide'}
-                  {modalView === 'partner' && 'Wholesale & Bulk Dealership'}
+                  {modalView === 'reviews' && 'My Formulation Reviews'}
+                  {modalView === 'qa' && 'Ayurvedic Daily Ritual Protocols'}
+                  {modalView === 'partner' && 'Corporate & Institutional Gifting'}
                   {modalView === 'faq' && 'Frequently Asked Questions'}
                 </span>
               </div>
@@ -1418,42 +1419,42 @@ export const AccountPage = () => {
               {/* 2. HELP CENTER MODAL */}
               {modalView === 'help' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                  <p style={{ fontSize: '13px', color: '#475569', margin: 0 }}>
-                    Our dedicated ASM Shine support team is available to assist you with order status, tracking, bulk inquiries, and product dilution advice.
+                  <p style={{ fontSize: '13px', color: '#654332', margin: 0 }}>
+                    Our dedicated ZENVORO Concierge team is available to assist you with order status, tracking, corporate orders, and formulation guidance.
                   </p>
                   
                   <a
-                    href="tel:918901271271"
-                    style={{ textDecoration: 'none', color: '#1E293B', display: 'flex', alignItems: 'center', gap: '14px', padding: '12px 14px', border: '1px solid #E2E8F0', borderRadius: '8px', backgroundColor: '#FFFFFF' }}
+                    href="tel:919056606053"
+                    style={{ textDecoration: 'none', color: '#38251E', display: 'flex', alignItems: 'center', gap: '14px', padding: '12px 14px', border: '1px solid #E9DDCC', borderRadius: '8px', backgroundColor: '#FAF7F0' }}
                   >
-                    <Phone size={20} color="#2874F0" />
+                    <Phone size={20} color="#654332" />
                     <div>
-                      <strong style={{ fontSize: '14px', display: 'block' }}>Call Support Helpline</strong>
-                      <span style={{ fontSize: '12px', color: '#64748B' }}>+91 8901 271 271</span>
+                      <strong style={{ fontSize: '14px', display: 'block' }}>Call Concierge Helpline</strong>
+                      <span style={{ fontSize: '12px', color: '#654332' }}>+91 90566 06053</span>
                     </div>
                   </a>
 
                   <a
-                    href="https://wa.me/918901271271?text=Hi%20ASM%20Shine%20Support%2C%20I%20need%20help%20with%20my%20order"
+                    href="https://wa.me/919056606053?text=Hi%20ZENVORO%20Concierge%2C%20I%20need%20assistance%20with%20my%20order"
                     target="_blank"
                     rel="noreferrer"
-                    style={{ textDecoration: 'none', color: '#1E293B', display: 'flex', alignItems: 'center', gap: '14px', padding: '12px 14px', border: '1px solid #BBF7D0', borderRadius: '8px', backgroundColor: '#F0FDF4' }}
+                    style={{ textDecoration: 'none', color: '#38251E', display: 'flex', alignItems: 'center', gap: '14px', padding: '12px 14px', border: '1px solid #BBF7D0', borderRadius: '8px', backgroundColor: '#F0FDF4' }}
                   >
                     <MessageSquare size={20} color="#16A34A" />
                     <div>
-                      <strong style={{ fontSize: '14px', color: '#166534', display: 'block' }}>WhatsApp Support</strong>
-                      <span style={{ fontSize: '12px', color: '#15803D' }}>Chat directly with our hygiene team</span>
+                      <strong style={{ fontSize: '14px', color: '#166534', display: 'block' }}>WhatsApp Concierge</strong>
+                      <span style={{ fontSize: '12px', color: '#15803D' }}>Chat directly with our wellness advisors</span>
                     </div>
                   </a>
 
                   <a
-                    href="mailto:support@asmshine.com"
-                    style={{ textDecoration: 'none', color: '#1E293B', display: 'flex', alignItems: 'center', gap: '14px', padding: '12px 14px', border: '1px solid #E2E8F0', borderRadius: '8px', backgroundColor: '#FFFFFF' }}
+                    href="mailto:support@zenvoro.com"
+                    style={{ textDecoration: 'none', color: '#38251E', display: 'flex', alignItems: 'center', gap: '14px', padding: '12px 14px', border: '1px solid #E9DDCC', borderRadius: '8px', backgroundColor: '#FAF7F0' }}
                   >
-                    <Mail size={20} color="#2874F0" />
+                    <Mail size={20} color="#654332" />
                     <div>
                       <strong style={{ fontSize: '14px', display: 'block' }}>Email Support</strong>
-                      <span style={{ fontSize: '12px', color: '#64748B' }}>support@asmshine.com</span>
+                      <span style={{ fontSize: '12px', color: '#654332' }}>support@zenvoro.com</span>
                     </div>
                   </a>
                 </div>
@@ -1552,64 +1553,54 @@ export const AccountPage = () => {
               {/* 6. PARTNER / WHOLESALE MODAL */}
               {modalView === 'partner' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                  <div style={{ background: '#F8FAFC', padding: '14px', borderRadius: '8px', border: '1px solid #E2E8F0' }}>
-                    <strong style={{ fontSize: '14px', color: '#0F172A', display: 'block' }}>Wholesale Dealership &amp; Bulk Supply</strong>
-                    <p style={{ fontSize: '12.5px', color: '#475569', margin: '6px 0 0 0', lineHeight: '1.5' }}>
-                      ASM Shine supplies directly to supermarkets, distributors, hotels, hospitals, offices, and housing societies at factory-direct wholesale rates in 500ml, 1L, and 5L commercial carboys.
+                  <div style={{ background: '#FAF7F0', padding: '14px', borderRadius: '8px', border: '1px solid #E9DDCC' }}>
+                    <strong style={{ fontSize: '14px', color: '#38251E', display: 'block' }}>Corporate Wellness &amp; Institutional Gifting</strong>
+                    <p style={{ fontSize: '12.5px', color: '#654332', margin: '6px 0 0 0', lineHeight: '1.5' }}>
+                      ZENVORO provides customized functional gummy wellness hampers, corporate health employee kits, and luxury wellness distribution programs across India.
                     </p>
                   </div>
 
                   <a
-                    href="https://wa.me/918901271271?text=Hi%2C%20I%20am%20interested%20in%20becoming%20an%20ASM%20Shine%20distributor%20or%20bulk%20buyer."
+                    href="https://wa.me/919056606053?text=Hi%2C%20I%20am%20interested%20in%20ZENVORO%20corporate%20wellness%20or%20bulk%20gummy%20orders."
                     target="_blank"
                     rel="noreferrer"
-                    style={{ textDecoration: 'none', color: '#FFFFFF', backgroundColor: '#16A34A', padding: '12px', borderRadius: '6px', textAlign: 'center', fontWeight: 700, fontSize: '14px', display: 'block' }}
+                    style={{ textDecoration: 'none', color: '#FAF7F0', backgroundColor: '#38251E', padding: '12px', borderRadius: '6px', textAlign: 'center', fontWeight: 700, fontSize: '14px', display: 'block' }}
                   >
-                    Connect on WhatsApp for Wholesale Rates
+                    Connect on WhatsApp for Corporate Catalog
                   </a>
                 </div>
               )}
 
-              {/* 7. CLEANING & DILUTION GUIDE MODAL */}
+              {/* 7. DAILY RITUAL & USAGE GUIDE MODAL */}
               {modalView === 'qa' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', maxHeight: '380px', overflowY: 'auto' }}>
-                  <div style={{ padding: '12px 14px', border: '1px solid #E2E8F0', borderRadius: '8px', backgroundColor: '#F8FAFC' }}>
-                    <strong style={{ fontSize: '13.5px', color: '#1E3A8A', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px' }}>
-                      <ShieldCheck size={16} color="#2563EB" />
-                      <span>ASM Shine Power Toilet Cleaner</span>
+                  <div style={{ padding: '12px 14px', border: '1px solid #E9DDCC', borderRadius: '8px', backgroundColor: '#FAF7F0' }}>
+                    <strong style={{ fontSize: '13.5px', color: '#38251E', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px' }}>
+                      <Zap size={16} color="#654332" />
+                      <span>ZENVORO Shilajit Gummies (Morning Ritual)</span>
                     </strong>
-                    <p style={{ fontSize: '12px', color: '#475569', margin: 0, lineHeight: 1.5 }}>
-                      Apply undiluted directly under the toilet rim. Allow thick formula to coat for 15-20 minutes to dissolve tough yellow lime scale and kill 99.9% germs. Scrub lightly with toilet brush and flush.
+                    <p style={{ fontSize: '12px', color: '#654332', margin: 0, lineHeight: 1.5 }}>
+                      Consume 1 gummy daily at 8:00 AM after breakfast with a warm glass of water or milk to sustain ATP cellular energy, physical endurance, and active vitality throughout the day.
                     </p>
                   </div>
 
-                  <div style={{ padding: '12px 14px', border: '1px solid #E2E8F0', borderRadius: '8px', backgroundColor: '#F8FAFC' }}>
-                    <strong style={{ fontSize: '13.5px', color: '#1E3A8A', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px' }}>
-                      <Sparkles size={16} color="#059669" />
-                      <span>Surface &amp; Floor Disinfectant</span>
+                  <div style={{ padding: '12px 14px', border: '1px solid #E9DDCC', borderRadius: '8px', backgroundColor: '#FAF7F0' }}>
+                    <strong style={{ fontSize: '13.5px', color: '#38251E', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px' }}>
+                      <Sparkles size={16} color="#654332" />
+                      <span>ZENVORO Multivitamin Gummies (Midday Support)</span>
                     </strong>
-                    <p style={{ fontSize: '12px', color: '#475569', margin: 0, lineHeight: 1.5 }}>
-                      Dilute 1 cap (20ml) into half bucket of water (approx. 4 Litres). Mop gently over tiles, marble, and granite. No need to rinse. Dries fast without slippery residue.
+                    <p style={{ fontSize: '12px', color: '#654332', margin: 0, lineHeight: 1.5 }}>
+                      Chew 1 delicious gummy post-lunch to absorb 100% RDA of essential vitamins A, C, D3, E, Zinc, and Biotin to power mental acuity and fortify immune defense.
                     </p>
                   </div>
 
-                  <div style={{ padding: '12px 14px', border: '1px solid #E2E8F0', borderRadius: '8px', backgroundColor: '#F8FAFC' }}>
-                    <strong style={{ fontSize: '13.5px', color: '#1E3A8A', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px' }}>
-                      <SprayCan size={16} color="#0284C7" />
-                      <span>Crystal Glass &amp; Mirror Cleaner</span>
+                  <div style={{ padding: '12px 14px', border: '1px solid #E9DDCC', borderRadius: '8px', backgroundColor: '#FAF7F0' }}>
+                    <strong style={{ fontSize: '13.5px', color: '#38251E', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px' }}>
+                      <Moon size={16} color="#654332" />
+                      <span>ZENVORO Ashwagandha Gummies (Evening Restoration)</span>
                     </strong>
-                    <p style={{ fontSize: '12px', color: '#475569', margin: 0, lineHeight: 1.5 }}>
-                      Turn spray nozzle to ON. Spray mist directly from 15-20 cm distance. Wipe immediately with clean dry microfiber cloth for streak-free sparkling shine.
-                    </p>
-                  </div>
-
-                  <div style={{ padding: '12px 14px', border: '1px solid #E2E8F0', borderRadius: '8px', backgroundColor: '#F8FAFC' }}>
-                    <strong style={{ fontSize: '13.5px', color: '#1E3A8A', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px' }}>
-                      <Utensils size={16} color="#D97706" />
-                      <span>Concentrated Dishwash Gel</span>
-                    </strong>
-                    <p style={{ fontSize: '12px', color: '#475569', margin: 0, lineHeight: 1.5 }}>
-                      Mix 1 teaspoon (4ml) in a small bowl of water (approx. 40ml). Dip sponge and clean utensils to dissolve oil, curry stains, and food odors easily.
+                    <p style={{ fontSize: '12px', color: '#654332', margin: 0, lineHeight: 1.5 }}>
+                      Take 1 gummy 30-45 minutes before sleep to naturally bring down evening cortisol spikes, ease everyday stress, calm racing thoughts, and support deep restorative sleep cycles.
                     </p>
                   </div>
                 </div>
@@ -1618,31 +1609,31 @@ export const AccountPage = () => {
               {/* 8. FAQ MODAL */}
               {modalView === 'faq' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', maxHeight: '380px', overflowY: 'auto' }}>
-                  <div style={{ padding: '10px 12px', border: '1px solid #E2E8F0', borderRadius: '8px' }}>
-                    <strong style={{ fontSize: '13px', color: '#0F172A', display: 'block' }}>How long does delivery take?</strong>
-                    <span style={{ fontSize: '12px', color: '#64748B', display: 'block', marginTop: '3px' }}>
-                      Orders are dispatched within 24 hours. Delivery takes 1-2 days in Delhi-NCR and 3-5 business days across Pan-India.
+                  <div style={{ padding: '10px 12px', border: '1px solid #E9DDCC', borderRadius: '8px', backgroundColor: '#FAF7F0' }}>
+                    <strong style={{ fontSize: '13px', color: '#38251E', display: 'block' }}>How long does delivery take?</strong>
+                    <span style={{ fontSize: '12px', color: '#654332', display: 'block', marginTop: '3px' }}>
+                      Orders are dispatched within 24 hours. Delivery takes 1-2 days in Delhi-NCR and 3-5 business days across Pan-India with live real-time SMS tracking.
                     </span>
                   </div>
 
-                  <div style={{ padding: '10px 12px', border: '1px solid #E2E8F0', borderRadius: '8px' }}>
-                    <strong style={{ fontSize: '13px', color: '#0F172A', display: 'block' }}>Are ASM Shine products safe for septic tanks?</strong>
-                    <span style={{ fontSize: '12px', color: '#64748B', display: 'block', marginTop: '3px' }}>
-                      Yes, all our formulas are non-corrosive, plumbing-safe, and compatible with domestic septic systems.
+                  <div style={{ padding: '10px 12px', border: '1px solid #E9DDCC', borderRadius: '8px', backgroundColor: '#FAF7F0' }}>
+                    <strong style={{ fontSize: '13px', color: '#38251E', display: 'block' }}>Are ZENVORO Gummies 100% vegetarian and vegan?</strong>
+                    <span style={{ fontSize: '12px', color: '#654332', display: 'block', marginTop: '3px' }}>
+                      Yes. All ZENVORO gummies use plant-derived citrus pectin instead of animal gelatin. They are non-GMO, gluten-free, and formulated with zero synthetic binders.
                     </span>
                   </div>
 
-                  <div style={{ padding: '10px 12px', border: '1px solid #E2E8F0', borderRadius: '8px' }}>
-                    <strong style={{ fontSize: '13px', color: '#0F172A', display: 'block' }}>What is the Replacement &amp; Refund Policy?</strong>
-                    <span style={{ fontSize: '12px', color: '#64748B', display: 'block', marginTop: '3px' }}>
-                      Due to the hygiene nature of cleaning formulations, we cannot accept returns for opened items or change of mind. If any bottle arrives damaged, defective, or leaking, report it within 48 hours for a prompt replacement or approved refund.
+                  <div style={{ padding: '10px 12px', border: '1px solid #E9DDCC', borderRadius: '8px', backgroundColor: '#FAF7F0' }}>
+                    <strong style={{ fontSize: '13px', color: '#38251E', display: 'block' }}>What is the Replacement &amp; Refund Policy?</strong>
+                    <span style={{ fontSize: '12px', color: '#654332', display: 'block', marginTop: '3px' }}>
+                      If any sealed package arrives damaged, broken, or defective during transit, notify our concierge within 48 hours for an instant complimentary replacement or full refund.
                     </span>
                   </div>
 
-                  <div style={{ padding: '10px 12px', border: '1px solid #E2E8F0', borderRadius: '8px' }}>
-                    <strong style={{ fontSize: '13px', color: '#0F172A', display: 'block' }}>Is Cash on Delivery available?</strong>
-                    <span style={{ fontSize: '12px', color: '#64748B', display: 'block', marginTop: '3px' }}>
-                      Yes, Cash on Delivery is available for all serviceable pin codes across India.
+                  <div style={{ padding: '10px 12px', border: '1px solid #E9DDCC', borderRadius: '8px', backgroundColor: '#FAF7F0' }}>
+                    <strong style={{ fontSize: '13px', color: '#38251E', display: 'block' }}>Is Cash on Delivery available?</strong>
+                    <span style={{ fontSize: '12px', color: '#654332', display: 'block', marginTop: '3px' }}>
+                      Yes, Cash on Delivery is supported across all serviceable pincodes in India alongside UPI and credit/debit cards.
                     </span>
                   </div>
                 </div>

@@ -139,7 +139,8 @@ exports.sendSignupOtp = async (req, res, next) => {
     res.status(200).json({
       success: true,
       message: 'Verification code sent to your email address.',
-      email: normalizedEmail
+      email: normalizedEmail,
+      devOtp: process.env.NODE_ENV !== 'production' ? otpNumber : undefined
     });
   } catch (error) {
     next(error);
@@ -308,7 +309,8 @@ exports.resendSignupOtp = async (req, res, next) => {
     res.status(200).json({
       success: true,
       message: 'A new verification code has been sent to your email.',
-      email: normalizedEmail
+      email: normalizedEmail,
+      devOtp: process.env.NODE_ENV !== 'production' ? otpNumber : undefined
     });
   } catch (error) {
     next(error);
@@ -384,7 +386,8 @@ exports.sendLoginOtp = async (req, res, next) => {
     res.status(200).json({
       success: true,
       message: 'A 6-digit login verification code has been sent to your email.',
-      email: normalizedEmail
+      email: normalizedEmail,
+      devOtp: process.env.NODE_ENV !== 'production' ? otpNumber : undefined
     });
   } catch (error) {
     next(error);
@@ -526,7 +529,8 @@ exports.resendLoginOtp = async (req, res, next) => {
     res.status(200).json({
       success: true,
       message: 'A fresh login code has been sent to your email.',
-      email: normalizedEmail
+      email: normalizedEmail,
+      devOtp: process.env.NODE_ENV !== 'production' ? otpNumber : undefined
     });
   } catch (error) {
     next(error);
@@ -604,7 +608,8 @@ exports.sendForgotPasswordOtp = async (req, res, next) => {
     res.status(200).json({
       success: true,
       message: 'If an account with that email exists, a 6-digit password reset code has been sent.',
-      email: normalizedEmail
+      email: normalizedEmail,
+      devOtp: process.env.NODE_ENV !== 'production' ? otpNumber : undefined
     });
   } catch (error) {
     next(error);
@@ -876,7 +881,8 @@ exports.resendForgotPasswordOtp = async (req, res, next) => {
     res.status(200).json({
       success: true,
       message: 'A fresh password reset code has been sent to your email.',
-      email: normalizedEmail
+      email: normalizedEmail,
+      devOtp: process.env.NODE_ENV !== 'production' ? otpNumber : undefined
     });
   } catch (error) {
     next(error);
@@ -889,9 +895,9 @@ exports.resendForgotPasswordOtp = async (req, res, next) => {
  */
 exports.register = async (req, res, next) => {
   try {
-    const { name, email, password, policyConsent } = req.body;
+    const { name, email, password, phone, policyConsent } = req.body;
 
-    if (!policyConsent || policyConsent.accepted !== true) {
+    if (policyConsent && policyConsent.accepted === false) {
       return res.status(400).json({
         success: false,
         message: 'You must review and accept the Terms & Conditions, Privacy Policy, and Refund Policy to create an account.'
@@ -933,6 +939,7 @@ exports.register = async (req, res, next) => {
       name: name.trim(),
       email: normalizedEmail,
       password,
+      phone: phone ? phone.trim() : undefined,
       provider: 'local'
     });
 
@@ -1066,8 +1073,7 @@ exports.googleLogin = async (req, res, next) => {
       });
     }
 
-    const DEFAULT_GOOGLE_CLIENT_ID = '544546980474-8pgk6kkellbbtmec3iun2p0v5kis143e.apps.googleusercontent.com';
-    const clientId = process.env.GOOGLE_CLIENT_ID || DEFAULT_GOOGLE_CLIENT_ID;
+    const clientId = process.env.GOOGLE_CLIENT_ID;
     if (!clientId) {
       return res.status(503).json({
         success: false,
@@ -1120,7 +1126,7 @@ exports.googleLogin = async (req, res, next) => {
         await user.save();
       } else {
         user = await User.create({
-          name: payload.name || 'ASM Shine Member',
+          name: payload.name || 'ZENVORO Wellness Member',
           email: normalizedEmail,
           googleId,
           provider: 'google',
@@ -1421,3 +1427,4 @@ exports.syncWishlist = async (req, res, next) => {
     next(error);
   }
 };
+

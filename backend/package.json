@@ -1,7 +1,7 @@
 {
-  "name": "cleanora-backend",
+  "name": "zenvoro-backend",
   "version": "1.0.0",
-  "description": "Express.js REST API for Cleanora E-Commerce",
+  "description": "Express.js REST API for ZENVORO Wellness E-Commerce",
   "main": "src/server.js",
   "type": "commonjs",
   "scripts": {

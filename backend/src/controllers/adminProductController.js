@@ -59,7 +59,7 @@ const getProducts = async (req, res, next) => {
       query.$or = [{ name: reg }, { id: reg }, { sku: reg }, { category: reg }];
     }
 
-    if (category && category !== 'all' && category !== 'all-products') {
+    if (category) {
       query.category = category;
     }
 
@@ -177,13 +177,6 @@ const createProduct = async (req, res, next) => {
       });
     }
 
-    if (category.trim() === 'all' || category.trim() === 'all-products') {
-      return res.status(400).json({
-        success: false,
-        message: 'All Products is a filter and cannot be assigned to an individual product.'
-      });
-    }
-
     const numPrice = Number(price);
     const numMRP = Number(originalPrice || price);
     const numStock = Math.max(0, parseInt(stockQuantity, 10) || 0);
@@ -214,7 +207,7 @@ const createProduct = async (req, res, next) => {
     if (cleanImages.length === 0 && image && isValidImageUrl(image)) {
       cleanImages.push(image.trim());
     }
-    const primaryImage = cleanImages[0] || (image && isValidImageUrl(image) ? image.trim() : '/images/products/all_shine_dishwash_gel_500ml.png');
+    const primaryImage = cleanImages[0] || (image && isValidImageUrl(image) ? image.trim() : '/images/products/the_gummy_trio_hero.png');
     if (!cleanImages.includes(primaryImage)) {
       cleanImages.unshift(primaryImage);
     }
@@ -456,16 +449,7 @@ const updateProduct = async (req, res, next) => {
     } = req.body;
 
     if (name) product.name = name.trim();
-    if (category) {
-      const cleanCat = category.trim();
-      if (cleanCat === 'all' || cleanCat === 'all-products') {
-        return res.status(400).json({
-          success: false,
-          message: 'All Products is a filter and cannot be assigned to an individual product.'
-        });
-      }
-      product.category = cleanCat;
-    }
+    if (category) product.category = category.trim();
     if (section) product.section = section;
     if (size) product.size = size;
     if (description !== undefined) product.description = description;
@@ -796,7 +780,7 @@ const deleteProduct = async (req, res, next) => {
  */
 const uploadProductImage = async (req, res, next) => {
   try {
-    const { imageBase64, imageUrl, folder = 'asm-shine/products' } = req.body;
+    const { imageBase64, imageUrl, folder = 'zenvoro/products' } = req.body;
     const imagePayload = imageBase64 || imageUrl;
 
     if (!imagePayload) {

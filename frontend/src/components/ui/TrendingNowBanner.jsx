@@ -2,16 +2,14 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
 /**
- * ASM Shine – "Trending Now" Promotional Banner
- * Clean, full-width responsive banner component replacing outdated Diwali content.
- * Maintains native landscape aspect ratio (1024/524), eliminates CLS,
- * and navigates to the existing Hand Hygiene category page on click / "Shop Now".
+ * ZENVORO – "Trending Rituals" Promotional Banner
+ * Clean, full-width responsive banner component for wellness rituals.
  */
 export const TrendingNowBanner = ({ banners, onNavigateCategory }) => {
   const navigate = useNavigate();
 
-  const bannerImage = banners?.trendingBanner?.image || '/images/banners/trending_now_banner.jpg';
-  const targetCategory = banners?.trendingBanner?.category || 'hand_hygiene';
+  const bannerImage = banners?.trendingBanner?.image || '/images/banners/hero_banner.jpeg';
+  const targetCategory = banners?.trendingBanner?.category || 'trio_ritual';
 
   const handleBannerClick = () => {
     if (onNavigateCategory) {
@@ -22,13 +20,13 @@ export const TrendingNowBanner = ({ banners, onNavigateCategory }) => {
   };
 
   return (
-    <section className="asm-trending-banner-section" aria-label="ASM Shine Trending Now Promotional Banner">
+    <section className="zenvoro-trending-banner-section" aria-label="ZENVORO Trending Formulations Banner">
       <div
-        className="asm-trending-banner-wrap"
+        className="zenvoro-trending-banner-wrap"
         onClick={handleBannerClick}
         role="button"
         tabIndex={0}
-        aria-label="ASM Shine Trending Now - Popular choices. Trusted care. Shop Hand Wash Now"
+        aria-label="ZENVORO Trending Rituals - Pure Himalayan Ayurvedic Formulations. Shop Now"
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
@@ -38,8 +36,8 @@ export const TrendingNowBanner = ({ banners, onNavigateCategory }) => {
       >
         <img
           src={bannerImage}
-          alt="ASM Shine Trending Now - Popular choices. Trusted care. Shop Hand Wash"
-          className="asm-trending-banner-img"
+          alt="ZENVORO Trending Rituals - Pure Ayurvedic Formulations"
+          className="zenvoro-trending-banner-img"
           width="1024"
           height="524"
           loading="lazy"
@@ -50,6 +48,5 @@ export const TrendingNowBanner = ({ banners, onNavigateCategory }) => {
   );
 };
 
-// Backward-compatible alias for any legacy imports
 export const DiwaliSaleSection = TrendingNowBanner;
 export default TrendingNowBanner;

@@ -1,801 +1,308 @@
-// ASM SHINE - Backend Seed Data (Products, Categories, Banners, Initial Cart)
-
-const initialProducts = [
+const seedProducts = [
   {
-    "id": "asm_toilet_1",
-    "name": "ASM Shine Ultra Power Disinfectant Toilet & Tile Cleaner (Angled Nozzle Gel)",
-    "shortName": "ASM Shine Ultra Power Toilet Cleaner 1L...",
-    "brand": "ASM SHINE",
-    "category": "toilet_care",
-    "section": "best_sellers",
-    "size": "1 Liter (10x Max Stain Removal)",
-    "price": 189,
-    "originalPrice": 260,
-    "discountPercent": 27,
-    "rating": 4.9,
-    "reviewCount": "3,420",
-    "ratingsCount": "8,950",
-    "image": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936165/asm-shine/products/asm_tile_cleaner_500ml.jpg",
-    "badge": "BEST SELLER",
-    "inStock": true,
-    "assured": true,
-    "companionId": "asm_bath_1",
-    "comboDiscount": 59,
-    "comboSavingsPercent": 20,
-    "description": "Specialized high-viscosity blue clinging formula engineered for deep ceramic sanitization. Eradicates 99.9% of disease-causing germs, effortlessly dissolves stubborn yellow urine stains & limescale, leaving a long-lasting marine breeze fragrance.",
-    "availableSizes": [],
-    "highlights": [
-      "10X Power Stain Cutter: Dissolves stubborn hard water limescale and yellow stains",
-      "Kills 99.9% disease-causing germs and bacteria certified by NABL labs",
-      "Ultra-thick clinging gel formula stays longer on vertical bowl surfaces for effortless cleaning",
-      "Angled curved nozzle reaches beneath the inner rim effortlessly",
-      "Safe for both Indian style and Western commodes, vitrified ceramics & septic tanks"
+    id: 'prod_1',
+    name: 'ZENVORO Shilajit Gummies (Strength, Stamina & Vitality)',
+    shortName: 'ZENVORO Shilajit Gummies',
+    slug: 'zenvoro-shilajit-gummies',
+    brand: 'ZENVORO',
+    category: 'inner_power',
+    section: 'best_sellers',
+    size: '30 Gummies',
+    price: 480,
+    originalPrice: 599,
+    discountPercent: 20,
+    stockQuantity: 150,
+    inStock: true,
+    status: 'active',
+    isActive: true,
+    rating: 4.9,
+    reviewCount: '1,840',
+    ratingsCount: '4,920',
+    image: '/images/products/shilazeetgummy.jpeg',
+    backImage: '/images/products/shelazeetgumy back.jpeg',
+    images: [
+      '/images/products/shilazeetgummy.jpeg',
+      '/images/products/shelazeetgumy back.jpeg'
     ],
-    "specifications": {
-      "Form": "Thick Clinging Liquid Gel",
-      "Fragrance": "Ocean Fresh Marine Breeze",
-      "Germ Kill Rate": "99.9% Micro-organisms",
-      "Suitable For": "Western & Indian Ceramic Commode Bowls",
-      "Shelf Life": "24 Months from Mfd",
-      "Manufactured By": "ASM Shine Hygiene Labs Pvt Ltd"
+    badge: '20% OFF',
+    assured: true,
+    companionId: 'prod_2',
+    comboDiscount: 480,
+    comboSavingsPercent: 25,
+    description: 'Made with pure Himalayan Shilajit for peak performance. Enriched with 250mg purified Shilajit resin per chewable gummy in delicious tamarind flavour. Boosts overall well-being, male health, and stamina.',
+    availableSizes: [
+      { size: '30 Gummies (1 Bottle)', price: 480, originalPrice: 599, discount: '20% off', stockQuantity: 50, inStock: true },
+      { size: '60 Gummies (Pack of 2)', price: 939, originalPrice: 1198, discount: '22% off', stockQuantity: 50, inStock: true },
+      { size: '90 Gummies (Pack of 3)', price: 1379, originalPrice: 1797, discount: '23% off', stockQuantity: 50, inStock: true }
+    ],
+    highlights: [
+      '250mg Purified Himalayan Shilajit Resin per chewable gummy',
+      'Rich in natural Fulvic Acid & 84+ essential ionic trace minerals',
+      'Boosts physical stamina, energy, male health & vitality',
+      'Delicious Natural Tamarind Flavour with zero bitter aftertaste',
+      'Ayurvedic Proprietary Medicine, 100% Vegetarian & Lab Certified'
+    ],
+    specifications: {
+      'Form': 'Chewable Herbal Gummies',
+      'Quantity': '30 Gummies (Bottle)',
+      'Key Ingredient': 'Shilajit Resin (Asphaltum punjabianum) 250mg',
+      'Flavour': 'Tamarind Flavour',
+      'Dosage': 'Two gummies daily or as directed by the physician',
+      'Diet Type': '100% Vegetarian (Green Dot)',
+      'Country of Origin': 'India',
+      'Shelf Life': '24 Months'
     },
-    "reviews": [
+    marketplaceLinks: {
+      amazon: 'https://www.amazon.in/s?k=Zenvoro+Shilajit+Gummies',
+      flipkart: 'https://www.flipkart.com/search?q=Zenvoro+Shilajit+Gummies',
+      meesho: 'https://www.meesho.com/search?q=Zenvoro+Gummies'
+    },
+    reviews: [
       {
-        "id": "rev_t1_1",
-        "author": "Rohit Verma",
-        "location": "New Delhi",
-        "rating": 5,
-        "date": "Yesterday",
-        "title": "Much better thickness and cleaning than Harpic!",
-        "comment": "The thick blue gel clings immediately to the sides and cleaned 6-month-old hard water stains in 10 minutes without harsh fumes."
+        id: 'rev_1',
+        author: 'Vikramaditya Rathore',
+        location: 'Mumbai, Maharashtra',
+        rating: 5,
+        date: '2 days ago',
+        title: 'Delicious taste and great energy boost!',
+        comment: 'I hated the bitter taste of Shilajit resin, but these gummies taste amazing with tamarind flavor. Within 4 days my afternoon fatigue was completely gone. 10/10 product!'
       },
       {
-        "id": "rev_t1_2",
-        "author": "Pooja Sharma",
-        "location": "Jaipur, Rajasthan",
-        "rating": 5,
-        "date": "4 days ago",
-        "title": "Sparkling clean commode",
-        "comment": "Smells like a premium fresh hotel restroom. Very satisfied with ASM Shine quality."
+        id: 'rev_2',
+        author: 'Arjun Singhania',
+        location: 'Bengaluru, Karnataka',
+        rating: 5,
+        date: '1 week ago',
+        title: 'Authentic Shilajit benefits in gummy form',
+        comment: 'Very convenient to take daily. The packaging is premium and the gummies are soft and fresh. Highly recommended.'
       }
-    ],
-    "imageData": {
-      "url": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936165/asm-shine/products/asm_tile_cleaner_500ml.jpg",
-      "secureUrl": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936165/asm-shine/products/asm_tile_cleaner_500ml.jpg",
-      "publicId": "asm-shine/products/asm_tile_cleaner_500ml",
-      "alt": "ASM Shine Ultra Power Disinfectant Toilet & Tile Cleaner (Angled Nozzle Gel)",
-      "format": "jpg",
-      "bytes": 74867,
-      "width": 1200,
-      "height": 1600
-    }
+    ]
   },
   {
-    "id": "asm_glass_1",
-    "name": "ASM Shine Crystal Clear Glass & Multi-Surface Cleaner Spray (Streak-Free)",
-    "shortName": "ASM Shine Crystal Clear Glass Spray 500ml...",
-    "brand": "ASM SHINE",
-    "category": "glass_care",
-    "section": "best_sellers",
-    "size": "500 ml Trigger Spray",
-    "price": 119,
-    "originalPrice": 165,
-    "discountPercent": 28,
-    "rating": 4.8,
-    "reviewCount": "2,810",
-    "ratingsCount": "6,400",
-    "image": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936169/asm-shine/products/asm_glass_cleaner_500ml.jpg",
-    "badge": "TRENDING",
-    "inStock": true,
-    "assured": true,
-    "companionId": "asm_toilet_1",
-    "comboDiscount": 45,
-    "comboSavingsPercent": 18,
-    "description": "Advanced streak-free glass and multi-surface cleaner powered by Shine-Boosters. Effortlessly dissolves fingerprint grease, dust, water marks, and atmospheric haze on mirrors, windows, TV screens, dining tables, and car windshields.",
-    "availableSizes": [],
-    "highlights": [
-      "100% Streak-Free Crystal Clarity with Anti-Dust Shield Technology",
-      "Cuts through oily smudges, fingerprint grease, and haze in one quick swipe",
-      "Dual-mode adjustable spray nozzle (Wide Mist / Direct Jet Stream)",
-      "Multi-surface compatible: Glass, Mirrors, Dining Tables, Laminated Wood & Car Glass",
-      "Refreshing Sparkling Ocean fragrance leaves rooms smelling crisp and fresh"
+    id: 'prod_2',
+    name: 'ZENVORO Ashwagandha Gummies (Stress Relief & Vitality)',
+    shortName: 'ZENVORO Ashwagandha Gummies',
+    slug: 'zenvoro-ashwagandha-gummies',
+    brand: 'ZENVORO',
+    category: 'brain_focus',
+    section: 'best_sellers',
+    size: '30 Gummies',
+    price: 424,
+    originalPrice: 499,
+    discountPercent: 15,
+    stockQuantity: 120,
+    inStock: true,
+    status: 'active',
+    isActive: true,
+    rating: 4.8,
+    reviewCount: '1,210',
+    ratingsCount: '3,450',
+    image: '/images/products/Aswgantha gummy.jpeg',
+    backImage: '/images/products/Aswagantha gummy back.jpeg',
+    images: [
+      '/images/products/Aswgantha gummy.jpeg',
+      '/images/products/Aswagantha gummy back.jpeg'
     ],
-    "specifications": {
-      "Form": "Active Liquid Spray",
-      "Fragrance": "Ocean Mint Sparkle",
-      "Key Actives": "Isopropyl Alcohol & Anti-Static Polymers",
-      "Surfaces": "Glass, Mirrors, Acrylic, Car Windows, Appliances",
-      "Shelf Life": "24 Months",
-      "Manufactured By": "ASM Shine Hygiene Labs Pvt Ltd"
+    badge: '15% OFF',
+    assured: true,
+    companionId: 'prod_3',
+    comboDiscount: 299,
+    comboSavingsPercent: 22,
+    description: 'Formulated with premium Ashwagandha extract (150mg) enhanced with BioPerine® (5mg) and Vitamin B6 (1.2mg) for maximum absorption. Relieves everyday stress, calms the mind, and fuels sustained energy.',
+    availableSizes: [
+      { size: '30 Gummies (1 Bottle)', price: 424, originalPrice: 499, discount: '15% off', stockQuantity: 60, inStock: true },
+      { size: '60 Gummies (Pack of 2)', price: 829, originalPrice: 998, discount: '17% off', stockQuantity: 60, inStock: true }
+    ],
+    highlights: [
+      '150mg Premium Ashwagandha Extract per chewable gummy',
+      'Infused with 5mg BioPerine® (Piperine) for accelerated bio-absorption',
+      'Enriched with Vitamin B6 (63.16% RDA) for nerve health & relaxation',
+      'Clinically proven adaptogen to lower cortisol & anxiety levels',
+      'Natural Mixed Fruit Flavour, 100% Vegetarian, Gelatin-Free'
+    ],
+    specifications: {
+      'Form': 'Chewable Nutraceutical Gummies',
+      'Quantity': '30 Gummies (Bottle)',
+      'Key Ingredients': 'Ashwagandha 150mg, BioPerine® 5mg, Vitamin B6 1.2mg',
+      'Flavour': 'Natural Mixed Fruit Flavour',
+      'Dosage': 'Take 1 Gummy daily or as directed by Healthcare Professional',
+      'Diet Type': '100% Vegetarian',
+      'Country of Origin': 'India',
+      'Shelf Life': '24 Months'
     },
-    "reviews": [
+    reviews: [
       {
-        "id": "rev_g1_1",
-        "author": "Ananya Sen",
-        "location": "Kolkata, West Bengal",
-        "rating": 5,
-        "date": "3 days ago",
-        "title": "Zero streaks on dressing table mirror",
-        "comment": "Used it on dining glass and car windshield. Dries in seconds with absolute zero haze or cloudy lines!"
+        id: 'rev_3',
+        author: 'Rohan Mehta',
+        location: 'Gurugram, Haryana',
+        rating: 5,
+        date: '3 days ago',
+        title: 'Calms stress and helps sleep peacefully',
+        comment: 'Taking one gummy after work has made a huge difference. Stress dissolves easily and I wake up fresh without feeling groggy.'
+      },
+      {
+        id: 'rev_4',
+        author: 'Ananya Deshmukh',
+        location: 'Pune, Maharashtra',
+        rating: 5,
+        date: '5 days ago',
+        title: 'Great fruit taste, effective results',
+        comment: 'Love the mixed fruit flavor. Helped immensely with work stress.'
       }
-    ],
-    "imageData": {
-      "url": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936169/asm-shine/products/asm_glass_cleaner_500ml.jpg",
-      "secureUrl": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936169/asm-shine/products/asm_glass_cleaner_500ml.jpg",
-      "publicId": "asm-shine/products/asm_glass_cleaner_500ml",
-      "alt": "ASM Shine Crystal Clear Glass & Multi-Surface Cleaner Spray (Streak-Free)",
-      "format": "jpg",
-      "bytes": 150647,
-      "width": 1024,
-      "height": 1536
-    }
+    ]
   },
   {
-    "id": "asm_bath_1",
-    "name": "ASM Shine Heavy-Duty Bathroom & Ceramic Tiles Descaler Cleaner",
-    "shortName": "ASM Shine Heavy-Duty Bathroom Descaler 1L...",
-    "brand": "ASM SHINE",
-    "category": "bathroom_care",
-    "section": "best_sellers",
-    "size": "1 Liter Active Gel",
-    "price": 179,
-    "originalPrice": 249,
-    "discountPercent": 28,
-    "rating": 4.9,
-    "reviewCount": "2,450",
-    "ratingsCount": "5,800",
-    "image": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936166/asm-shine/products/asm_tile_cleaner_1l.jpg",
-    "badge": "HARD WATER SPECIALIST",
-    "inStock": true,
-    "assured": true,
-    "companionId": "asm_glass_1",
-    "comboDiscount": 50,
-    "comboSavingsPercent": 20,
-    "description": "Engineered specifically for Indian hard water conditions. Dissolves stubborn calcium deposits, white limescale, rust marks, and slippery soap scum from bathroom floor tiles, wall ceramics, washbasins, and chrome fixtures without harsh fumes.",
-    "availableSizes": [],
-    "highlights": [
-      "Hard Water Specialist: Removes stubborn white salt buildup & water marks instantly",
-      "Restores original glossy shine to dull ceramic tiles and washbasins",
-      "Non-corrosive to grout lines and modern stainless steel tap fittings",
-      "Anti-Bacterial formulation kills 99.9% bathroom fungi, mold and bacteria",
-      "Pleasant floral citrus aroma without pungent acid fumes"
+    id: 'prod_3',
+    name: 'ZENVORO Multivitamin Gummies (Complete Daily Nutrition)',
+    shortName: 'ZENVORO Multivitamin Gummies',
+    slug: 'zenvoro-multivitamin-gummies',
+    brand: 'ZENVORO',
+    category: 'deep_recovery',
+    section: 'best_sellers',
+    size: '30 Gummies',
+    price: 424,
+    originalPrice: 499,
+    discountPercent: 15,
+    stockQuantity: 140,
+    inStock: true,
+    status: 'active',
+    isActive: true,
+    rating: 4.9,
+    reviewCount: '980',
+    ratingsCount: '2,860',
+    image: '/images/products/Multivitamin gummy.jpeg',
+    backImage: '/images/products/multivitamin gummy back.jpeg',
+    images: [
+      '/images/products/Multivitamin gummy.jpeg',
+      '/images/products/multivitamin gummy back.jpeg'
     ],
-    "specifications": {
-      "Form": "Thick Foaming Action Gel",
-      "Fragrance": "Citrus Pine Fresh",
-      "Acids": "Zero Harsh Hydrochloric Fumes (Organic Safe Descaling Formula)",
-      "Surfaces": "Floor Tiles, Wall Tiles, Sinks, Shower Glass, Chrome Faucets",
-      "Shelf Life": "24 Months",
-      "Manufactured By": "ASM Shine Hygiene Labs Pvt Ltd"
+    badge: '15% OFF',
+    assured: true,
+    companionId: 'prod_1',
+    comboDiscount: 299,
+    comboSavingsPercent: 20,
+    description: 'Comprehensive daily health supplement packed with essential Vitamins (A, B-Complex, C, D2) and vital Minerals (Iron, Magnesium, Zinc, Selenium). Boosts immune defense, vision health, and all-day vitality.',
+    availableSizes: [
+      { size: '30 Gummies (1 Bottle)', price: 424, originalPrice: 499, discount: '15% off', stockQuantity: 70, inStock: true },
+      { size: '60 Gummies (Pack of 2)', price: 829, originalPrice: 998, discount: '17% off', stockQuantity: 70, inStock: true }
+    ],
+    highlights: [
+      'Complete spectrum of essential multivitamins & trace minerals',
+      'Fortified with Vitamin A, B-Complex (B1, B2, B6, Biotin), C & D2',
+      'Loaded with Zinc, Magnesium, Iron & Selenium for immune barrier',
+      'Promotes healthy vision, hair, skin, and muscular wellness',
+      'Delicious Mix Fruit Flavour that makes daily nutrition fun & effortless'
+    ],
+    specifications: {
+      'Form': 'Chewable Health Supplement Gummies',
+      'Quantity': '30 Gummies (Bottle)',
+      'Vitamins': 'Vitamin A, B1, B2, B3, B6, Biotin, Vitamin C, Vitamin D2',
+      'Minerals': 'Iron, Magnesium, Manganese, Iodine, Zinc, Selenium',
+      'Flavour': 'Delicious Mix Fruit Flavour',
+      'Dosage': 'Children (4-6 yr): 1 Gummy / Adults: 2 Gummies daily',
+      'Diet Type': '100% Vegetarian',
+      'Country of Origin': 'India',
+      'Shelf Life': '24 Months'
     },
-    "reviews": [
+    reviews: [
       {
-        "id": "rev_b1_1",
-        "author": "Karan Malhotra",
-        "location": "Gurugram, Haryana",
-        "rating": 5,
-        "date": "2 days ago",
-        "title": "Finally something that cleaned our Borewell water stains",
-        "comment": "Our water has severe TDS and creates white crust on bathroom tiles. ASM Shine descaler dissolved it effortlessly."
-      }
-    ],
-    "imageData": {
-      "url": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936166/asm-shine/products/asm_tile_cleaner_1l.jpg",
-      "secureUrl": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936166/asm-shine/products/asm_tile_cleaner_1l.jpg",
-      "publicId": "asm-shine/products/asm_tile_cleaner_1l",
-      "alt": "ASM Shine Heavy-Duty Bathroom & Ceramic Tiles Descaler Cleaner",
-      "format": "jpg",
-      "bytes": 119723,
-      "width": 1023,
-      "height": 1537
-    }
-  },
-  {
-    "id": "asm_floor_1",
-    "name": "ASM Shine Lemon Fresh Surface & Floor Cleaner Liquid Disinfectant",
-    "shortName": "ASM Shine Citrus Fresh Floor Cleaner 2L...",
-    "brand": "ASM SHINE",
-    "category": "floor_care",
-    "section": "best_sellers",
-    "size": "2 Liters Economy Family Pack",
-    "price": 269,
-    "originalPrice": 399,
-    "discountPercent": 33,
-    "rating": 4.8,
-    "reviewCount": "4,120",
-    "ratingsCount": "10,200",
-    "image": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936170/asm-shine/products/asm_floor_cleaner_lemon_1l.jpg",
-    "badge": "FAMILY FAVORITE",
-    "inStock": true,
-    "assured": true,
-    "companionId": "asm_toilet_1",
-    "comboDiscount": 60,
-    "comboSavingsPercent": 22,
-    "description": "All-in-one floor sanitizing formula that delivers spotless shine with hospital-grade disinfection. Dissolves sticky food spills, muddy paw marks, and greasy footwear grime across marble, granite, mosaic, and vitrified tiles.",
-    "availableSizes": [],
-    "highlights": [
-      "Hospital-grade bactericidal & antiviral disinfection certified",
-      "Leaves zero sticky residue with a brilliant mirror-gloss reflection",
-      "Pet & child safe formula after quick drying",
-      "Infused with natural Orange & Bergamot citrus essential oils",
-      "1 cap in half bucket water cleans up to 1,500 sq ft floor space"
-    ],
-    "specifications": {
-      "Form": "Concentrated Disinfectant Liquid",
-      "Fragrance": "Zesty Citrus Orange & Pine",
-      "Coverage": "1 Cap (15ml) per 4 Liters water",
-      "Surfaces": "Vitrified Tiles, Marble, Granite, Ceramic, Parquet Flooring",
-      "Shelf Life": "24 Months",
-      "Manufactured By": "ASM Shine Hygiene Labs Pvt Ltd"
-    },
-    "reviews": [
+        id: 'rev_5',
+        author: 'Kavita Chawla',
+        location: 'New Delhi, Delhi',
+        rating: 5,
+        date: '4 days ago',
+        title: 'Best tasting daily multivitamin!',
+        comment: 'My whole family loves these gummies. It covers all daily essentials from Vitamin A to Zinc, and taking vitamins has never been this tasty and enjoyable.'
+      },
       {
-        "id": "rev_fl_1",
-        "author": "Sunita Aggarwal",
-        "location": "Noida, UP",
-        "rating": 5,
-        "date": "5 days ago",
-        "title": "Fragrance lasts for hours",
-        "comment": "Floors shine like a mirror and the citrus fragrance makes the entire living room feel like a 5-star spa."
+        id: 'rev_6',
+        author: 'Siddharth Nair',
+        location: 'Hyderabad, Telangana',
+        rating: 5,
+        date: '1 week ago',
+        title: 'Energy and immunity boost in a gummy',
+        comment: 'Noticed a clear improvement in my daily energy and immunity. 100% vegetarian and gentle on the stomach.'
       }
-    ],
-    "imageData": {
-      "url": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936170/asm-shine/products/asm_floor_cleaner_lemon_1l.jpg",
-      "secureUrl": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936170/asm-shine/products/asm_floor_cleaner_lemon_1l.jpg",
-      "publicId": "asm-shine/products/asm_floor_cleaner_lemon_1l",
-      "alt": "ASM Shine Lemon Fresh Surface & Floor Cleaner Liquid Disinfectant",
-      "format": "jpg",
-      "bytes": 111974,
-      "width": 1087,
-      "height": 1447
-    }
-  },
-  {
-    "id": "asm_dish_1",
-    "name": "ASM Shine Smart Wash Dishwash Liquid (Lemon Fresh Grease Cutting)",
-    "shortName": "ASM Shine Turbo Lemon Dishwash Gel 1L...",
-    "brand": "ASM SHINE",
-    "category": "dishwash",
-    "section": "everyday_essentials",
-    "size": "1 Liter Deep Grease Buster",
-    "price": 149,
-    "originalPrice": 210,
-    "discountPercent": 29,
-    "rating": 4.9,
-    "reviewCount": "3,190",
-    "ratingsCount": "7,800",
-    "image": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936177/asm-shine/products/asm_dishwash_liquid_500ml.jpg",
-    "badge": "HIGH FOAM",
-    "inStock": true,
-    "assured": true,
-    "companionId": "asm_kitchen_1",
-    "comboDiscount": 45,
-    "comboSavingsPercent": 19,
-    "description": "Powered by 100 concentrated lemons. Cuts through burnt ghee, stubborn oil, and masala curry pots in seconds without white residue. Enriched with aloe extract to keep hands ultra-soft during daily washing.",
-    "availableSizes": [],
-    "highlights": [
-      "Cuts through stubborn burnt grease, oily kadhai residue, and egg smell",
-      "Just 1 teaspoon cleans an entire sink full of everyday utensils",
-      "Zero chalky white residue on stainless steel, glass, and bone china",
-      "Dermatologically tested gentle on hands with natural Aloe Vera moisturizing",
-      "100% Food-grade safe quick rinse formula"
-    ],
-    "specifications": {
-      "Form": "Concentrated Ultra-Viscous Green Gel",
-      "Fragrance": "Crisp Sun-Ripened Lemon",
-      "Enzymes": "Bio-Active Protease & Amylase Grease Cutters",
-      "Utensil Types": "Stainless Steel, Non-Stick Cookware, Glass, Melamine, Brass",
-      "Shelf Life": "24 Months",
-      "Manufactured By": "ASM Shine Hygiene Labs Pvt Ltd"
-    },
-    "reviews": [
-      {
-        "id": "rev_d1_1",
-        "author": "Meera Joshi",
-        "location": "Ahmedabad, Gujarat",
-        "rating": 5,
-        "date": "1 week ago",
-        "title": "Best dishwash gel, hands do not become dry",
-        "comment": "Takes out fried food oil with one touch of sponge and hands stay moisturized."
-      }
-    ],
-    "imageData": {
-      "url": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936177/asm-shine/products/asm_dishwash_liquid_500ml.jpg",
-      "secureUrl": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936177/asm-shine/products/asm_dishwash_liquid_500ml.jpg",
-      "publicId": "asm-shine/products/asm_dishwash_liquid_500ml",
-      "alt": "ASM Shine Smart Wash Dishwash Liquid (Lemon Fresh Grease Cutting)",
-      "format": "jpg",
-      "bytes": 111870,
-      "width": 1086,
-      "height": 1448
-    }
-  },
-  {
-    "id": "asm_kitchen_1",
-    "name": "ASM Shine Multipurpose Kitchen & Surface Cleaner Spray (Lemon Power)",
-    "shortName": "ASM Shine Kitchen Degreaser & Chimney Spray...",
-    "brand": "ASM SHINE",
-    "category": "kitchen_care",
-    "section": "everyday_essentials",
-    "size": "500 ml Foaming Trigger Spray",
-    "price": 199,
-    "originalPrice": 299,
-    "discountPercent": 33,
-    "rating": 4.8,
-    "reviewCount": "1,740",
-    "ratingsCount": "4,200",
-    "image": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936180/asm-shine/products/asm_multipurpose_cleaner_500ml.jpg",
-    "badge": "HEAVY DUTY",
-    "inStock": true,
-    "assured": true,
-    "companionId": "asm_dish_1",
-    "comboDiscount": 50,
-    "comboSavingsPercent": 20,
-    "description": "Industrial strength oil and carbon dissolver for household and commercial kitchens. Cuts through hardened chimney mesh oil, gas stove burnt grease, microwave splatters, and exhaust fan grime without abrasive scrubbing.",
-    "availableSizes": [],
-    "highlights": [
-      "Penetrates hardened cooking oil and carbon deposits in 3 minutes",
-      "Self-acting clinging foam lifts grease from chimney baffle filters effortlessly",
-      "Safe on stainless steel, toughened gas stove glass, ceramic backsplashes, and air fryers",
-      "Non-flammable, chlorine-free and safe for indoor kitchen use",
-      "Eliminates pungent rancid oil odors leaving a fresh lemon zest scent"
-    ],
-    "specifications": {
-      "Form": "Active Penetrating Clinging Foam",
-      "Fragrance": "Citrus Zest",
-      "Applications": "Chimney Baffle Filters, Gas Stove Hobs, Exhaust Fans, Ovens",
-      "Action Time": "3 to 5 Minutes Soak Time",
-      "Shelf Life": "24 Months",
-      "Manufactured By": "ASM Shine Hygiene Labs Pvt Ltd"
-    },
-    "reviews": [
-      {
-        "id": "rev_k1_1",
-        "author": "Vikas Chawla",
-        "location": "Chandigarh",
-        "rating": 5,
-        "date": "3 days ago",
-        "title": "Cleaned our kitchen chimney filters like brand new",
-        "comment": "Just sprayed, waited 5 minutes, and rinsed with warm water. All black sticky grease melted away!"
-      }
-    ],
-    "imageData": {
-      "url": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936180/asm-shine/products/asm_multipurpose_cleaner_500ml.jpg",
-      "secureUrl": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936180/asm-shine/products/asm_multipurpose_cleaner_500ml.jpg",
-      "publicId": "asm-shine/products/asm_multipurpose_cleaner_500ml",
-      "alt": "ASM Shine Multipurpose Kitchen & Surface Cleaner Spray (Lemon Power)",
-      "format": "jpg",
-      "bytes": 126495,
-      "width": 1088,
-      "height": 1445
-    }
-  },
-  {
-    "id": "asm_laundry_1",
-    "name": "ASM Shine Matic Ultra Laundry Detergent Liquid (Stain Defender)",
-    "shortName": "ASM Shine Matic Ultra Laundry Liquid 2L...",
-    "brand": "ASM SHINE",
-    "category": "laundry_care",
-    "section": "everyday_essentials",
-    "size": "5 Liters Economy Canister",
-    "price": 349,
-    "originalPrice": 499,
-    "discountPercent": 30,
-    "rating": 4.8,
-    "reviewCount": "2,110",
-    "ratingsCount": "5,300",
-    "image": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936181/asm-shine/products/asm_laundry_detergent_5l.jpg",
-    "badge": "FABRIC CARE",
-    "inStock": true,
-    "assured": true,
-    "companionId": "asm_floor_1",
-    "comboDiscount": 70,
-    "comboSavingsPercent": 22,
-    "description": "Advanced micro-enzyme detergent liquid engineered for both Front Load and Top Load automatic washing machines. Eliminates stubborn cuff and collar grime, tea spills, and food stains while locking in fabric brightness.",
-    "availableSizes": [],
-    "highlights": [
-      "Triple Enzyme Stain Lifter: Removes tea, coffee, grease & collar stains in 1 wash",
-      "Dissolves 100% instantly in water with zero powdery white residue on dark fabrics",
-      "Color-Lock Technology preserves vibrant fabric colors and softness",
-      "Universal formula: Optimized for Front Load, Top Load, and Hand Wash",
-      "Infused with Parisian Spring Flower long-lasting fragrance encapsulation"
-    ],
-    "specifications": {
-      "Form": "Low-Foam Concentrated Liquid Detergent",
-      "Fragrance": "Parisian Spring Blossom",
-      "Machine Type": "Front Load, Top Load & Semi-Automatic",
-      "Dosage": "1 Measuring Cap (60ml) per standard 6-8 kg load",
-      "Shelf Life": "24 Months",
-      "Manufactured By": "ASM Shine Hygiene Labs Pvt Ltd"
-    },
-    "reviews": [
-      {
-        "id": "rev_l1_1",
-        "author": "Deepika Rao",
-        "location": "Hyderabad, Telangana",
-        "rating": 5,
-        "date": "6 days ago",
-        "title": "Clothes smell amazing even after 3 days",
-        "comment": "No white residue on black shirts. Truly high-performance liquid detergent."
-      }
-    ],
-    "imageData": {
-      "url": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936181/asm-shine/products/asm_laundry_detergent_5l.jpg",
-      "secureUrl": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936181/asm-shine/products/asm_laundry_detergent_5l.jpg",
-      "publicId": "asm-shine/products/asm_laundry_detergent_5l",
-      "alt": "ASM Shine Matic Ultra Laundry Detergent Liquid (Stain Defender)",
-      "format": "jpg",
-      "bytes": 123146,
-      "width": 1122,
-      "height": 1402
-    }
-  },
-  {
-    "id": "asm_hand_1",
-    "name": "ASM Shine PureShield Antibacterial Liquid Handwash (Lavender Care)",
-    "shortName": "ASM Shine PureShield Antibacterial Handwash 1.5L...",
-    "brand": "ASM SHINE",
-    "category": "hand_hygiene",
-    "section": "recommended",
-    "size": "1.5 Liters Value Refill Pouch",
-    "price": 179,
-    "originalPrice": 260,
-    "discountPercent": 31,
-    "rating": 4.9,
-    "reviewCount": "1,920",
-    "ratingsCount": "4,800",
-    "image": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936184/asm-shine/products/asm_handwash_lavender_500ml.jpg",
-    "badge": "MOISTURIZING",
-    "inStock": true,
-    "assured": true,
-    "companionId": "asm_glass_1",
-    "comboDiscount": 40,
-    "comboSavingsPercent": 18,
-    "description": "Dermatologist recommended antibacterial hand wash that kills 99.9% of harmful germs while providing 10x moisture. Infused with pure Aloe Vera gel, Tea Tree extract, and Vitamin E to prevent dryness from frequent washing.",
-    "availableSizes": [],
-    "highlights": [
-      "99.9% Germ Protection in 10 seconds of lathering",
-      "Enriched with organic Aloe Vera, Vitamin E, and Glycerin moisturizing complex",
-      "pH 5.5 skin-balanced formula leaves hands silky soft without tightness",
-      "Free from harmful Parabens, SLS, Triclosan, and Phthalates",
-      "Luxurious creamy lather with fresh Green Apple & Tea Tree fragrance"
-    ],
-    "specifications": {
-      "Form": "Rich Foaming Pearlescent Liquid",
-      "Fragrance": "Crisp Green Apple & Herbal Tea Tree",
-      "Skin Type": "All Skin Types, Safe for Sensitive & Children's Hands",
-      "pH Level": "5.5 Skin Balanced",
-      "Shelf Life": "24 Months",
-      "Manufactured By": "ASM Shine Hygiene Labs Pvt Ltd"
-    },
-    "reviews": [
-      {
-        "id": "rev_h1_1",
-        "author": "Dr. Neeraj Bansal",
-        "location": "Lucknow, UP",
-        "rating": 5,
-        "date": "1 week ago",
-        "title": "Very soft on hands, great germicidal action",
-        "comment": "Being a doctor I wash my hands 20 times a day. This handwash prevents drying and smells refreshing."
-      }
-    ],
-    "imageData": {
-      "url": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936184/asm-shine/products/asm_handwash_lavender_500ml.jpg",
-      "secureUrl": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936184/asm-shine/products/asm_handwash_lavender_500ml.jpg",
-      "publicId": "asm-shine/products/asm_handwash_lavender_500ml",
-      "alt": "ASM Shine PureShield Antibacterial Liquid Handwash (Lavender Care)",
-      "format": "jpg",
-      "bytes": 128890,
-      "width": 1088,
-      "height": 1445
-    }
-  },
-  {
-    "id": "asm_pine_1",
-    "name": "ASM Shine White Floor Cleaner (Clean Floors, Brighter Homes)",
-    "shortName": "ASM Shine Herbal White Pine Phenyle 5L...",
-    "brand": "ASM SHINE",
-    "category": "floor_care",
-    "section": "recommended",
-    "size": "1 Liter Bottle",
-    "price": 399,
-    "originalPrice": 599,
-    "discountPercent": 33,
-    "rating": 4.7,
-    "reviewCount": "1,640",
-    "ratingsCount": "3,900",
-    "image": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936187/asm-shine/products/asm_white_floor_cleaner_1l.jpg",
-    "badge": "HERBAL PINE",
-    "inStock": true,
-    "assured": true,
-    "companionId": "asm_toilet_1",
-    "comboDiscount": 70,
-    "comboSavingsPercent": 24,
-    "description": "Traditional high-power white phenyle infused with natural Pine Oil, Citronella, and Eucalyptus. Cleans, sanitizes, and naturally repels flies, mosquitoes, and insects from floors, corridors, and verandas.",
-    "availableSizes": [],
-    "highlights": [
-      "Pure Pine Oil concentrate creates thick snowy-white milky emulsion in water",
-      "Natural mosquito, housefly, and insect repellent action with Citronella",
-      "Powerful odor neutralizer for drainage areas, basements, and porches",
-      "Effective germicidal action on all washable hard flooring surfaces"
-    ],
-    "specifications": {
-      "Form": "Concentrated Milky Pine Emulsion",
-      "Fragrance": "Fresh Natural Pine Forest",
-      "Active": "Pure Grade 1 Pine Essential Oil",
-      "Shelf Life": "24 Months",
-      "Manufactured By": "ASM Shine Hygiene Labs Pvt Ltd"
-    },
-    "reviews": [
-      {
-        "id": "rev_p1_1",
-        "author": "Gaurav Sen",
-        "location": "Patna, Bihar",
-        "rating": 5,
-        "date": "10 days ago",
-        "title": "Keeps houseflies away completely",
-        "comment": "Very strong natural pine scent and repels insects from the courtyard."
-      }
-    ],
-    "imageData": {
-      "url": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936187/asm-shine/products/asm_white_floor_cleaner_1l.jpg",
-      "secureUrl": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936187/asm-shine/products/asm_white_floor_cleaner_1l.jpg",
-      "publicId": "asm-shine/products/asm_white_floor_cleaner_1l",
-      "alt": "ASM Shine White Floor Cleaner (Clean Floors, Brighter Homes)",
-      "format": "jpg",
-      "bytes": 72093,
-      "width": 947,
-      "height": 1600
-    }
-  },
-  {
-    "id": "asm_drain_1",
-    "name": "ASM Shine RapidAction Drain Unclogger & Odor Eliminator Gel",
-    "shortName": "ASM Shine RapidAction Drain Unclogger 500ml...",
-    "brand": "ASM SHINE",
-    "category": "bathroom_care",
-    "section": "recommended",
-    "size": "500 ml Heavy Gel",
-    "price": 149,
-    "originalPrice": 220,
-    "discountPercent": 32,
-    "rating": 4.8,
-    "reviewCount": "1,290",
-    "ratingsCount": "3,100",
-    "image": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936165/asm-shine/products/asm_tile_cleaner_500ml.jpg",
-    "badge": "INSTANT SINK CLOG FIX",
-    "inStock": true,
-    "assured": true,
-    "companionId": "asm_bath_1",
-    "comboDiscount": 40,
-    "comboSavingsPercent": 18,
-    "description": "Thick heavy-density sink gel that sinks through standing water straight to the blockage. Dissolves trapped hair, soap scum, grease, and food sludge in kitchen sinks, washbasins, and shower drains in just 15 minutes.",
-    "availableSizes": [],
-    "highlights": [
-      "Heavy density gel cuts through standing water directly to the clog",
-      "Dissolves hair clumps, cooking grease, and soap scum in 15 minutes",
-      "Safe for all PVC pipes, septic systems, and chrome drain covers",
-      "Eliminates foul drain odors and sewage gasses permanently"
-    ],
-    "specifications": {
-      "Form": "High-Density Clog-Penetrating Caustic Gel",
-      "Action Time": "15 - 30 Minutes",
-      "Compatibility": "PVC, Cast Iron, ABS Plastic, Septic Tanks",
-      "Shelf Life": "24 Months",
-      "Manufactured By": "ASM Shine Hygiene Labs Pvt Ltd"
-    },
-    "reviews": [
-      {
-        "id": "rev_dr_1",
-        "author": "Sanjay Verma",
-        "location": "Delhi NCR",
-        "rating": 5,
-        "date": "2 weeks ago",
-        "title": "Unclogged kitchen sink in 15 mins",
-        "comment": "Water was overflowing in the sink. Poured half a bottle, waited 15 minutes, flushed with hot water and problem was solved."
-      }
-    ],
-    "imageData": {
-      "url": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936165/asm-shine/products/asm_tile_cleaner_500ml.jpg",
-      "secureUrl": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936165/asm-shine/products/asm_tile_cleaner_500ml.jpg",
-      "publicId": "asm-shine/products/asm_tile_cleaner_500ml",
-      "alt": "ASM Shine RapidAction Drain Unclogger & Odor Eliminator Gel",
-      "format": "jpg",
-      "bytes": 74867,
-      "width": 1200,
-      "height": 1600
-    }
-  },
-  {
-    "id": "asm_floor_apple",
-    "name": "ASM Shine Green Apple Surface & Floor Cleaner Liquid Disinfectant",
-    "shortName": "ASM Shine Green Apple Floor Cleaner 1L...",
-    "brand": "ASM SHINE",
-    "category": "floor_care",
-    "section": "everyday_essentials",
-    "size": "1 Liter Bottle",
-    "price": 149,
-    "originalPrice": 219,
-    "discountPercent": 32,
-    "rating": 4.8,
-    "reviewCount": "2,150",
-    "ratingsCount": "5,120",
-    "image": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936189/asm-shine/products/asm_floor_cleaner_apple_1l.jpg",
-    "badge": "NATURAL APPLE",
-    "inStock": true,
-    "assured": true,
-    "companionId": "asm_floor_1",
-    "comboDiscount": 45,
-    "comboSavingsPercent": 18,
-    "description": "Enriched with natural green apple extracts. Delivers high-gloss shine, hospital-grade germ defense, and long-lasting freshness on marble, tiles, granite, and mosaic.",
-    "availableSizes": [],
-    "highlights": [
-      "Natural Green Apple Extract formulation",
-      "99.9% Germ Defense certified laboratory tested",
-      "Leaves zero sticky streaks on tiles & Italian marble",
-      "Child & pet safe formulation"
-    ],
-    "specifications": {
-      "Form": "Concentrated Disinfectant Liquid",
-      "Fragrance": "Crisp Green Apple",
-      "Surfaces": "Vitrified Tiles, Marble, Granite, Ceramic",
-      "Shelf Life": "24 Months",
-      "Manufactured By": "ASM Shine Hygiene Labs Pvt Ltd"
-    },
-    "reviews": [
-      {
-        "id": "rev_fa_1",
-        "author": "Kavita Singhal",
-        "location": "Delhi",
-        "rating": 5,
-        "date": "3 days ago",
-        "title": "Fresh green apple fragrance",
-        "comment": "Leaves floor shining and smelling so clean."
-      }
-    ],
-    "imageData": {
-      "url": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936189/asm-shine/products/asm_floor_cleaner_apple_1l.jpg",
-      "secureUrl": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936189/asm-shine/products/asm_floor_cleaner_apple_1l.jpg",
-      "publicId": "asm-shine/products/asm_floor_cleaner_apple_1l",
-      "alt": "ASM Shine Green Apple Surface & Floor Cleaner Liquid Disinfectant",
-      "format": "jpg",
-      "bytes": 100660,
-      "width": 1200,
-      "height": 1600
-    }
-  },
-  {
-    "id": "asm_hand_rose",
-    "name": "ASM Shine PureShield Antibacterial Liquid Handwash (Rose Care)",
-    "shortName": "ASM Shine PureShield Rose Handwash 500ml...",
-    "brand": "ASM SHINE",
-    "category": "hand_hygiene",
-    "section": "recommended",
-    "size": "500 ml Pump Bottle",
-    "price": 129,
-    "originalPrice": 185,
-    "discountPercent": 30,
-    "rating": 4.9,
-    "reviewCount": "1,420",
-    "ratingsCount": "3,650",
-    "image": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936193/asm-shine/products/asm_handwash_rose_500ml.jpg",
-    "badge": "ROSE CARE",
-    "inStock": true,
-    "assured": true,
-    "companionId": "asm_hand_1",
-    "comboDiscount": 35,
-    "comboSavingsPercent": 16,
-    "description": "Gentle foaming rose hand wash infused with natural rose extracts and moisturizers. Kills 99.9% germs while keeping hands smooth, soft, and delicately perfumed.",
-    "availableSizes": [],
-    "highlights": [
-      "Infused with Pure Rose Water & Moisturizing Glycerin",
-      "Kills 99.9% germs in 10 seconds of washing",
-      "pH 5.5 skin-balanced gentle care",
-      "Free from Parabens & harsh chemicals"
-    ],
-    "specifications": {
-      "Form": "Pearlescent Foaming Liquid",
-      "Fragrance": "Natural Fresh Rose Blossom",
-      "Skin Type": "All Skin Types, Soft on Hands",
-      "Shelf Life": "24 Months",
-      "Manufactured By": "ASM Shine Hygiene Labs Pvt Ltd"
-    },
-    "reviews": [
-      {
-        "id": "rev_hr_1",
-        "author": "Preeti Goyal",
-        "location": "Jaipur",
-        "rating": 5,
-        "date": "1 week ago",
-        "title": "Hands feel so smooth",
-        "comment": "The rose scent is very natural and does not dry out hands even after repeated use."
-      }
-    ],
-    "imageData": {
-      "url": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936193/asm-shine/products/asm_handwash_rose_500ml.jpg",
-      "secureUrl": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792936193/asm-shine/products/asm_handwash_rose_500ml.jpg",
-      "publicId": "asm-shine/products/asm_handwash_rose_500ml",
-      "alt": "ASM Shine PureShield Antibacterial Liquid Handwash (Rose Care)",
-      "format": "jpg",
-      "bytes": 133336,
-      "width": 1024,
-      "height": 1536
-    }
+    ]
   }
 ];
 
-const { OFFICIAL_CATEGORIES: initialCategories } = require('../config/categories');
+const seedCategories = [
+  { id: 'inner_power', name: 'Shilajit Gummies', icon: 'Flame', description: 'Strength, Stamina & Male Vitality' },
+  { id: 'brain_focus', name: 'Ashwagandha', icon: 'Brain', description: 'Stress Relief, Calm Mind & Nootropic Focus' },
+  { id: 'deep_recovery', name: 'Multivitamins', icon: 'Moon', description: 'Complete Daily Nutrition & Cellular Recovery' },
+  { id: 'trio_ritual', name: 'The Gummy Trio', icon: 'Sparkles', description: 'The Complete Ayurvedic Wellness Ritual' }
+];
 
-const initialBanners = {
-  "announcement": {
-    "text": "✨ ASM Shine New Launch Special: Flat 10% OFF with code LAUNCH10 | Free Doorstep Express Delivery",
-    "code": "LAUNCH10",
-    "discount": "10% OFF"
+const seedCoupons = [
+  {
+    code: 'GAURAV5',
+    description: 'Diwali Festive Special: Extra 5% OFF',
+    discountType: 'percentage',
+    discountValue: 5,
+    minOrderValue: 200,
+    isActive: true
   },
-  "heroSlides": [
+  {
+    code: 'ZEN5',
+    description: 'Maison Welcome: Extra 5% OFF',
+    discountType: 'percentage',
+    discountValue: 5,
+    minOrderValue: 200,
+    isActive: true
+  },
+  {
+    code: 'SPECIAL5',
+    description: 'Exclusive 5% OFF on Ayurvedic Gummies',
+    discountType: 'percentage',
+    discountValue: 5,
+    minOrderValue: 200,
+    isActive: true
+  }
+];
+
+const staticBanners = {
+  announcement: {
+    text: 'Diwali Festive Special: Extra 5% OFF with code Gaurav5 • Free Express Shipping across India',
+    code: 'Gaurav5',
+    discount: '5% OFF'
+  },
+  heroSlides: [
     {
-      "id": "slide_1",
-      "badge": "POWER TOILET CARE",
-      "tag": "FLAT 49% OFF",
-      "title": "ASM Smart Clean Toilet Cleaner 500ml @ ₹69",
-      "subtitle": "10x Tough Limescale Remover • 99.9% Germ Destruction • Ocean Breeze",
-      "priceText": "Special ₹69 (MRP ₹135)",
-      "ctaText": "SHOP TOILET CARE",
-      "productId": "asm_toilet_1",
-      "image": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792938228/asm-shine/banners/banner_diwali_toilet.png"
+      id: 'banner_shilajit',
+      title: 'ZENVORO Shilajit Gummies',
+      productId: 'prod_1',
+      image: '/images/banners/Zenvoro Shilajit Gummy Premium Ad.png'
     },
     {
-      "id": "slide_2",
-      "badge": "JUMBO 5L VALUE PACK",
-      "tag": "MEGA SAVER",
-      "title": "ASM Shine Floor Cleaner 5 Litre @ ₹249",
-      "subtitle": "Hospital-Grade Antimicrobial • Mirror Reflection For Vitrified Tiles",
-      "priceText": "Jumbo 5L ₹249 (MRP ₹399)",
-      "ctaText": "SHOP FLOOR CARE",
-      "productId": "asm_floor_1",
-      "image": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792938229/asm-shine/banners/banner_floor_cleaner_5l.jpg"
+      id: 'banner_ashwagandha',
+      title: 'ZENVORO Ashwagandha Gummies',
+      productId: 'prod_2',
+      image: '/images/banners/Zenvoro Ashwagandha Gummies Wellness Ad.png'
     },
     {
-      "id": "slide_3",
-      "badge": "STREAK-FREE COLIN POWER",
-      "tag": "FLAT 28% OFF",
-      "title": "ASM Shine Crystal Clear Glass Cleaner 500ml",
-      "subtitle": "Anti-Dust Shield • 100% Streak-Free Clarity for Mirrors & Tables",
-      "priceText": "From ₹119 (MRP ₹165)",
-      "ctaText": "SHOP GLASS CARE",
-      "productId": "asm_glass_1",
-      "image": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792938235/asm-shine/banners/hero_glass_cleaner.jpg"
-    },
-    {
-      "id": "slide_4",
-      "badge": "SUPER SAVER COMBO",
-      "tag": "EXTRA 20% SAVINGS",
-      "title": "ASM Shine Complete Home Deep Clean Ritual Pack",
-      "subtitle": "Toilet Care + Glass Cleaner + Bathroom Descaler in One Kit",
-      "priceText": "Special Bundle ₹399 (MRP ₹599)",
-      "ctaText": "SHOP COMBO PACK",
-      "productId": "asm_bath_1",
-      "image": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792938237/asm-shine/banners/hero_launch_combo.jpg"
+      id: 'banner_multivitamin',
+      title: 'ZENVORO Multivitamin Gummies',
+      productId: 'prod_3',
+      image: '/images/banners/Zenvoro Multivitamin Gummies Wellness Ad.jpg'
     }
   ],
-  "hero": {
-    "badge": "ASM SHINE OFFICIAL STORE",
-    "title": "Spotless Clean, Sparkling Shine",
-    "subtitle": "Complete Range of High-Performance Home, Kitchen & Bathroom Cleaning Essentials",
-    "ctaText": "EXPLORE ALL CLEANERS",
-    "image": "https://res.cloudinary.com/dheyj35ys/image/upload/v1792938229/asm-shine/banners/banner_floor_cleaner_5l.jpg"
+  hero: {
+    badge: '100% VEGETARIAN AYURVEDIC GUMMIES',
+    title: 'Elevate Your Inner Power',
+    subtitle: 'Pure Himalayan Shilajit, Stress-Relief Ashwagandha & Complete Daily Multivitamins',
+    ctaText: 'EXPLORE THE TRIO',
+    image: '/images/products/shilazeetgummy.jpeg'
   }
 };
 
-const initialCart = [
-  {
-    "productId": "asm_toilet_1",
-    "quantity": 1
-  },
-  {
-    "productId": "asm_glass_1",
-    "quantity": 1
-  }
-];
-
-module.exports = { initialProducts, initialCategories, initialBanners, initialCart };
+module.exports = {
+  seedProducts,
+  seedCategories,
+  seedCoupons,
+  staticBanners,
+  initialProducts: seedProducts,
+  initialCategories: seedCategories,
+  initialCoupons: seedCoupons,
+  initialBanners: staticBanners
+};

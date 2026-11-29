@@ -19,11 +19,16 @@ body {
   min-height: 100dvh;
   background-color: var(--bg-page);
   color: var(--text-primary);
-  font-family: var(--font-base, 'Inter', Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  line-height: 1.4;
+  line-height: 1.5;
   overflow-x: clip;
+}
+
+h1, h2, h3, .heading-serif {
+  font-family: var(--font-serif);
+  color: var(--text-primary);
 }
 
 button {
@@ -80,9 +85,9 @@ a {
    FLIPKART OFFICIAL SKY BLUE GRADIENT APP HEADER
    ======================================================== */
 
-/* 1. Top Section: Full Sky Blue Gradient Banner (Pills & Delivery Location) */
+/* 1. Top Section: ZENVORO Rich Brown Luxury Gradient Banner (Pills & Delivery Location) */
 .fk-header-top-banner {
-  background: linear-gradient(180deg, #51A4FB 0%, #7CB6FD 30%, #BCE0FD 70%, #E9F4FE 100%);
+  background: linear-gradient(180deg, #38251E 0%, #4D3329 35%, #654332 75%, #8F6547 100%);
   padding: 10px 12px 6px 12px;
   width: 100%;
   box-sizing: border-box;
@@ -102,9 +107,9 @@ a {
   position: sticky;
   top: 0;
   z-index: 99;
-  background: #FFFFFF;
-  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
-  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+  background: #FAF7F0;
+  box-shadow: 0 3px 10px rgba(56, 37, 30, 0.08);
+  border-bottom: 1px solid #E9DDCC;
   box-sizing: border-box;
   width: 100%;
   -webkit-backface-visibility: hidden;
@@ -112,7 +117,7 @@ a {
   transform: translateZ(0);
 }
 
-/* 1. Top 3 Mode Pills (Flipkart Yellow / Value 365 / Travel) */
+/* 1. Top 3 Mode Pills (ZENVORO / Gummy Trio / Daily Rituals) */
 .fk-top-pills-row {
   display: flex;
   align-items: center;
@@ -143,13 +148,15 @@ a {
 }
 
 .fk-top-pill-btn.pill-yellow {
-  background-color: #FFE500;
-  box-shadow: 0 1.5px 4px rgba(0, 0, 0, 0.08);
+  background-color: #FAF7F0;
+  color: #38251E;
+  box-shadow: 0 1.5px 4px rgba(0, 0, 0, 0.1);
 }
 
 .fk-top-pill-btn.pill-white {
-  background-color: #FFFFFF;
-  box-shadow: 0 1.5px 4px rgba(0, 0, 0, 0.06);
+  background-color: #E9DDCC;
+  color: #38251E;
+  box-shadow: 0 1.5px 4px rgba(0, 0, 0, 0.08);
 }
 
 .fk-pill-icon-wrap {
@@ -336,10 +343,10 @@ a {
 
 
 
-/* 3. Flipkart Blue Border Search Bar */
+/* 3. ZENVORO Earth Brown Border Search Bar */
 .fk-search-bar-row {
   padding: 8px 12px 4px 12px;
-  background: #FFFFFF;
+  background: #FAF7F0;
 }
 
 .fk-search-pill-wrapper {
@@ -347,12 +354,12 @@ a {
   display: flex;
   align-items: center;
   background-color: #FFFFFF;
-  border: 1.6px solid #2874F0;
+  border: 1.6px solid #A77B5B;
   border-radius: 24px;
   padding: 0 14px;
   height: 40px;
   gap: 10px;
-  box-shadow: 0 1.5px 5px rgba(40, 116, 240, 0.08);
+  box-shadow: 0 1.5px 5px rgba(56, 37, 30, 0.08);
   cursor: pointer;
   user-select: none;
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
@@ -360,12 +367,12 @@ a {
 
 .fk-search-pill-wrapper:hover,
 .fk-search-pill-wrapper:focus-within {
-  border-color: #1E50C8;
-  box-shadow: 0 0 0 3px rgba(40, 116, 240, 0.14);
+  border-color: #38251E;
+  box-shadow: 0 0 0 3px rgba(56, 37, 30, 0.12);
 }
 
 .fk-search-icon {
-  color: #2874F0;
+  color: #654332;
   flex-shrink: 0;
 }
 
@@ -393,7 +400,7 @@ a {
   gap: 10px;
   padding: 4px 12px 6px 12px;
   overflow-x: auto;
-  background: #FFFFFF;
+  background: #FAF7F0;
   border-bottom: none;
   -webkit-overflow-scrolling: touch;
   scroll-behavior: smooth;
@@ -499,20 +506,20 @@ a {
 }
 
 .fk-cat-tab-btn.active .fk-cat-tab-label {
-  color: #2874F0;
+  color: #38251E;
   font-weight: 700;
 }
 
-/* Flipkart Royal Blue / Teal Active Underline Indicator Bar */
+/* ZENVORO Dark Brown Active Underline Indicator Bar */
 .fk-cat-active-bar {
   position: absolute;
   bottom: 0;
   left: 3px;
   right: 3px;
   height: 2.5px;
-  background-color: #2563EB;
+  background-color: #38251E;
   border-radius: 3px 3px 0 0;
-  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 1px 3px rgba(56, 37, 30, 0.3);
   animation: fkTabSlideIn 0.2s ease;
 }
 
@@ -1208,12 +1215,14 @@ a {
 }
 
 /* =======================================================
-   ASM SHINE "TRENDING NOW" PROMOTIONAL BANNER
+   ZENVORO "TRENDING RITUALS" PROMOTIONAL BANNER
    ======================================================= */
+.zenvoro-trending-banner-section,
 .asm-trending-banner-section {
   margin: 12px 14px 16px 14px;
 }
 
+.zenvoro-trending-banner-wrap,
 .asm-trending-banner-wrap {
   position: relative;
   width: 100%;
@@ -1834,22 +1843,22 @@ a {
   color: #FFFFFF;
 }
 
-/* Bottom Navigation Bar (Mobile) */
+/* Bottom Navigation Bar (Mobile Web App) */
 .bottom-nav {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
   width: 100%;
-  background-color: #FFFFFF;
-  border-top: 1px solid var(--border-light);
+  background-color: #FAF7F0;
+  border-top: 1px solid #E9DDCC;
   height: var(--bottom-nav-height);
   padding-bottom: env(safe-area-inset-bottom, 0px);
   display: flex;
   align-items: center;
   justify-content: space-around;
   z-index: 100;
-  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 -2px 12px rgba(56, 37, 30, 0.08);
   transform: translate3d(0, 0, 0);
   -webkit-transform: translate3d(0, 0, 0);
 }
@@ -1870,7 +1879,7 @@ a {
   align-items: center;
   justify-content: center;
   gap: 3px;
-  color: #78716C;
+  color: #8F7565;
   flex: 1;
   height: 100%;
   font-size: 11px;
@@ -1890,11 +1899,11 @@ a {
 }
 
 .nav-tab-item:hover {
-  color: #2874F0;
+  color: #38251E;
 }
 
 .nav-tab-item:hover .nav-icon-wrapper svg {
-  stroke: #2874F0;
+  stroke: #38251E;
 }
 
 .nav-tab-item:active {
@@ -1902,12 +1911,12 @@ a {
 }
 
 .nav-tab-item.active {
-  color: #2874F0;
+  color: #38251E;
   font-weight: 700;
 }
 
 .nav-tab-item.active .nav-icon-wrapper svg {
-  stroke: #2874F0;
+  stroke: #38251E;
   transform: scale(1.08);
   transition: transform 0.15s ease;
 }
@@ -1924,8 +1933,8 @@ a {
   position: absolute;
   top: -4px;
   right: -9px;
-  background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
-  color: #FFFFFF;
+  background: #38251E;
+  color: #FAF7F0;
   font-size: 9.5px;
   font-weight: 800;
   min-width: 17px;
@@ -1935,8 +1944,8 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 4px rgba(220, 38, 38, 0.35);
-  border: 1.5px solid #FFFFFF;
+  box-shadow: 0 2px 4px rgba(56, 37, 30, 0.35);
+  border: 1.5px solid #FAF7F0;
 }
 
 /* Toast Notification for Cart/Wishlist — Clean White Pill Single-Line Theme */
@@ -1999,7 +2008,7 @@ a {
   background-color: #F59E0B;
 }
 
-/* About ASM Shine Modal */
+/* About ZENVORO Modal */
 .about-modal-backdrop {
   position: fixed;
   inset: 0;
@@ -6810,3 +6819,1274 @@ a {
   margin-top: 2px;
 }
 
+
+/* ==========================================================================
+   ZENVORO WELLNESS — D2C LUXURY WELLNESS APP THEME (PIXEL-PERFECT MOCKUP)
+   ========================================================================== */
+
+.zenvoro-app-frame {
+  min-height: 100vh;
+  background-color: #FAF8F5;
+  width: 100%;
+}
+
+.zenvoro-screen-shell {
+  max-width: 480px;
+  margin: 0 auto;
+  position: relative;
+  background-color: #FAF8F5;
+  min-height: 100vh;
+  padding-bottom: 90px;
+}
+
+/* Header */
+.zenvoro-app-header {
+  background-color: #FAF8F5;
+  padding: 14px 18px 0 18px;
+}
+
+.zenvoro-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.zenvoro-brand-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.zenvoro-leaf-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.zenvoro-brand-text-col {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.zenvoro-brand-title {
+  font-family: var(--font-serif), 'Playfair Display', Georgia, serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: #2C1E18;
+  letter-spacing: 1.5px;
+}
+
+.zenvoro-brand-subtitle {
+  font-size: 8px;
+  font-weight: 700;
+  color: #2C1E18;
+  letter-spacing: 3.5px;
+  margin-top: 1px;
+}
+
+.zenvoro-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.zenvoro-icon-btn {
+  position: relative;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+}
+
+.zenvoro-icon-btn:active {
+  transform: scale(0.92);
+}
+
+.zenvoro-badge-dot {
+  position: absolute;
+  top: -2px;
+  right: -4px;
+  background: #E11D48;
+  color: #FFFFFF;
+  font-size: 9.5px;
+  font-weight: 800;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  box-shadow: 0 1px 3px rgba(225, 29, 72, 0.3);
+  border: 1.5px solid #FAF8F5;
+}
+
+/* Search Bar */
+.zenvoro-search-wrapper {
+  margin: 12px 0 16px 0;
+}
+
+.zenvoro-search-pill {
+  background: #FFFFFF;
+  border: 1.2px solid #EBE7DE;
+  border-radius: 14px;
+  padding: 11px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.zenvoro-search-pill:hover,
+.zenvoro-search-pill:focus-within {
+  border-color: #2C1E18;
+  box-shadow: 0 0 0 3px rgba(44, 30, 24, 0.08);
+}
+
+.zenvoro-search-ico {
+  flex-shrink: 0;
+}
+
+.zenvoro-search-input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13.5px;
+  color: #2C1E18;
+  width: 100%;
+  font-weight: 500;
+}
+
+.zenvoro-search-input::placeholder {
+  color: #8E8278;
+  font-weight: 400;
+}
+
+/* Hero Banner */
+.zenvoro-hero-section {
+  margin: 0 18px 18px 18px;
+}
+
+.zenvoro-hero-card {
+  background: linear-gradient(135deg, #FAF4EB 0%, #F5EDE2 100%);
+  border-radius: 20px;
+  padding: 18px 12px 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(44, 30, 24, 0.04);
+  border: 1px solid #EFE8DC;
+  position: relative;
+  overflow: hidden;
+}
+
+.zenvoro-hero-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.zenvoro-hero-tag {
+  font-size: 11px;
+  font-weight: 800;
+  color: #2C1E18;
+  letter-spacing: 0.8px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.zenvoro-hero-title {
+  font-size: 23px;
+  font-weight: 900;
+  color: #2C1E18;
+  margin: 0 0 4px 0;
+  line-height: 1.15;
+  letter-spacing: -0.3px;
+}
+
+.zenvoro-hero-sub {
+  font-size: 12px;
+  font-weight: 500;
+  color: #52433C;
+  margin: 0 0 14px 0;
+  line-height: 1.35;
+}
+
+.zenvoro-hero-cta {
+  background: #2C1E18;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 24px;
+  padding: 9px 18px;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.zenvoro-hero-cta:active {
+  transform: scale(0.96);
+  background-color: #1E140F;
+}
+
+.zenvoro-cta-arrow {
+  font-size: 14px;
+  transition: transform 0.15s ease;
+}
+
+.zenvoro-hero-cta:hover .zenvoro-cta-arrow {
+  transform: translateX(3px);
+}
+
+.zenvoro-hero-visual {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-left: 8px;
+}
+
+.zenvoro-hero-img {
+  width: 175px;
+  height: 135px;
+  object-fit: contain;
+  display: block;
+}
+
+.zenvoro-carousel-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.zenvoro-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #D8CFC5;
+  transition: all 0.2s ease;
+}
+
+.zenvoro-dot.active {
+  width: 16px;
+  border-radius: 3px;
+  background: #2C1E18;
+}
+
+/* Category Quick Filter Row (4 Rounded Cards) */
+.zenvoro-category-row-section {
+  margin: 0 18px 22px 18px;
+}
+
+.zenvoro-category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.zenvoro-cat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 16px;
+  padding: 14px 6px 12px 6px;
+  cursor: pointer;
+  border: 1px solid #EFEAE1;
+  background: #FAF7F2;
+  outline: none;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.zenvoro-cat-card:active {
+  transform: scale(0.95);
+}
+
+.zenvoro-cat-card.active {
+  background: #FDF5ED;
+  border: 1.5px solid #F5DEC9;
+  box-shadow: 0 2px 6px rgba(198, 138, 76, 0.08);
+}
+
+.zenvoro-cat-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zenvoro-cat-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #2C1E18;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Product Section */
+.zenvoro-product-section {
+  margin: 0 18px 20px 18px;
+}
+
+.zenvoro-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.zenvoro-section-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: #2C1E18;
+  margin: 0;
+  letter-spacing: -0.2px;
+}
+
+.zenvoro-see-more-btn {
+  background: none;
+  border: none;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #2C1E18;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px;
+  transition: opacity 0.15s ease;
+}
+
+.zenvoro-see-more-btn:hover {
+  opacity: 0.8;
+}
+
+.zenvoro-product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.zenvoro-product-card {
+  background: #FFFFFF;
+  border-radius: 18px;
+  border: 1px solid #EFEAE1;
+  padding: 12px;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.zenvoro-product-card:active {
+  transform: scale(0.98);
+}
+
+.zenvoro-card-heart-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+}
+
+.zenvoro-card-heart-btn:active {
+  transform: scale(0.9);
+}
+
+.zenvoro-card-img-wrap {
+  height: 135px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 0;
+  margin-bottom: 4px;
+}
+
+.zenvoro-card-img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.zenvoro-card-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.zenvoro-card-brand {
+  font-size: 10px;
+  font-weight: 800;
+  color: #8F7565;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.zenvoro-card-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #2C1E18;
+  margin: 0 0 8px 0;
+  line-height: 1.25;
+}
+
+.zenvoro-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.zenvoro-card-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #654332;
+}
+
+.zenvoro-card-price {
+  font-size: 16.5px;
+  font-weight: 900;
+  color: #00A86B;
+}
+
+/* Bottom Navigation Bar */
+.zenvoro-bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: #FFFFFF;
+  border-top: 1px solid #F0ECE4;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.03);
+}
+
+.zenvoro-bottom-inner {
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 8px 0 2px 0;
+}
+
+.zenvoro-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex: 1;
+  padding: 4px 0;
+  position: relative;
+  outline: none;
+  user-select: none;
+}
+
+.zenvoro-nav-icon-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+}
+
+.zenvoro-nav-cart-badge {
+  position: absolute;
+  top: -3px;
+  right: -8px;
+  background: #E11D48;
+  color: #FFFFFF;
+  font-size: 9px;
+  font-weight: 800;
+  min-width: 15px;
+  height: 15px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3px;
+  border: 1px solid #FFFFFF;
+}
+
+.zenvoro-nav-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #8F7565;
+  transition: color 0.15s ease;
+}
+
+.zenvoro-nav-item.active .zenvoro-nav-label {
+  color: #2C1E18;
+  font-weight: 800;
+}
+
+.zenvoro-nav-active-bar {
+  width: 24px;
+  height: 2px;
+  background: #2C1E18;
+  border-radius: 2px;
+  margin-top: 2px;
+}
+
+.zenvoro-home-pill {
+  width: 134px;
+  height: 4px;
+  background: #2C1E18;
+  border-radius: 3px;
+  margin: 6px auto 6px auto;
+  opacity: 0.85;
+}
+
+
+/* ==========================================================================
+   ZENVORO TOP POSTER HERO & FLOATING SEARCH OVERLAY
+   ========================================================================== */
+
+.zenvoro-top-poster-hero {
+  position: relative;
+  width: 100%;
+  height: 330px;
+  overflow: hidden;
+  background: #2C1E18;
+  border-radius: 0 0 24px 24px;
+  box-shadow: 0 4px 18px rgba(44, 30, 24, 0.08);
+  margin-bottom: 20px;
+}
+
+.zenvoro-poster-carousel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.zenvoro-poster-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+  pointer-events: none;
+  z-index: 1;
+  cursor: pointer;
+  user-select: none;
+}
+
+.zenvoro-poster-slide.active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+/* Trio Slide */
+.zenvoro-trio-slide-inner {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #FAF4EB 0%, #F5EDE2 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 16px 36px 18px;
+  box-sizing: border-box;
+}
+
+.zenvoro-trio-content {
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 4px;
+}
+
+.zenvoro-trio-tag {
+  font-size: 11px;
+  font-weight: 800;
+  color: #654332;
+  letter-spacing: 0.8px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.zenvoro-trio-title {
+  font-size: 24px;
+  font-weight: 900;
+  color: #2C1E18;
+  margin: 0 0 4px 0;
+  line-height: 1.15;
+  letter-spacing: -0.3px;
+}
+
+.zenvoro-trio-sub {
+  font-size: 12px;
+  font-weight: 600;
+  color: #52433C;
+  margin: 0 0 12px 0;
+  line-height: 1.35;
+}
+
+.zenvoro-trio-cta {
+  background: #2C1E18;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 24px;
+  padding: 8px 18px;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.zenvoro-trio-cta:active {
+  transform: scale(0.96);
+  background-color: #1E140F;
+}
+
+.zenvoro-trio-visual {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+.zenvoro-trio-img {
+  width: 180px;
+  height: 145px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Full Poster Ad Slide */
+.zenvoro-img-slide-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.zenvoro-poster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.zenvoro-poster-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 12, 8, 0.45) 0%, transparent 45%, rgba(20, 12, 8, 0.70) 100%);
+  pointer-events: none;
+}
+
+.zenvoro-poster-caption {
+  position: absolute;
+  bottom: 34px;
+  left: 18px;
+  right: 18px;
+  z-index: 5;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.zenvoro-caption-tag {
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #E9DDCC;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.zenvoro-caption-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* Floating Overlay Header */
+.zenvoro-floating-header-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  padding: 14px 16px 12px 16px;
+  background: linear-gradient(180deg, rgba(28, 18, 14, 0.85) 0%, rgba(28, 18, 14, 0.45) 75%, transparent 100%);
+}
+
+.zenvoro-overlay-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.zenvoro-overlay-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.zenvoro-overlay-leaf {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  filter: brightness(1.2) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.zenvoro-overlay-title-col {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.zenvoro-overlay-title {
+  font-family: var(--font-serif), 'Playfair Display', Georgia, serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: 1.5px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.zenvoro-overlay-subtitle {
+  font-size: 8px;
+  font-weight: 700;
+  color: #F3E8DB;
+  letter-spacing: 3.5px;
+  margin-top: 1px;
+}
+
+.zenvoro-overlay-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.zenvoro-overlay-icon-btn {
+  position: relative;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.zenvoro-overlay-icon-btn:active {
+  transform: scale(0.92);
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.zenvoro-overlay-search-row {
+  width: 100%;
+}
+
+.zenvoro-floating-search-pill {
+  background: #FFFFFF;
+  border-radius: 9999px;
+  padding: 11px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18), 0 1px 3px rgba(0, 0, 0, 0.08);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.zenvoro-floating-search-pill:active {
+  transform: scale(0.99);
+}
+
+.zenvoro-floating-search-input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13.5px;
+  color: #2C1E18;
+  width: 100%;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.zenvoro-floating-search-input::placeholder {
+  color: #8E8278;
+  font-weight: 400;
+}
+
+/* Poster Indicator Dots */
+.zenvoro-poster-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  right: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.zenvoro-poster-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  outline: none;
+}
+
+.zenvoro-poster-dot.active {
+  width: 20px;
+  border-radius: 4px;
+  background: #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* Sticky Compact Header */
+.zenvoro-sticky-compact-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(250, 248, 245, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid #EFEAE1;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  transform: translateY(-100%);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.zenvoro-sticky-compact-header.visible {
+  transform: translateY(0);
+}
+
+.zenvoro-sticky-inner {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.zenvoro-sticky-search-pill-full {
+  width: 100%;
+  background: #FFFFFF;
+  border: 1.2px solid #EBE7DE;
+  border-radius: 9999px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  box-sizing: border-box;
+}
+
+.zenvoro-sticky-search-pill-full:hover,
+.zenvoro-sticky-search-pill-full:focus-within {
+  border-color: #2C1E18;
+  box-shadow: 0 0 0 3px rgba(44, 30, 24, 0.08);
+}
+
+
+/* ==========================================================================
+   CHEMIST & MEDICAL STORE BUTTON & MODAL
+   ========================================================================== */
+
+/* 1. Header Overlay Chemist Button (On Poster) */
+.zenvoro-overlay-chemist-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 9999px;
+  padding: 5px 12px 5px 7px;
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+  user-select: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.zenvoro-overlay-chemist-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.zenvoro-overlay-chemist-btn:active {
+  transform: scale(0.95);
+}
+
+.zenvoro-chemist-badge-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #10B981;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.45);
+  flex-shrink: 0;
+}
+
+.zenvoro-chemist-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 0.3px;
+}
+
+/* 2. Sticky & Static Header Chemist Button */
+.zenvoro-sticky-chemist-btn,
+.zenvoro-static-chemist-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ECFDF5;
+  border: 1.2px solid #A7F3D0;
+  border-radius: 9999px;
+  padding: 5px 12px 5px 6px;
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+  user-select: none;
+  box-shadow: 0 1px 4px rgba(16, 185, 129, 0.12);
+}
+
+.zenvoro-sticky-chemist-btn:active,
+.zenvoro-static-chemist-btn:active {
+  transform: scale(0.95);
+}
+
+.zenvoro-sticky-chemist-badge,
+.zenvoro-static-chemist-badge {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background: #10B981;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.zenvoro-sticky-chemist-label,
+.zenvoro-static-chemist-label {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #065F46;
+  letter-spacing: 0.2px;
+}
+
+/* 3. Chemist Modal Card */
+.zenvoro-chemist-modal-card {
+  background: #FFFFFF;
+  border-radius: 20px 20px 0 0;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.15);
+  animation: slideUpModal 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 640px) {
+  .zenvoro-chemist-modal-card {
+    border-radius: 20px;
+  }
+}
+
+.zenvoro-chemist-modal-header {
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #F0ECE4;
+  background: #FAF8F5;
+}
+
+.zenvoro-chemist-modal-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.zenvoro-chemist-modal-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #10B981;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(16, 185, 129, 0.35);
+}
+
+.zenvoro-chemist-modal-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #2C1E18;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.zenvoro-chemist-modal-sub {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #8F7565;
+  margin: 2px 0 0 0;
+}
+
+.zenvoro-chemist-close-btn {
+  background: #EFE8DC;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.zenvoro-chemist-close-btn:active {
+  transform: scale(0.92);
+}
+
+.zenvoro-chemist-modal-body {
+  padding: 16px 18px 24px 18px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.zenvoro-chemist-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.zenvoro-chemist-pill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #065F46;
+}
+
+/* WhatsApp Trade Card */
+.zenvoro-chemist-wa-card {
+  background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%);
+  border: 1.5px solid #86EFAC;
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.zenvoro-chemist-wa-badge {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #15803D;
+  background: #FFFFFF;
+  padding: 2px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: 4px;
+}
+
+.zenvoro-chemist-wa-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #14532D;
+  margin: 0 0 4px 0;
+}
+
+.zenvoro-chemist-wa-desc {
+  font-size: 12px;
+  color: #166534;
+  margin: 0;
+  line-height: 1.45;
+}
+
+.zenvoro-chemist-wa-btn {
+  background: #16A34A;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(22, 163, 74, 0.3);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.zenvoro-chemist-wa-btn:active {
+  transform: scale(0.98);
+  background: #15803D;
+}
+
+/* Chemist Form */
+.zenvoro-chemist-form-box {
+  background: #FAF8F5;
+  border: 1px solid #EFE8DC;
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.zenvoro-chemist-form-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #2C1E18;
+  margin: 0 0 12px 0;
+}
+
+.zenvoro-chemist-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.zenvoro-chemist-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.zenvoro-chemist-field label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #654332;
+}
+
+.zenvoro-chemist-field input {
+  background: #FFFFFF;
+  border: 1px solid #D8CFC5;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: #2C1E18;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.zenvoro-chemist-field input:focus {
+  border-color: #10B981;
+}
+
+.zenvoro-chemist-field-row {
+  display: flex;
+  gap: 10px;
+}
+
+.zenvoro-chemist-submit-btn {
+  background: #2C1E18;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  margin-top: 4px;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.zenvoro-chemist-submit-btn:active {
+  transform: scale(0.98);
+  background: #18100C;
+}
+
+.zenvoro-chemist-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 16px;
+  color: #065F46;
+  font-size: 13px;
+  font-weight: 600;
+}

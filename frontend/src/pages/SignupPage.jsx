@@ -105,11 +105,11 @@ export const SignupPage = () => {
         <div className="auth-brand-header">
           <img
             src="/images/logo.png"
-            alt="ASM SHINE"
+            alt="ZENVORO"
             className="auth-brand-logo"
           />
           <h1 className="auth-title">Create an Account</h1>
-          <p className="auth-subtitle">Join ASM Shine for member hygiene offers &amp; rewards</p>
+          <p className="auth-subtitle">Join ZENVORO for member wellness benefits &amp; rewards</p>
         </div>
 
         {/* Server Error Alert */}

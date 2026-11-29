@@ -57,7 +57,7 @@ const AmazonLogo = () => (
 
 const FlipkartLogo = () => (
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-    <rect width="24" height="24" rx="6" fill="#1C8E8F" />
+    <rect width="24" height="24" rx="6" fill="#38251E" />
     <path
       d="M6.5 7.5H17.5L16.2 17H7.8L6.5 7.5Z"
       fill="#FFE500"
@@ -70,7 +70,7 @@ const FlipkartLogo = () => (
     />
     <path
       d="M10 10.5H14M10 12.8H13M10 15H11.5"
-      stroke="#1C8E8F"
+      stroke="#38251E"
       strokeWidth="1.5"
       strokeLinecap="round"
     />
@@ -191,7 +191,7 @@ export const ProductDetailPage = ({
 
     let channel = null;
     try {
-      channel = new BroadcastChannel('asm_admin_sync');
+      channel = new BroadcastChannel('zenvoro_admin_sync');
       channel.addEventListener('message', handleSync);
     } catch {}
 
@@ -243,7 +243,7 @@ export const ProductDetailPage = ({
       try {
         await navigator.share({
           title: product.name,
-          text: `Check out ${product.name} on ASM Shine Official Store!`,
+          text: `Check out ${product.name} on ZENVORO Official Store!`,
           url: window.location.href
         });
       } catch (err) {
@@ -338,13 +338,13 @@ export const ProductDetailPage = ({
 
   // Dynamic SEO Metadata & Schema.org JSON-LD
   const seoTitle = useMemo(() => {
-    if (!product) return 'Product | ASM Shine';
+    if (!product) return 'Product | ZENVORO';
     const variantSuffix = selectedVariant?.size ? ` (${selectedVariant.size})` : '';
-    return `${product.name}${variantSuffix} — Buy Online at Best Price | ASM Shine`;
+    return `${product.name}${variantSuffix} — Buy Online at Best Price | ZENVORO`;
   }, [product, selectedVariant]);
 
   const seoDescription = useMemo(() => {
-    if (!product) return "Official ASM Shine Hygiene & Cleaning Products. Hospital-grade cleanliness and powerful hygiene.";
+    if (!product) return "Official ZENVORO Wellness Products. 100% Pectin Vegan Ayurvedic Functional Gummies.";
     const currentPrice = selectedVariant?.price || product.price;
     const rawDesc = (product.description || '')
       .replace(/<[^>]*>?/gm, '')
@@ -353,13 +353,13 @@ export const ProductDetailPage = ({
     const clean = rawDesc.slice(0, 150);
     return clean
       ? `${clean}... Buy online for ₹${currentPrice} with fast pan-India delivery.`
-      : `Buy ${product.name} online at ₹${currentPrice} by ASM Shine. High-performance hospital-grade hygiene formulation.`;
+      : `Buy ${product.name} online at ₹${currentPrice} by ZENVORO. Standardized Ayurvedic functional gummy formulation.`;
   }, [product, selectedVariant]);
 
   const productStructuredData = useMemo(() => {
     if (!product) return null;
     const prodSchema = buildProductSchema(product, selectedVariant);
-    const catName = getCategoryDisplayName(product.category) || 'Cleaners';
+    const catName = getCategoryDisplayName(product.category) || 'Wellness';
     const breadcrumbSchema = buildBreadcrumbSchema([
       { name: 'Home', url: '/' },
       { name: 'All Products', url: '/products' },
@@ -410,7 +410,7 @@ export const ProductDetailPage = ({
         .filter(Boolean);
       if (cleanProdImgs.length > 0) return cleanProdImgs.slice(0, 4);
     }
-    return [product.image || '/images/products/all_shine_dishwash_gel_500ml.png'];
+    return [product.image || '/images/products/multivitamin_mockup.png'];
   }, [product, selectedVariant]);
 
   // Reset active image index when variant changes
@@ -537,7 +537,7 @@ export const ProductDetailPage = ({
         <button
           type="button"
           onClick={() => navigate('/')}
-          style={{ padding: '12px 24px', background: '#1C8E8F', color: '#FFFFFF', border: 'none', borderRadius: '8px', fontWeight: 700, cursor: 'pointer' }}
+          style={{ padding: '12px 24px', background: '#38251E', color: '#FFFFFF', border: 'none', borderRadius: '8px', fontWeight: 700, cursor: 'pointer' }}
         >
           Return to Store
         </button>
@@ -607,8 +607,8 @@ export const ProductDetailPage = ({
         </button>
 
         <div className="pdp-header-brand" onClick={() => navigate('/')}>
-          <img src="/images/logo.png" alt="ASM SHINE" className="pdp-logo-mini" style={{ width: '28px', height: '28px', objectFit: 'contain' }} />
-          <span className="pdp-brand-text">ASM SHINE</span>
+          <img src="/images/logo.png" alt="ZENVORO" className="pdp-logo-mini" style={{ width: '28px', height: '28px', objectFit: 'contain' }} />
+          <span className="pdp-brand-text">ZENVORO</span>
         </div>
 
         <div className="pdp-header-actions">
@@ -644,11 +644,11 @@ export const ProductDetailPage = ({
         gap: '6px',
         flexWrap: 'wrap'
       }}>
-        <Link to="/" style={{ color: '#2563EB', textDecoration: 'none', fontWeight: 500 }}>Home</Link>
+        <Link to="/" style={{ color: '#654332', textDecoration: 'none', fontWeight: 500 }}>Home</Link>
         <span style={{ color: '#94A3B8' }}>/</span>
-        <Link to="/products" style={{ color: '#2563EB', textDecoration: 'none', fontWeight: 500 }}>All Products</Link>
+        <Link to="/products" style={{ color: '#654332', textDecoration: 'none', fontWeight: 500 }}>All Products</Link>
         <span style={{ color: '#94A3B8' }}>/</span>
-        <Link to={`/categories/${product.category || 'all-products'}`} style={{ color: '#2563EB', textDecoration: 'none', fontWeight: 500 }}>
+        <Link to={`/categories/${product.category || 'all-products'}`} style={{ color: '#654332', textDecoration: 'none', fontWeight: 500 }}>
           {getCategoryDisplayName(product.category) || 'Cleaners'}
         </Link>
         <span style={{ color: '#94A3B8' }}>/</span>
@@ -709,10 +709,10 @@ export const ProductDetailPage = ({
               />
             </button>
 
-            {/* ASM Shine Certified Clean Badge */}
+            {/* ZENVORO Certified Clean Badge */}
             <div className="pdp-assured-tag">
-              <Zap size={13} fill="#0284C7" color="#0284C7" />
-              <span>ASM Certified Pure</span>
+              <Zap size={13} fill="#654332" color="#654332" />
+              <span>ZENVORO Pectin Certified</span>
             </div>
 
             {/* Image Indicator Dots (Only if multiple images) */}
@@ -767,12 +767,12 @@ export const ProductDetailPage = ({
 
         {/* 3. Product Title, Rating & Pricing Section */}
         <section className="pdp-section pdp-info-card">
-          <div className="pdp-brand-tag">ASM SHINE OFFICIAL STORE</div>
+          <div className="pdp-brand-tag">ZENVORO OFFICIAL STORE</div>
           <h1 className="pdp-product-title">{product.name}</h1>
 
           {/* Dynamic Pack Size Subtitle & Stock Status */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '4px', marginBottom: '8px', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '12.5px', fontWeight: 700, color: '#1D4ED8', background: '#EFF6FF', border: '1px solid #BFDBFE', padding: '2px 8px', borderRadius: '4px' }}>
+            <span style={{ fontSize: '12.5px', fontWeight: 700, color: '#38251E', background: '#EFF6FF', border: '1px solid #BFDBFE', padding: '2px 8px', borderRadius: '4px' }}>
               Pack Size: {selectedVariant?.size || product.size || 'Standard'}
             </span>
             {selectedVariant && selectedVariant.stockQuantity !== undefined && (
@@ -852,7 +852,7 @@ export const ProductDetailPage = ({
                 <h3 className="pdp-marketplaces-heading">Also Available On</h3>
               </div>
               <span className="pdp-mp-verified-tag" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                <ShieldCheck size={13} color="#2563EB" />
+                <ShieldCheck size={13} color="#654332" />
                 <span>Official Store Listings</span>
               </span>
             </div>
@@ -936,7 +936,7 @@ export const ProductDetailPage = ({
               return (
                 <div key={c._id || c.code} className="pdp-offer-item highlight">
                   <div className="pdp-offer-bullet">
-                    <Tag size={15} color="#1C8E8F" />
+                    <Tag size={15} color="#38251E" />
                   </div>
                   <div className="pdp-offer-text">
                     <strong>Special Offer:</strong> {discountText}
@@ -1202,7 +1202,7 @@ export const ProductDetailPage = ({
                 gap: '6px',
                 padding: '7px 14px',
                 background: '#EFF6FF',
-                color: '#1D4ED8',
+                color: '#38251E',
                 border: '1px solid #BFDBFE',
                 borderRadius: '6px',
                 fontSize: '12px',
@@ -1230,7 +1230,7 @@ export const ProductDetailPage = ({
                     <Star size={10} fill="#F59E0B" color="#F59E0B" />
                   </span>
                   <div className="pdp-bar-track">
-                    <div className="pdp-bar-fill" style={{ width: b.pct, backgroundColor: '#1C8E8F' }} />
+                    <div className="pdp-bar-fill" style={{ width: b.pct, backgroundColor: '#38251E' }} />
                   </div>
                   <span className="pdp-bar-pct">{b.pct}</span>
                 </div>
@@ -1248,7 +1248,7 @@ export const ProductDetailPage = ({
                   onClick={handleOpenReviewModal}
                   style={{
                     padding: '8px 18px',
-                    background: '#1C8E8F',
+                    background: '#38251E',
                     color: '#FFFFFF',
                     border: 'none',
                     borderRadius: '6px',
@@ -1407,7 +1407,7 @@ export const ProductDetailPage = ({
                   width: '38px',
                   height: '38px',
                   borderRadius: '50%',
-                  background: 'linear-gradient(135deg, #1C8E8F, #0E7490)',
+                  background: 'linear-gradient(135deg, #38251E, #241611)',
                   color: '#FFFFFF',
                   display: 'flex',
                   alignItems: 'center',
@@ -1439,7 +1439,7 @@ export const ProductDetailPage = ({
                     </span>
                   </div>
                   <div style={{ fontSize: '12px', color: '#64748B', display: 'flex', alignItems: 'center', gap: '4px', marginTop: '2px' }}>
-                    <MapPin size={12} color="#0284C7" />
+                    <MapPin size={12} color="#654332" />
                     <span>{reviewerLocation}</span>
                   </div>
                 </div>
@@ -1519,7 +1519,7 @@ export const ProductDetailPage = ({
                     padding: '10px',
                     borderRadius: '8px',
                     border: 'none',
-                    background: '#1C8E8F',
+                    background: '#38251E',
                     color: '#FFFFFF',
                     fontWeight: 700,
                     cursor: 'pointer',

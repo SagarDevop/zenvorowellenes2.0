@@ -49,7 +49,7 @@ export const AdminLoginPage = () => {
             <Shield size={24} />
           </div>
           <h1 style={{ fontSize: '20px', fontWeight: 800, color: '#0F172A', margin: '0 0 6px 0', letterSpacing: '-0.025em' }}>
-            ASM Shine Operations
+            ZENVORO Maison Operations
           </h1>
           <p style={{ fontSize: '12.5px', color: '#64748B', margin: 0 }}>
             Restricted access portal for authorized personnel.
@@ -73,7 +73,7 @@ export const AdminLoginPage = () => {
                 type="email"
                 className="admin-form-input"
                 style={{ paddingLeft: '36px' }}
-                placeholder="admin@asmshine.com"
+                placeholder="admin@zenvoro.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 autoComplete="email"

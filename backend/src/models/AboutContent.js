@@ -3,50 +3,50 @@ const mongoose = require('mongoose');
 const DEFAULT_PILLARS = [
   {
     step: 1,
-    title: '10X Limescale Dissolution',
+    title: 'Standardized 75%+ Fulvic Acid',
     description:
-      'Organic descaling agents break molecular calcium and yellow mineral deposits in commodes and bathroom tiles in under 5 minutes without eroding grout or chrome faucets.',
+      'Purified grade Himalayan Shilajit harvested above 18,000 feet, laboratory standardized to deliver deep cellular energy and natural stamina.',
     icon: 'ShieldCheck',
     isEnabled: true
   },
   {
     step: 2,
-    title: 'Streak-Free Colin Power',
+    title: 'Clinically Proven KSM-66',
     description:
-      'Anti-static polymer film repels dust and dissolves oily fingerprints instantly, ensuring 100% crystal transparency on mirrors, dining tables, and car windshields.',
-    icon: 'SprayCan',
+      'Full-spectrum Ashwagandha root extract proven to regulate cortisol, reduce mental fatigue, and promote serene, restorative sleep cycles.',
+    icon: 'Sparkles',
     isEnabled: true
   },
   {
     step: 3,
-    title: '99.9% Antimicrobial Shield',
+    title: '100% Pectin Vegan Gummies',
     description:
-      'Hospital-grade disinfection verified by NABL labs, eradicating viruses, bacteria, and mold while releasing fresh ocean and citrus aromatherapy notes.',
-    icon: 'Sparkles',
+      'Zero gelatin, zero corn syrup, and non-GMO. Enriched with natural fruit extracts and bio-available vitamins for daily vitality.',
+    icon: 'ShieldCheck',
     isEnabled: true
   }
 ];
 
 const DEFAULT_COMPARISON_ITEMS = [
   {
-    feature: 'Hard Water TDS Removal',
-    asmShine: '10X Fast Descaling',
-    ordinaryCleaners: 'Requires hard scrubbing'
+    feature: 'Active Ayurvedic Concentration',
+    asmShine: 'Standardized Bio-Actives',
+    ordinaryCleaners: 'Unstandardized Crude Powders'
   },
   {
-    feature: 'Fume Safety',
-    asmShine: 'Zero Choking Fumes',
-    ordinaryCleaners: 'Pungent acid odor'
+    feature: 'Gummy Formulation Base',
+    asmShine: '100% Fruit Pectin (Vegan)',
+    ordinaryCleaners: 'Animal Gelatin & High Sugar'
   },
   {
-    feature: 'Vertical Cling Viscosity',
-    asmShine: 'Thick Active Gel',
-    ordinaryCleaners: 'Watery runoff'
+    feature: 'Bioavailability & Absorption',
+    asmShine: 'Maximized Fulvic Complex',
+    ordinaryCleaners: 'Poor Gut Absorption'
   },
   {
-    feature: 'Mirror & Glass Clarity',
-    asmShine: '100% Zero Streaks',
-    ordinaryCleaners: 'Leaves cloudy film'
+    feature: 'Lab Testing & Safety',
+    asmShine: 'Heavy Metal & Microbial Certified',
+    ordinaryCleaners: 'Untested Local Batches'
   }
 ];
 
@@ -79,60 +79,60 @@ const aboutContentSchema = new mongoose.Schema(
 
     // 1. Hero Section
     hero: {
-      brandName: { type: String, default: 'ASM SHINE' },
-      heading: { type: String, default: 'The ASM Shine Standard' },
-      tagline: { type: String, default: 'SPOTLESS CLEAN • SPARKLING SHINE' },
-      badge: { type: String, default: 'ADVANCED HYGIENE & CLEANING' },
+      brandName: { type: String, default: 'ZENVORO Wellness' },
+      heading: { type: String, default: 'The ZENVORO Wellness Standard' },
+      tagline: { type: String, default: 'ANCIENT AYURVEDA • MODERN VITALITY' },
+      badge: { type: String, default: '100% PURE AYURVEDIC WELLNESS' },
       image: {
         type: String,
-        default: 'https://res.cloudinary.com/dheyj35ys/image/upload/v1795069455/asm-shine/banners/hero_banner_photo.png'
+        default: '/images/products/the_gummy_trio_hero.png'
       },
-      imageAlt: { type: String, default: 'ASM Shine Hygiene Formulations' },
+      imageAlt: { type: String, default: 'ZENVORO Wellness Ayurvedic Formulations' },
       metaChips: {
         type: [String],
-        default: ['99.9% Certified Germ Kill', '10X Limescale Cutter', 'Zero Harsh Acid Fumes']
+        default: ['Standardized 75% Fulvic Acid', 'KSM-66 Certified Ashwagandha', '100% Vegan Pectin Gummies']
       },
       isVisible: { type: Boolean, default: true }
     },
 
     // 2. The Genesis Story / Manifesto
     story: {
-      tag: { type: String, default: 'OUR STORY & PURPOSE' },
-      title: { type: String, default: 'Formulated For Indian Water & Homes' },
+      tag: { type: String, default: 'OUR HERITAGE & SCIENCE' },
+      title: { type: String, default: 'Bridging Ancient Vedic Wisdom With Modern Longevity' },
       description: {
         type: String,
         default:
-          'Conventional cleaners in India rely on harsh, choking hydrochloric acid or watery detergents that fail against heavy borewell water stains and stubborn kitchen grease. ASM Shine was formulated to redefine hygiene — combining thick vertical-clinging polymers, bio-active descalers, and natural essential oils that eradicate 99.9% of bacteria while leaving surfaces sparkling like mirrors.'
+          'ZENVORO Wellness was born to revolutionize daily health. We unite high-altitude Himalayan botanicals, clinically researched KSM-66 Ashwagandha, and pure Gold Grade Shilajit into delicious, gelatin-free wellness gummies designed for modern lifestyles.'
       },
       isVisible: { type: Boolean, default: true }
     },
 
     // 3. Mission & Vision
     mission: {
-      title: { type: String, default: 'Our Mission: Safer, Healthier Homes' },
+      title: { type: String, default: 'Our Mission: Pure, Potent Daily Wellness' },
       description: {
         type: String,
         default:
-          'To deliver laboratory-grade disinfection without hazardous chemical fumes, ensuring every Indian family enjoys hospital-grade hygiene, sparkling surfaces, and long-lasting freshness.'
+          'To provide authentic, certified Ayurvedic daily supplements that empower peak physical endurance, stress resilience, and lifelong vitality without synthetic shortcuts.'
       },
       image: {
         type: String,
-        default: 'https://res.cloudinary.com/dheyj35ys/image/upload/v1795069455/asm-shine/banners/hero_banner_photo.png'
+        default: '/images/products/the_gummy_trio_hero.png'
       },
       isVisible: { type: Boolean, default: true }
     },
     vision: {
-      title: { type: String, default: 'Our Vision: Sustainable Indian Hygiene' },
+      title: { type: String, default: 'Our Vision: Global Benchmark in Natural Living' },
       description: {
         type: String,
         default:
-          'Pioneering non-corrosive, plumbing-safe cleaning technologies that respect family health, protect domestic plumbing, and deliver instant stain removal across Pan-India homes.'
+          'Pioneering plant-powered wellness rituals that make authentic Ayurvedic wisdom accessible, enjoyable, and proven effective for every household.'
       },
       image: { type: String, default: '' },
       isVisible: { type: Boolean, default: true }
     },
 
-    // 4. 3 Pillars (Why Choose ASM Shine)
+    // 4. 3 Pillars (Why Choose ZENVORO Wellness)
     pillars: {
       type: [pillarSchema],
       default: () => DEFAULT_PILLARS
@@ -142,7 +142,7 @@ const aboutContentSchema = new mongoose.Schema(
     // 5. Comparison Table (The Verdict)
     comparison: {
       tag: { type: String, default: 'THE VERDICT' },
-      title: { type: String, default: 'ASM Shine vs Conventional Cleaners' },
+      title: { type: String, default: 'ZENVORO Wellness vs Ordinary Supplements' },
       items: {
         type: [comparisonItemSchema],
         default: () => DEFAULT_COMPARISON_ITEMS
@@ -152,11 +152,11 @@ const aboutContentSchema = new mongoose.Schema(
 
     // 6. Product Showcase Section
     productShowcase: {
-      heading: { type: String, default: 'Specialized Cleaning Formulations' },
+      heading: { type: String, default: 'Targeted Ayurvedic Formulations' },
       description: {
         type: String,
         default:
-          'Engineered for Indian homes and commercial spaces. Discover targeted solutions for toilets, glass, tiles, kitchens, and floors.'
+          'Engineered for maximum bio-absorption. Discover our flagship Shilajit, Ashwagandha, and Multivitamin daily gummies.'
       },
       isVisible: { type: Boolean, default: true }
     },
@@ -164,10 +164,10 @@ const aboutContentSchema = new mongoose.Schema(
     // 7. Direct Manufacturer Support / Contact
     contact: {
       tag: { type: String, default: 'CUSTOMER CARE' },
-      title: { type: String, default: 'Direct Manufacturer Support' },
+      title: { type: String, default: 'Direct Wellness Support' },
       helpline: { type: String, default: '+91 8901 271 271' },
-      email: { type: String, default: 'support@asmshine.com' },
-      address: { type: String, default: 'Shop No. 11, Paras Enclave, Kurukshetra, Haryana, PIN Code: 136118' },
+      email: { type: String, default: 'support@zenvoro.com' },
+      address: { type: String, default: 'ZENVORO Wellness Labs, Kurukshetra, Haryana, PIN: 136118' },
       operatingHours: { type: String, default: 'Monday – Saturday, 9:00 AM – 6:00 PM IST' },
       isVisible: { type: Boolean, default: true }
     },
@@ -176,39 +176,39 @@ const aboutContentSchema = new mongoose.Schema(
     seo: {
       metaTitle: {
         type: String,
-        default: 'About Us — The ASM Shine Standard of Hygiene & Cleanliness'
+        default: 'About Us — The ZENVORO Wellness Standard of Authentic Ayurveda'
       },
       metaDescription: {
         type: String,
         default:
-          'Discover how ASM Shine engineers high-performance toilet cleaners, surface sprays, and kitchen degreasers for Indian hard water with zero harsh acid fumes.'
+          'Discover how ZENVORO Wellness harnesses pure Himalayan Shilajit, KSM-66 Ashwagandha, and vital nutrients in premium 100% vegan gummies.'
       },
       canonicalUrl: {
         type: String,
-        default: 'https://www.asmshine.com/about'
+        default: 'https://www.zenvoro.com/about'
       },
       ogTitle: {
         type: String,
-        default: 'About ASM Shine — Advanced Cleaning & Hygiene Solutions'
+        default: 'About ZENVORO Wellness — Luxury Ayurvedic Maison'
       },
       ogDescription: {
         type: String,
         default:
-          'Formulated specifically for Indian water conditions. Hospital-grade 99.9% germ kill with 10X limescale dissolution.'
+          'Ancient Ayurvedic botanicals formulated into premium daily wellness gummies. 100% vegan, gelatin-free, and lab tested.'
       },
       ogImage: {
         type: String,
-        default: '/images/banners/hero_banner_photo.png'
+        default: '/images/products/the_gummy_trio_hero.png'
       },
       keywords: {
         type: [String],
         default: [
-          'ASM Shine',
-          'cleaners India',
-          'toilet cleaner',
-          'glass spray',
-          'hard water descaler',
-          'hygiene labs'
+          'ZENVORO Wellness',
+          'Shilajit gummies',
+          'Ashwagandha gummies',
+          'Ayurvedic supplements',
+          'vegan gummies India',
+          'multivitamin gummies'
         ]
       }
     },
@@ -246,10 +246,10 @@ aboutContentSchema.statics.getPublishedContent = async function () {
     dirty = true;
   }
 
-  // Ensure hero image uses fast CDN URL
-  if (!content.hero?.image || content.hero.image === '/images/banners/hero_banner_photo.png') {
+  // Ensure hero image uses fast Zenvoro banner
+  if (!content.hero?.image || content.hero.image.includes('asm-shine')) {
     content.hero = content.hero || {};
-    content.hero.image = 'https://res.cloudinary.com/dheyj35ys/image/upload/v1795069455/asm-shine/banners/hero_banner_photo.png';
+    content.hero.image = '/images/banners/hero_banner.jpeg';
     dirty = true;
   }
 
@@ -257,21 +257,20 @@ aboutContentSchema.statics.getPublishedContent = async function () {
   const contact = content.contact || {};
   if (
     !contact.helpline ||
-    contact.helpline.includes('1800-ASM-SHINE') ||
-    contact.email === 'care@asmshine.com' ||
-    (contact.address && contact.address.includes('New Delhi'))
+    contact.helpline.includes('1800') ||
+    contact.email === 'care@zenvoro.com'
   ) {
     content.contact = {
       tag: 'CUSTOMER CARE',
-      title: 'Direct Manufacturer Support',
-      helpline: '+91 8901 271 271',
-      email: 'support@asmshine.com',
-      address: 'Shop No. 11, Paras Enclave, Kurukshetra, Haryana, PIN Code: 136118',
+      title: 'ZENVORO Wellness Support',
+      helpline: '+91 90566 06053',
+      email: 'support@zenvoro.com',
+      address: 'ZENVORO Wellness Maison, Connaught Place, New Delhi 110001',
       operatingHours: 'Monday – Saturday, 9:00 AM – 6:00 PM IST',
       isVisible: true
     };
     dirty = true;
-    console.log('[AboutContent] Auto-migrated published contact info to Kurukshetra details.');
+    console.log('[AboutContent] Auto-migrated published contact info to ZENVORO details.');
   }
 
   if (dirty) {
@@ -304,26 +303,25 @@ aboutContentSchema.statics.getDraftContent = async function () {
     const contact = draft.contact || {};
     if (
       !contact.helpline ||
-      contact.helpline.includes('1800-ASM-SHINE') ||
-      contact.email === 'care@asmshine.com' ||
-      (contact.address && contact.address.includes('New Delhi'))
+      contact.helpline.includes('1800') ||
+      contact.email === 'care@zenvoro.com'
     ) {
       draft.contact = {
         tag: 'CUSTOMER CARE',
-        title: 'Direct Manufacturer Support',
-        helpline: '+91 8901 271 271',
-        email: 'support@asmshine.com',
-        address: 'Shop No. 11, Paras Enclave, Kurukshetra, Haryana, PIN Code: 136118',
+        title: 'ZENVORO Wellness Support',
+        helpline: '+91 90566 06053',
+        email: 'support@zenvoro.com',
+        address: 'ZENVORO Wellness Maison, Connaught Place, New Delhi 110001',
         operatingHours: 'Monday – Saturday, 9:00 AM – 6:00 PM IST',
         isVisible: true
       };
       await draft.save();
-      console.log('[AboutContent] Auto-migrated draft contact info to Kurukshetra details.');
+      console.log('[AboutContent] Auto-migrated draft contact info to ZENVORO details.');
     }
 
-    if (!draft.hero?.image || draft.hero.image === '/images/banners/hero_banner_photo.png') {
+    if (!draft.hero?.image || draft.hero.image.includes('asm-shine')) {
       draft.hero = draft.hero || {};
-      draft.hero.image = 'https://res.cloudinary.com/dheyj35ys/image/upload/v1795069455/asm-shine/banners/hero_banner_photo.png';
+      draft.hero.image = '/images/banners/hero_banner.jpeg';
       await draft.save();
     }
   }
@@ -331,3 +329,4 @@ aboutContentSchema.statics.getDraftContent = async function () {
 };
 
 module.exports = mongoose.model('AboutContent', aboutContentSchema);
+

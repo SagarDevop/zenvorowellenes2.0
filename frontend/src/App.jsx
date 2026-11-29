@@ -46,9 +46,9 @@ const AdminAboutPage = lazy(() => import('./admin/pages/AdminAboutPage').then((m
 // Lightweight non-blocking page transition spinner
 const PageLoadingFallback = () => (
   <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#1C8E8F', fontWeight: 600, fontSize: '13px' }}>
+    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#A77B5B', fontWeight: 600, fontSize: '13px' }}>
       <RefreshCw size={20} className="animate-spin" />
-      <span>Loading ASM Shine...</span>
+      <span>Loading ZENVORO...</span>
     </div>
   </div>
 );

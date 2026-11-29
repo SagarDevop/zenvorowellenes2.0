@@ -138,7 +138,7 @@ export const AdminAboutPage = () => {
         try {
           const res = await adminApi.uploadAboutImage({
             imageBase64: base64Data,
-            folder: 'asm-shine/about'
+            folder: 'zenvoro/about'
           });
 
           if (res.success && res.data?.secureUrl) {
@@ -212,8 +212,10 @@ export const AdminAboutPage = () => {
   const handleAddCompareItem = () => {
     const newItem = {
       feature: 'New Feature Parameter',
-      asmShine: 'Superior Result',
-      ordinaryCleaners: 'Inferior Standard'
+      zenvoroAdvantage: 'Superior Purity & Bioavailability',
+      asmShine: 'Superior Purity & Bioavailability',
+      ordinarySupplements: 'Low Bioavailability & Gelatin Base',
+      ordinaryCleaners: 'Low Bioavailability & Gelatin Base'
     };
     setContent((prev) => ({
       ...prev,
@@ -632,17 +634,17 @@ export const AdminAboutPage = () => {
       )}
 
       {/* ========================================================= */}
-      {/* TAB 4: PILLARS (WHY CHOOSE ASM SHINE) */}
+      {/* TAB 4: PILLARS (WHY CHOOSE ZENVORO) */}
       {/* ========================================================= */}
       {activeTab === 'pillars' && (
         <div className="admin-card" style={{ padding: '24px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
             <div>
               <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 700, color: '#0F172A' }}>
-                Scientific Pillars &amp; Reasons to Choose ASM Shine
+                Scientific Pillars &amp; Reasons to Choose ZENVORO
               </h3>
               <p style={{ margin: '2px 0 0 0', fontSize: '12.5px', color: '#64748B' }}>
-                Dynamic formulation pillars explaining active descaling, streak-free polish, and germ kill.
+                Dynamic formulation pillars explaining Himalayan sourcing, bio-absorption, and clean ingredients.
               </p>
             </div>
 
@@ -752,7 +754,7 @@ export const AdminAboutPage = () => {
                 The Verdict — Comparison Table
               </h3>
               <p style={{ margin: '2px 0 0 0', fontSize: '12.5px', color: '#64748B' }}>
-                Side-by-side scientific comparison highlighting ASM Shine performance vs ordinary cleaners.
+                Side-by-side scientific comparison highlighting ZENVORO performance vs ordinary supplements.
               </p>
             </div>
 
@@ -793,7 +795,7 @@ export const AdminAboutPage = () => {
                 </div>
 
                 <div>
-                  <label className="admin-form-label" style={{ fontSize: '11px', color: '#166534' }}>ASM SHINE Advantage</label>
+                  <label className="admin-form-label" style={{ fontSize: '11px', color: '#166534' }}>ZENVORO Advantage</label>
                   <input
                     type="text"
                     value={item.asmShine || ''}
@@ -803,7 +805,7 @@ export const AdminAboutPage = () => {
                 </div>
 
                 <div>
-                  <label className="admin-form-label" style={{ fontSize: '11px', color: '#991B1B' }}>Ordinary Cleaners</label>
+                  <label className="admin-form-label" style={{ fontSize: '11px', color: '#991B1B' }}>Ordinary Supplements</label>
                   <input
                     type="text"
                     value={item.ordinaryCleaners || ''}

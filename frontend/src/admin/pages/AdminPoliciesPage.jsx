@@ -489,7 +489,7 @@ export const AdminPoliciesPage = () => {
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                       <User size={14} color="#64748B" />
                       <span>
-                        Publisher: <strong>{item.currentPublished?.publishedBy?.name || item.currentPublished?.publishedBy?.email || 'ASM Legal Compliance'}</strong>
+                        Publisher: <strong>{item.currentPublished?.publishedBy?.name || item.currentPublished?.publishedBy?.email || 'ZENVORO Legal Compliance'}</strong>
                       </span>
                     </div>
 

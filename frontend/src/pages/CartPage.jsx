@@ -196,7 +196,7 @@ export const CartPage = ({
 
     let channel = null;
     try {
-      channel = new BroadcastChannel('asm_admin_sync');
+      channel = new BroadcastChannel('zenvoro_admin_sync');
       channel.addEventListener('message', handleSync);
     } catch {}
 
@@ -365,7 +365,7 @@ export const CartPage = ({
           </div>
           <h2 className="cart-empty-title">Please Log In</h2>
           <p className="cart-empty-subtitle">
-            Log in to your ASM Shine account to view your cart items, track orders, and checkout seamlessly.
+            Log in to your ZENVORO Wellness account to view your cart items, track orders, and checkout seamlessly.
           </p>
           <button
             type="button"
@@ -380,16 +380,16 @@ export const CartPage = ({
           <div className="cart-empty-icon-box">
             <ShoppingBag size={56} color="#9E887B" />
           </div>
-          <h2 className="cart-empty-title">Your Cart is Empty</h2>
+          <h2 className="cart-empty-title">Your Ritual Cart is Empty</h2>
           <p className="cart-empty-subtitle">
-            Looks like you haven't added any cleaning products yet. Explore the ASM Shine collection!
+            Looks like you haven't added any functional wellness formulations yet. Explore the ZENVORO collection!
           </p>
           <button
             type="button"
             className="cart-shop-now-btn"
             onClick={handleExplore}
           >
-            Explore Cleaning Collection
+            Explore Wellness Formulations
           </button>
         </div>
       ) : orderSuccess ? (
@@ -400,7 +400,7 @@ export const CartPage = ({
           <h2 className="order-success-title">Order Placed Successfully</h2>
           <div className="order-id-badge">Order ID: #{orderId}</div>
           <p className="order-success-note">
-            Thank you for choosing ASM Shine. Your hygiene essentials order is being packed with utmost care!
+            Thank you for choosing ZENVORO. Your mindful wellness formulations order is being packed with utmost care!
           </p>
           <div className="order-summary-box">
             <div className="order-summary-row">
@@ -507,10 +507,10 @@ export const CartPage = ({
 
                   <div className="cart-item-info">
                     <div className="cart-item-brand-row">
-                      <span className="cart-item-brand">ASM SHINE</span>
+                      <span className="cart-item-brand">ZENVORO</span>
                       <span className="cart-assured-pill">
-                        <Zap size={10} fill="#0284C7" color="#0284C7" />
-                        <span>Certified</span>
+                        <Zap size={10} fill="#654332" color="#654332" />
+                        <span>Certified Pectin</span>
                       </span>
                     </div>
 

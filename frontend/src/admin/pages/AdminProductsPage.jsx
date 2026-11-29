@@ -86,7 +86,7 @@ export const AdminProductsPage = () => {
     reader.onload = async () => {
       const base64 = reader.result;
       try {
-        const res = await adminApi.uploadProductImage(base64, 'asm-shine/products');
+        const res = await adminApi.uploadProductImage(base64, 'zenvoro/products');
         if (res.success && res.data?.url) {
           onUploaded(res.data.url);
         } else {
@@ -291,29 +291,29 @@ export const AdminProductsPage = () => {
     setCostPrice('0');
     setLowStockThreshold('5');
 
-    const defaultImg = '/images/products/all_shine_dishwash_gel_500ml.png';
+    const defaultImg = '/images/products/multivitamin_mockup.png';
     setVariants([
       {
         id: 'var-1',
-        size: '500ml',
-        stockQuantity: '20',
-        originalPrice: '400',
-        discountPercent: '10',
-        price: '360',
+        size: '60 Gummies',
+        stockQuantity: '50',
+        originalPrice: '499',
+        discountPercent: '15',
+        price: '424',
         images: [defaultImg, '', ''],
         image: defaultImg
       }
     ]);
 
     setHighlights([
-      '99.9% germ eradication certified laboratory formula',
-      'Formulated with organic botanicals and zero toxic fumes',
-      'Safe around household pets and crawling toddlers'
+      '100% Pectin-based vegan wellness formulation',
+      'Standardized Ayurvedic bioactives and zero synthetic dyes',
+      'Non-GMO, gelatin-free and certified laboratory tested'
     ]);
     setSpecifications([
-      { key: 'Form', value: 'Active Liquid Gel' },
-      { key: 'Fragrance', value: 'Natural Citrus Pine' },
-      { key: 'Shelf Life', value: '24 Months' },
+      { key: 'Form', value: 'Chewable Pectin Gummies' },
+      { key: 'Flavour', value: 'Natural Fruit Infusion' },
+      { key: 'Shelf Life', value: '18 Months' },
       { key: 'Country of Origin', value: 'India' }
     ]);
     setActiveTab('general');
@@ -542,7 +542,7 @@ export const AdminProductsPage = () => {
 
       // Broadcast instant cross-tab sync to all storefronts
       try {
-        const bc = new BroadcastChannel('asm_admin_sync');
+        const bc = new BroadcastChannel('zenvoro_admin_sync');
         bc.postMessage({ type: 'PRODUCTS_UPDATED' });
         bc.close();
       } catch {}
@@ -561,7 +561,7 @@ export const AdminProductsPage = () => {
       const res = await adminApi.toggleProductStatus(p.id);
       setNotification({ type: 'success', message: res.message });
       try {
-        const bc = new BroadcastChannel('asm_admin_sync');
+        const bc = new BroadcastChannel('zenvoro_admin_sync');
         bc.postMessage({ type: 'PRODUCTS_UPDATED' });
         bc.close();
       } catch {}
@@ -580,7 +580,7 @@ export const AdminProductsPage = () => {
       const res = await adminApi.deleteProduct(p.id);
       setNotification({ type: 'success', message: res.message });
       try {
-        const bc = new BroadcastChannel('asm_admin_sync');
+        const bc = new BroadcastChannel('zenvoro_admin_sync');
         bc.postMessage({ type: 'PRODUCTS_UPDATED' });
         bc.close();
       } catch {}

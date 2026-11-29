@@ -255,10 +255,10 @@ const createOrder = async (req, res, next) => {
 
     const productDiscount = Math.max(0, totalMRP - itemsSubtotal);
 
-    // 5. Generate cryptographically secure ASM- order ID
+    // 5. Generate cryptographically secure ZV- order ID
     const dateStr = new Date().toISOString().slice(0, 10).replace(/-/g, '');
     const randPart = crypto.randomInt(100000, 999999).toString();
-    const orderId = `ASM-${dateStr}-${randPart}`;
+    const orderId = `ZV-${dateStr}-${randPart}`;
 
     // 6. Calculate coupon discount dynamically from MongoDB with atomic usage reservation
     let couponDiscount = 0;
@@ -474,6 +474,7 @@ const createOrder = async (req, res, next) => {
     const responsePayload = {
       success: true,
       message: 'Order placed successfully.',
+      orderId: newOrder.orderId,
       order: {
         id: newOrder.orderId,
         orderId: newOrder.orderId,

@@ -610,7 +610,7 @@
 /* ==============================================================
    FLIPKART-TIER HELP CENTER MODAL & WORKFLOW
    ============================================================== */
-.asm-modal-backdrop {
+.zenvoro-modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 9999;
@@ -625,7 +625,7 @@
 }
 
 @media (max-width: 640px) {
-  .asm-modal-backdrop {
+  .zenvoro-modal-backdrop {
     padding: 0;
     align-items: flex-end;
   }
@@ -1181,7 +1181,7 @@
 }
 
 /* ==============================================================
-   ASM SHINE — FLIPKART-TIER ORDER CONFIRMATION VIEW STYLES
+   ZENVORO — ORDER CONFIRMATION VIEW STYLES
    ============================================================== */
 .asm-order-success-canvas {
   width: 100%;

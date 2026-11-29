@@ -113,6 +113,8 @@ const getDashboardMetrics = async (req, res, next) => {
     res.status(200).json({
       success: true,
       data: {
+        totalOrders: totalOrdersCount,
+        totalRevenue,
         summary: {
           totalOrders: totalOrdersCount,
           totalRevenue,

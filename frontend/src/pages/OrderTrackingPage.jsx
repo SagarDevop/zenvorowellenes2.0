@@ -263,7 +263,7 @@ export const OrderTrackingPage = () => {
               </button>
               <div className="fk-order-nav-title-group">
                 <span className="fk-order-nav-title">Track Order</span>
-                <span className="fk-order-nav-sub">ASM Shine Logistics</span>
+                <span className="fk-order-nav-sub">ZENVORO Express Logistics</span>
               </div>
             </div>
             <div className="fk-order-nav-right">
@@ -299,7 +299,7 @@ export const OrderTrackingPage = () => {
               <p style={{ color: '#878787', fontSize: '13px', maxWidth: '420px', margin: '0 auto 20px' }}>
                 {error
                   ? error
-                  : 'Enter your genuine Order Reference ID (e.g. ASM-20261030-105912) to see real-time packaging, dispatch and courier tracking updates.'}
+                  : 'Enter your genuine Order Reference ID (e.g. ZEN-20261128-105912) to see real-time packaging, dispatch and courier tracking updates.'}
               </p>
 
               <form
@@ -308,7 +308,7 @@ export const OrderTrackingPage = () => {
               >
                 <input
                   type="text"
-                  placeholder="Enter Order ID (e.g. ASM-20261030-105912)"
+                  placeholder="Enter Order ID (e.g. ZEN-20261128-105912)"
                   value={searchIdInput}
                   onChange={(e) => setSearchIdInput(e.target.value)}
                   style={{
@@ -718,7 +718,7 @@ export const OrderTrackingPage = () => {
       {/* Flipkart-Tier 24x7 Help Center Modal */}
       {showSupportModal && (
         <div
-          className="asm-modal-backdrop"
+          className="zenvoro-modal-backdrop"
           onClick={() => {
             setShowSupportModal(false);
             setSupportTopic('menu');
@@ -893,7 +893,7 @@ export const OrderTrackingPage = () => {
                     <span className="fk-help-contact-title">Contact Support Executive</span>
                     <div className="fk-help-contact-grid">
                       <a
-                        href={`https://wa.me/91958423614?text=Hi%20ASM%20Shine%20Support%2C%20I%20need%20assistance%20with%20Order%20%23${order.orderId || order.id}`}
+                        href={`https://wa.me/919056606053?text=Hi%20ZENVORO%20Support%2C%20I%20need%20assistance%20with%20Order%20%23${order.orderId || order.id}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="fk-help-contact-card whatsapp"
@@ -1129,7 +1129,7 @@ export const OrderTrackingPage = () => {
 
                   {isCancellable && (
                     <a
-                      href={`https://wa.me/91958423614?text=Hi%20ASM%20Shine%2C%20I%20need%20to%20update%20my%20shipping%20address%20for%20Order%20%23${order.orderId || order.id}`}
+                      href={`https://wa.me/919056606053?text=Hi%20ZENVORO%2C%20I%20need%20to%20update%20my%20shipping%20address%20for%20Order%20%23${order.orderId || order.id}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="fk-action-btn-outline"
@@ -1153,14 +1153,14 @@ export const OrderTrackingPage = () => {
               {supportTopic === 'product' && (
                 <div className="fk-help-subview">
                   <div style={{ padding: '14px', background: '#F8FAFC', borderRadius: '10px', border: '1px solid #E2E8F0', fontSize: '13px', lineHeight: '1.5', color: '#334155' }}>
-                    <strong>100% Quality &amp; Leakage Guarantee</strong>
+                    <strong>100% Quality &amp; Tamper-Proof Guarantee</strong>
                     <p style={{ margin: '8px 0 0' }}>
-                      All ASM Shine products are sealed before dispatch. In the rare case you receive a damaged package, leak, or incorrect cleaner, share a quick photo with us on WhatsApp within 48 hours for an instant free replacement.
+                      All ZENVORO products are sealed with safety seals before dispatch. In the rare case you receive a damaged package or incorrect item, share a quick photo with us on WhatsApp within 48 hours for an instant free replacement.
                     </p>
                   </div>
 
                   <a
-                    href={`https://wa.me/91958423614?text=Hi%20ASM%20Shine%2C%20I%20have%20an%20issue%20with%20items%20in%20Order%20%23${order.orderId || order.id}`}
+                    href={`https://wa.me/919056606053?text=Hi%20ZENVORO%2C%20I%20have%20an%20issue%20with%20items%20in%20Order%20%23${order.orderId || order.id}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="fk-action-btn-outline"

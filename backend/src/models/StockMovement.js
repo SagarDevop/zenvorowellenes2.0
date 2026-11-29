@@ -17,14 +17,6 @@ const stockMovementSchema = new mongoose.Schema(
       type: String,
       required: true
     },
-    sku: {
-      type: String,
-      default: ''
-    },
-    variantSize: {
-      type: String,
-      default: ''
-    },
     previousQuantity: {
       type: Number,
       required: true
@@ -39,26 +31,17 @@ const stockMovementSchema = new mongoose.Schema(
     },
     type: {
       type: String,
-      enum: ['PURCHASE', 'SALE', 'RETURN', 'ADJUSTMENT', 'DAMAGE', 'CANCELLATION', 'RESTOCK'],
-      required: true,
-      index: true
+      enum: ['SALE', 'RESTOCK', 'ADJUSTMENT', 'CANCELLATION'],
+      required: true
     },
     reason: {
       type: String,
-      required: [true, 'A reason is mandatory for any stock movement'],
+      required: true,
       trim: true
     },
     referenceOrder: {
       type: String,
       default: ''
-    },
-    performedBy: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'User'
-    },
-    performedByName: {
-      type: String,
-      default: 'System'
     }
   },
   {

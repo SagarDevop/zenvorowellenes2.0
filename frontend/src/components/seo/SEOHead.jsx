@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 
-const SITE_URL = 'https://www.asmshine.com';
-const DEFAULT_IMAGE = `${SITE_URL}/images/banners/hero_banner_photo.png`;
+const SITE_URL = 'https://www.zenvoro.com';
+const DEFAULT_IMAGE = `${SITE_URL}/images/banners/zenvoro_banner_shilajit.jpg`;
 
 /**
  * Helper to update or create a <meta> tag
@@ -25,16 +25,14 @@ function setLinkTag(rel, href) {
   let element = document.querySelector(`link[rel="${rel}"]`);
   if (!element) {
     element = document.createElement('link');
-    element.setAttribute('rel', rel);
+    element.setAttribute(rel, rel);
     document.head.appendChild(element);
   }
   element.setAttribute('href', href);
 }
 
 /**
- * SEOHead: Dynamic Client-Side Document Head Manager
- * Updates page title, meta description, canonical link, Open Graph,
- * Twitter card tags, and Schema.org JSON-LD structured data.
+ * SEOHead: Dynamic Client-Side Document Head Manager for ZENVORO Wellness
  */
 export function SEOHead({
   title,
@@ -48,66 +46,60 @@ export function SEOHead({
   useEffect(() => {
     // 1. Update Document Title
     const formattedTitle = title
-      ? (title.includes('ASM Shine') ? title : `${title} | ASM Shine`)
-      : 'ASM Shine — Sparkling Clean & Powerful Hygiene | Official Store';
+      ? (title.includes('ZENVORO') ? title : `${title} | ZENVORO Wellness`)
+      : 'ZENVORO — Luxury Ayurvedic Functional Wellness Gummies';
     document.title = formattedTitle;
 
     // 2. Meta Description
     const formattedDesc = description ||
-      "ASM Shine: India's premier home hygiene brand. High-performance toilet cleaners, Colin-style glass sprays, bathroom descalers, floor disinfectants, and dishwash gels.";
+      "ZENVORO: Elevate your vitality with pure Himalayan Shilajit, Stress-Relief Ashwagandha, and Complete Daily Multivitamin Gummies. 100% Vegetarian, Gelatin-Free functional wellness.";
     setMetaTag('name', 'description', formattedDesc);
 
     // 3. Robots
-    setMetaTag('name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
+    setMetaTag('name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large');
 
     // 4. Canonical URL
     const canonicalHref = canonical
       ? (canonical.startsWith('http') ? canonical : `${SITE_URL}${canonical.startsWith('/') ? '' : '/'}${canonical}`)
-      : `${SITE_URL}${window.location.pathname}`;
+      : window.location.href.split('?')[0];
     setLinkTag('canonical', canonicalHref);
 
     // 5. Open Graph Meta Tags
-    setMetaTag('property', 'og:site_name', 'ASM Shine');
+    setMetaTag('property', 'og:site_name', 'ZENVORO Wellness');
+    setMetaTag('property', 'og:type', ogType);
     setMetaTag('property', 'og:title', formattedTitle);
     setMetaTag('property', 'og:description', formattedDesc);
-    setMetaTag('property', 'og:type', ogType);
     setMetaTag('property', 'og:url', canonicalHref);
 
-    const absoluteImage = ogImage
+    const resolvedOgImage = ogImage
       ? (ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogImage.startsWith('/') ? '' : '/'}${ogImage}`)
       : DEFAULT_IMAGE;
-    setMetaTag('property', 'og:image', absoluteImage);
-    setMetaTag('property', 'og:image:alt', formattedTitle);
+    setMetaTag('property', 'og:image', resolvedOgImage);
 
-    // 6. Twitter Card Meta Tags
+    // 6. Twitter Card Tags
     setMetaTag('name', 'twitter:card', 'summary_large_image');
     setMetaTag('name', 'twitter:title', formattedTitle);
     setMetaTag('name', 'twitter:description', formattedDesc);
-    setMetaTag('name', 'twitter:image', absoluteImage);
+    setMetaTag('name', 'twitter:image', resolvedOgImage);
 
     // 7. Schema.org JSON-LD Structured Data
-    const scriptId = 'asm-structured-data';
-    let scriptTag = document.getElementById(scriptId);
+    const scriptId = 'zenvoro-seo-json-ld';
+    let scriptElement = document.getElementById(scriptId);
 
     if (structuredData) {
-      if (!scriptTag) {
-        scriptTag = document.createElement('script');
-        scriptTag.id = scriptId;
-        scriptTag.type = 'application/ld+json';
-        document.head.appendChild(scriptTag);
+      if (!scriptElement) {
+        scriptElement = document.createElement('script');
+        scriptElement.id = scriptId;
+        scriptElement.type = 'application/ld+json';
+        document.head.appendChild(scriptElement);
       }
-      scriptTag.textContent = JSON.stringify(structuredData);
-    } else if (scriptTag) {
-      scriptTag.remove();
+      scriptElement.textContent = JSON.stringify(structuredData);
+    } else if (scriptElement) {
+      scriptElement.remove();
     }
-
-    return () => {
-      // Optional cleanup on unmount
-    };
   }, [title, description, canonical, ogImage, ogType, noindex, structuredData]);
 
   return null;
 }
 
 export default SEOHead;
-

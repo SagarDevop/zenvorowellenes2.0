@@ -1,5 +1,6 @@
 const Product = require('../models/Product');
-const { initialBanners } = require('../data/seedData');
+const seedData = require('../data/seedData');
+const initialBanners = seedData.initialBanners || seedData.staticBanners || {};
 
 /**
  * GET /api/v1/banners
@@ -12,7 +13,7 @@ const getBanners = async (req, res, next) => {
 
     // Only project fields needed for banner slides & festive deal display
     const activeProducts = await Product.find(
-      { status: 'active' },
+      { $or: [{ status: 'active' }, { status: { $exists: false } }, { status: null }] },
       'id name shortName size price originalPrice discountPercent image inStock stockQuantity isFestiveDeal festiveBadge'
     )
       .sort({ updatedAt: -1 })
@@ -43,10 +44,14 @@ const getBanners = async (req, res, next) => {
     }));
 
     // 2. Filter hero slides so slides never link to deleted products
-    const validHeroSlides = (initialBanners.heroSlides || []).filter((slide) => {
+    const slidesSource = initialBanners.heroSlides || [];
+    let validHeroSlides = slidesSource.filter((slide) => {
       if (!slide.productId) return true;
-      return activeIds.has(slide.productId);
+      return activeIds.size === 0 || activeIds.has(slide.productId);
     });
+    if (validHeroSlides.length === 0) {
+      validHeroSlides = slidesSource;
+    }
 
     res.status(200).json({
       success: true,
@@ -56,7 +61,7 @@ const getBanners = async (req, res, next) => {
         festiveProducts: formattedFestive,
         trendingBanner: {
           image: '/images/banners/trending_now_banner.jpg',
-          category: 'hand_hygiene',
+          category: 'gummies',
           title: 'Trending Now - Popular choices. Trusted care.',
           ctaText: 'Shop Now'
         }

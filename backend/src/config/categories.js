@@ -1,68 +1,35 @@
 /**
- * ASM Shine - Centralized Category Configuration (Backend)
- * Single Source of Truth for product categories across APIs & validation.
- *
- * 9 Categories total:
- * - 1 Frontend filter: 'all-products'
- * - 8 assignable product categories
+ * ZENVORO Wellness - Centralized Category Configuration (Backend)
  */
 
 const OFFICIAL_CATEGORIES = [
   {
-    id: 'toilet-cleaner',
-    name: 'Toilet Cleaner',
-    icon: 'ShieldCheck',
-    desc: 'Power Disinfectant & Hard Limescale Remover',
-    image: 'https://res.cloudinary.com/dheyj35ys/image/upload/v1792938256/asm-shine/categories/toilet_care.jpg'
+    id: 'inner_power',
+    name: 'Shilajit Gummies',
+    icon: 'Flame',
+    desc: 'Strength, Stamina & Male Vitality',
+    image: '/images/products/shilazeetgummy.jpeg'
   },
   {
-    id: 'bathroom-tiles',
-    name: 'Bathroom & Tiles',
-    icon: 'Bath',
-    desc: 'Hard Water Descaler & Soap Scum Removal',
-    image: 'https://res.cloudinary.com/dheyj35ys/image/upload/v1792938242/asm-shine/categories/bathroom_care.jpg'
+    id: 'brain_focus',
+    name: 'Ashwagandha',
+    icon: 'Brain',
+    desc: 'Stress Relief, Calm Mind & Nootropic Focus',
+    image: '/images/products/Aswgantha gummy.jpeg'
   },
   {
-    id: 'glass-colin',
-    name: 'Glass & Colin',
-    icon: 'SprayCan',
-    desc: 'Streak-Free Crystal Shine Spray (Colin Style)',
-    image: 'https://res.cloudinary.com/dheyj35ys/image/upload/v1792938247/asm-shine/categories/glass_care.jpg'
+    id: 'deep_recovery',
+    name: 'Multivitamins',
+    icon: 'Moon',
+    desc: 'Complete Daily Nutrition & Cellular Recovery',
+    image: '/images/products/Multivitamin gummy.jpeg'
   },
   {
-    id: 'floor-cleaner',
-    name: 'Floor Cleaner',
-    icon: 'Brush',
-    desc: 'Citrus & Pine Disinfectant Surface Cleansers',
-    image: 'https://res.cloudinary.com/dheyj35ys/image/upload/v1792938246/asm-shine/categories/floor_care.jpg'
-  },
-  {
-    id: 'dish-wash-gel',
-    name: 'Dish Wash Gel',
-    icon: 'Utensils',
-    desc: 'Concentrated Turbo Lemon Anti-Grease Gel',
-    image: 'https://res.cloudinary.com/dheyj35ys/image/upload/v1792938244/asm-shine/categories/dishwash.jpg'
-  },
-  {
-    id: 'kitchen-chimney',
-    name: 'Kitchen & Chimney',
-    icon: 'CookingPot',
-    desc: 'Heavy-Duty Degreaser & Burnt Oil Remover',
-    image: 'https://res.cloudinary.com/dheyj35ys/image/upload/v1792938253/asm-shine/categories/kitchen_care.jpg'
-  },
-  {
-    id: 'laundry-detergent',
-    name: 'Laundry Detergent',
-    icon: 'Shirt',
-    desc: 'Ultra Fabric Care Liquid Detergent & Brightener',
-    image: 'https://res.cloudinary.com/dheyj35ys/image/upload/v1792938254/asm-shine/categories/laundry_care.jpg'
-  },
-  {
-    id: 'hand-hygiene',
-    name: 'Hand Hygiene',
-    icon: 'Droplets',
-    desc: 'Antibacterial Aloe & Vitamin E Handwash',
-    image: 'https://res.cloudinary.com/dheyj35ys/image/upload/v1792938250/asm-shine/categories/hand_hygiene.jpg'
+    id: 'trio_ritual',
+    name: 'The Gummy Trio',
+    icon: 'Sparkles',
+    desc: 'The Complete Ayurvedic Wellness Ritual',
+    image: '/images/banners/zenvoro_banner_shilajit.jpg'
   }
 ];
 

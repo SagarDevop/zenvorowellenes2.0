@@ -1,109 +1,163 @@
-require('dotenv').config();
+const path = require('path');
+require('dotenv').config({ path: path.resolve(__dirname, '../../.env') });
 const mongoose = require('mongoose');
+const { connectDB } = require('../config/db');
 const Product = require('../models/Product');
 const Category = require('../models/Category');
-const { initialProducts, initialCategories } = require('../data/seedData');
+const Coupon = require('../models/Coupon');
+const User = require('../models/User');
+const Policy = require('../models/Policy');
+const StoreSettings = require('../models/StoreSettings');
+const AboutContent = require('../models/AboutContent');
+const policyService = require('../services/policyService');
+const { seedProducts, seedCategories, seedCoupons } = require('../data/seedData');
 
-const seedDatabase = async () => {
-  const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/cleanora';
-  console.log(`[Seed] Connecting to MongoDB at: ${uri}`);
-
+const runSeed = async () => {
   try {
-    await mongoose.connect(uri, {
-      serverSelectionTimeoutMS: 5000,
-    });
-    console.log('[Seed] MongoDB Connected successfully.');
+    console.log('[Seed] Connecting to MongoDB Atlas...');
+    await connectDB();
 
-    // 1. Idempotent Upsert for Categories
-    console.log(`[Seed] Migrating ${initialCategories.length} categories...`);
-    let categoriesUpserted = 0;
-    for (const cat of initialCategories) {
-      await Category.findOneAndUpdate(
-        { id: cat.id },
-        { $set: cat },
-        { upsert: true, new: true, setDefaultsOnInsert: true }
-      );
-      categoriesUpserted++;
+    console.log('[Seed] Seeding Categories...');
+    for (const cat of seedCategories) {
+      await Category.findOneAndUpdate({ id: cat.id }, cat, { upsert: true, new: true });
     }
-    console.log(`[Seed] Successfully verified/upserted ${categoriesUpserted} categories.`);
+    console.log(`[Seed] ${seedCategories.length} Categories verified.`);
 
-    // 2. Idempotent Upsert for Products
-    console.log(`[Seed] Migrating ${initialProducts.length} products...`);
-    let productsUpserted = 0;
-    for (const prod of initialProducts) {
-      await Product.findOneAndUpdate(
-        { id: prod.id },
-        { $set: prod },
-        { upsert: true, new: true, setDefaultsOnInsert: true }
-      );
-      productsUpserted++;
+    console.log('[Seed] Seeding Products...');
+    for (const prod of seedProducts) {
+      await Product.findOneAndUpdate({ id: prod.id }, prod, { upsert: true, new: true });
     }
-    console.log(`[Seed] Successfully verified/upserted ${productsUpserted} products.`);
+    console.log(`[Seed] ${seedProducts.length} Products verified.`);
 
-    // 3. Seed Default Clean User
-    const User = require('../models/User');
-    const existingUser = await User.findOne({ email: 'user@asmshine.com' });
-    if (!existingUser) {
+    console.log('[Seed] Seeding Coupons...');
+    for (const coup of seedCoupons) {
+      await Coupon.findOneAndUpdate({ code: coup.code }, coup, { upsert: true, new: true });
+    }
+    console.log(`[Seed] ${seedCoupons.length} Coupons verified.`);
+
+    console.log('[Seed] Ensuring Administrator & Customer Accounts...');
+    const adminEmail = (process.env.ADMIN_INITIAL_EMAIL || 'admin@zenvoro.com').trim().toLowerCase();
+    const adminPassword = process.env.ADMIN_INITIAL_PASSWORD || 'Admin@Zenvoro2026!';
+
+    let admin = await User.findOne({ email: adminEmail });
+    if (!admin) {
       await User.create({
-        name: 'ASM Shine Customer',
-        email: 'user@asmshine.com',
-        password: 'password123',
-        phone: '9876543210'
-      });
-      console.log('[Seed] Default user created: user@asmshine.com / password123');
-    } else {
-      console.log('[Seed] Default user already exists: user@asmshine.com');
-    }
-
-    // 4. Seed Default Coupons (Single New Launch 10% OFF Coupon)
-    const Coupon = require('../models/Coupon');
-    // Remove legacy static coupons
-    await Coupon.deleteMany({ code: { $in: ['POWER20', 'SHINE25', 'SHINE15', 'CLEAN30'] } });
-
-    const initialCoupons = [
-      {
-        code: 'LAUNCH10',
-        description: 'New Launch Offer: Flat 10% OFF on all cleaning essentials',
-        discountType: 'percentage',
-        discountValue: 10,
-        minOrderValue: 0,
-        maxDiscountAmount: 0,
+        name: 'ZENVORO Maison Administrator',
+        email: adminEmail,
+        password: adminPassword,
+        role: 'superadmin',
         isActive: true
-      }
-    ];
-
-    for (const c of initialCoupons) {
-      await Coupon.findOneAndUpdate(
-        { code: c.code },
-        { $set: c },
-        { upsert: true, new: true, setDefaultsOnInsert: true }
-      );
+      });
+      console.log(`[Seed] Admin user '${adminEmail}' created.`);
+    } else {
+      admin.role = 'superadmin';
+      admin.isActive = true;
+      admin.password = adminPassword;
+      await admin.save();
+      console.log(`[Seed] Admin user '${adminEmail}' updated.`);
     }
-    console.log('[Seed] Default coupon seeded: LAUNCH10 (10% OFF)');
 
-    // 5. Seed Store Settings
-    const StoreSettings = require('../models/StoreSettings');
-    await StoreSettings.getSettings();
-    console.log('[Seed] Store settings verified.');
+    // Default patron user
+    const testEmail = 'customer@zenvoro.com';
+    let customer = await User.findOne({ email: testEmail });
+    if (!customer) {
+      await User.create({
+        name: 'Vikramaditya Rathore',
+        email: testEmail,
+        password: 'Password@Zenvoro123',
+        phone: '9876543210',
+        role: 'customer',
+        isActive: true,
+        addresses: [
+          {
+            name: 'Vikramaditya Rathore',
+            phone: '9876543210',
+            pincode: '400001',
+            street: 'Flat 402, Royal Residency, Marine Lines',
+            city: 'Mumbai',
+            state: 'Maharashtra',
+            type: 'HOME',
+            isDefault: true
+          }
+        ]
+      });
+      console.log(`[Seed] Default customer '${testEmail}' created.`);
+    }
 
-    // 6. Verification Query
-    const totalCategories = await Category.countDocuments();
-    const totalProducts = await Product.countDocuments();
-    const totalUsers = await User.countDocuments();
-    const totalCoupons = await Coupon.countDocuments();
-    console.log(`[Seed Verification] MongoDB Collections:`);
-    console.log(`  - Total Categories in DB: ${totalCategories}`);
-    console.log(`  - Total Products in DB:   ${totalProducts}`);
-    console.log(`  - Total Users in DB:      ${totalUsers}`);
-    console.log(`  - Total Coupons in DB:    ${totalCoupons}`);
+    console.log('[Seed] Initializing Legal Policies (Terms, Privacy, Refund)...');
+    try {
+      await policyService.ensureDefaultPolicies();
+      console.log('[Seed] Default legal policies initialized.');
+    } catch (e) {
+      console.warn('[Seed] Legal policies initialization notice:', e.message);
+    }
 
-    await mongoose.disconnect();
-    console.log('[Seed] Database migration completed. Disconnected cleanly.');
+    console.log('[Seed] Ensuring Store Settings...');
+    let settings = await StoreSettings.findOne();
+    if (!settings) {
+      await StoreSettings.create({
+        storeName: 'ZENVORO Wellness',
+        tagline: 'Luxury Ayurvedic Wellness Maison',
+        supportEmail: 'support@zenvoro.com',
+        supportPhone: '+91 90566 06053',
+        currency: 'INR',
+        currencySymbol: '₹',
+        freeShippingThreshold: 499,
+        standardDeliveryFee: 49,
+        defaultLowStockThreshold: 10,
+        businessAddress: {
+          street: 'ZENVORO Wellness Maison, Connaught Place',
+          city: 'New Delhi',
+          state: 'Delhi',
+          pincode: '110001',
+          country: 'India'
+        }
+      });
+      console.log('[Seed] Default store settings created.');
+    }
+
+    console.log('[Seed] Ensuring About Content CMS...');
+    let about = await AboutContent.findOne();
+    if (!about) {
+      await AboutContent.create({
+        hero: {
+          badge: 'OUR ESSENCE',
+          title: 'Crafted for Peak Vitality & Pure Balance',
+          subtitle: 'Ancient Himalayan Ayurvedic Wisdom Infused in Modern Functional Nutrition.'
+        },
+        pillars: [
+          {
+            step: 1,
+            title: 'Pure Himalayan Sourcing',
+            description: 'Harvested from 16,000+ ft Himalayan altitudes, purified through traditional Shodhana processes.',
+            icon: 'Mountain',
+            isEnabled: true
+          },
+          {
+            step: 2,
+            title: 'Accelerated Bio-Absorption',
+            description: 'Infused with BioPerine® (Piperine) and Vitamin B6 for up to 2000% higher adaptogenic nutrient uptake.',
+            icon: 'Zap',
+            isEnabled: true
+          },
+          {
+            step: 3,
+            title: '100% Vegetarian & Gelatin-Free',
+            description: 'Pectin-based chewables formulated with natural fruit extracts and zero synthetic fillers or harsh chemicals.',
+            icon: 'Leaf',
+            isEnabled: true
+          }
+        ]
+      });
+      console.log('[Seed] Default About CMS content created.');
+    }
+
+    console.log('[Seed] Database seeding completed successfully!');
     process.exit(0);
-  } catch (error) {
-    console.error('[Seed Error] Failed to seed database:', error);
+  } catch (err) {
+    console.error('[Seed] Error during database seeding:', err);
     process.exit(1);
   }
 };
 
-seedDatabase();
+runSeed();

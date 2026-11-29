@@ -1,62 +1,56 @@
 import React from 'react';
-import { ChevronRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { ProductCard } from './ProductCard';
-import { ProductGridSkeleton } from './ProductGridSkeleton';
 
 export const ProductSection = ({
-  title,
-  badge,
-  subtitle,
-  actionText = 'View All',
-  actionLinkStyle = 'chevron', // 'chevron' | 'plain-text' | 'uppercase-teal'
+  title = 'Best Sale Product',
+  actionText = 'See more →',
   products = [],
-  showRating = true,
-  sizePosition = 'below',
-  onActionClick,
-  onSelectProduct,
   loading = false,
-  skeletonCount = 4
+  onActionClick,
+  onSelectProduct
 }) => {
+  const navigate = useNavigate();
+
+  const handleSeeMore = () => {
+    if (onActionClick) {
+      onActionClick();
+    } else {
+      navigate('/categories');
+    }
+  };
+
   if (!loading && (!products || products.length === 0)) return null;
 
   return (
-    <section className="product-section" aria-label={title}>
-      <div className="section-header-row">
-        <div>
-          <div className="section-title-wrap">
-            <h2 className="section-title">{title}</h2>
-            {badge && <span className="badge-hot">{badge}</span>}
-          </div>
-          {subtitle && <p className="section-subtitle">{subtitle}</p>}
-        </div>
-
+    <section className="zenvoro-product-section" id="best-sale-products" aria-label={title}>
+      {/* Section Header: Best Sale Product + See more */}
+      <div className="zenvoro-section-header">
+        <h3 className="zenvoro-section-title">{title}</h3>
         {actionText && (
           <button
-            className={`section-action-link ${actionLinkStyle === 'plain-text' ? 'plain' : ''}`}
-            onClick={onActionClick}
-            aria-label={`${actionText} for ${title}`}
+            type="button"
+            className="zenvoro-see-more-btn"
+            onClick={handleSeeMore}
+            aria-label={`${actionText} ${title}`}
           >
             <span>{actionText}</span>
-            {actionLinkStyle === 'chevron' && <ChevronRight size={14} />}
           </button>
         )}
       </div>
 
-      {loading ? (
-        <ProductGridSkeleton count={skeletonCount} />
-      ) : (
-        <div className="product-grid">
-          {products.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              showRating={showRating}
-              sizePosition={sizePosition}
-              onSelectProduct={onSelectProduct}
-            />
-          ))}
-        </div>
-      )}
+      {/* 2-Column Grid */}
+      <div className="zenvoro-product-grid">
+        {products.map((product) => (
+          <ProductCard
+            key={product.id || product._id}
+            product={product}
+            onSelectProduct={onSelectProduct}
+          />
+        ))}
+      </div>
     </section>
   );
 };
+
+export default ProductSection;

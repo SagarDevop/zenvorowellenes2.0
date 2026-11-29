@@ -1,11 +1,11 @@
 /**
- * ASM Shine - Production SEO Controller
+ * ZENVORO Wellness - Production SEO Controller
  * Provides dynamic XML Sitemap, Robots.txt, and Google Merchant Center Product Feed.
  */
 const Product = require('../models/Product');
 const Category = require('../models/Category');
 
-const SITE_URL = 'https://www.asmshine.com';
+const SITE_URL = 'https://www.zenvoro.com';
 
 function escapeXml(unsafe) {
   if (!unsafe) return '';
@@ -130,7 +130,7 @@ const getSitemap = async (req, res, next) => {
     <image:image>
       <image:loc>${escapeXml(imgUrl)}</image:loc>
       <image:title>${escapeXml(prod.name)}</image:title>
-      <image:caption>${escapeXml(prod.name)} - Official ASM Shine Hygiene Product</image:caption>
+      <image:caption>${escapeXml(prod.name)} - Official ZENVORO Wellness Authentic Product</image:caption>
     </image:image>
   </url>
 `;
@@ -151,7 +151,7 @@ const getSitemap = async (req, res, next) => {
  * Dynamic Robots.txt
  */
 const getRobotsTxt = (req, res) => {
-  const robots = `# ASM Shine Official Robots.txt
+  const robots = `# ZENVORO Wellness Official Robots.txt
 # Notice: Legitimate search crawlers are allowed across all public customer storefront pages.
 # Private account, authentication, checkout, and admin routes are protected.
 
@@ -197,14 +197,14 @@ const getMerchantFeed = async (req, res, next) => {
     let feed = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
   <channel>
-    <title>ASM Shine Official Product Catalog</title>
+    <title>ZENVORO Wellness Official Product Catalog</title>
     <link>${SITE_URL}</link>
-    <description>Hospital-grade hygiene essentials, toilet cleaners, glass cleaners, descalers, and laundry detergents for Indian households.</description>
+    <description>Luxury Ayurvedic wellness supplements, Shilajit gummies, Ashwagandha gummies, and vital nutrients for peak longevity.</description>
 `;
 
     for (const p of products) {
       if (!p.id) continue;
-      const cleanDesc = (p.description || `${p.name} - Authentic ASM Shine Hygiene Product`)
+      const cleanDesc = (p.description || `${p.name} - Authentic ZENVORO Wellness Product`)
         .replace(/<[^>]*>?/gm, '')
         .replace(/\s+/g, ' ')
         .trim();
@@ -225,7 +225,7 @@ const getMerchantFeed = async (req, res, next) => {
       <g:condition>new</g:condition>
       <g:availability>${availability}</g:availability>
       <g:price>${priceFormatted}</g:price>
-      <g:brand>${escapeXml(p.brand || 'ASM SHINE')}</g:brand>
+      <g:brand>${escapeXml(p.brand || 'ZENVORO Wellness')}</g:brand>
       <g:google_product_category>Health &amp; Beauty &gt; Personal Care</g:google_product_category>
       <g:identifier_exists>no</g:identifier_exists>
     </item>
@@ -248,4 +248,5 @@ module.exports = {
   getRobotsTxt,
   getMerchantFeed
 };
+
 

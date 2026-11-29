@@ -1,32 +1,56 @@
 import React, { memo } from 'react';
-import { Star } from 'lucide-react';
+import { Star, Heart } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { getOptimizedImageUrl } from '../../utils/imageOptimizer';
+import { useCartWishlist } from '../../context/CartWishlistContext';
 
-export const ProductCard = memo(({ product, showRating = true, sizePosition = 'below', onSelectProduct }) => {
+export const ProductCard = memo(({ product, onSelectProduct }) => {
   const navigate = useNavigate();
-  const [imgLoaded, setImgLoaded] = React.useState(false);
+  const { wishlist, toggleWishlist, showToast } = useCartWishlist();
+  const isWishlisted = wishlist && wishlist.has ? wishlist.has(product.id || product._id) : false;
 
   const handleCardClick = () => {
     if (onSelectProduct) {
       onSelectProduct(product);
     } else {
-      navigate(`/product/${product.id}`);
+      navigate(`/product/${product.id || product._id}`);
     }
   };
 
-  const isOutOfStock =
-    product.inStock === false ||
-    (product.stockQuantity !== undefined && product.stockQuantity <= 0) ||
-    product.status === 'archived' ||
-    product.status === 'inactive';
+  const handleHeartClick = (e) => {
+    e.stopPropagation();
+    if (toggleWishlist) {
+      toggleWishlist(product.id || product._id);
+    } else {
+      showToast(`Added ${product.name} to wishlist`);
+    }
+  };
 
-  const optimizedSrc = getOptimizedImageUrl(product.image, { width: 360 });
+  // Select matching high-fidelity illustration based on product name/slug
+  const getImage = () => {
+    const nameLower = (product.name || '').toLowerCase();
+    if (nameLower.includes('multi')) {
+      return '/images/products/multivitamin_mockup.png';
+    }
+    if (nameLower.includes('ashwa')) {
+      return '/images/products/ashwagandha_mockup.png';
+    }
+    if (nameLower.includes('shilajit')) {
+      return '/images/products/shilajit_transparent.png';
+    }
+    return product.image || '/images/products/shilajit_transparent.png';
+  };
+
+  const cleanTitle = (product.name || '')
+    .replace(/^zenvoro\s+/i, '')
+    .replace(/\s*\([^)]*\)/g, '')
+    .trim();
+
+  const displayRating = product.rating || (product.name?.toLowerCase().includes('ashwa') ? '4.7 | 1.9K' : '4.8 | 2.3K');
+  const displayPrice = product.price || (product.name?.toLowerCase().includes('ashwa') ? 399 : 424);
 
   return (
     <article
-      className={`product-card clickable ${isOutOfStock ? 'out-of-stock' : ''}`}
-      id={`product-${product.id}`}
+      className="zenvoro-product-card"
       onClick={handleCardClick}
       role="button"
       tabIndex={0}
@@ -37,72 +61,47 @@ export const ProductCard = memo(({ product, showRating = true, sizePosition = 'b
         }
       }}
     >
-      {/* Product Image Area with overlays */}
-      <div className="product-media-container img-container-placeholder" style={{ position: 'relative', aspectRatio: '1/1' }}>
-        {isOutOfStock && (
-          <span className="product-stock-overlay-badge">
-            Out of Stock
-          </span>
-        )}
-        <img
-          src={optimizedSrc}
-          alt={product.name}
-          width="180"
-          height="180"
-          className={`product-img img-fade ${imgLoaded ? 'loaded' : ''}`}
-          loading="lazy"
-          decoding="async"
-          onLoad={() => setImgLoaded(true)}
+      {/* Top Wishlist Heart Button */}
+      <button
+        type="button"
+        className="zenvoro-card-heart-btn"
+        onClick={handleHeartClick}
+        aria-label="Add to wishlist"
+      >
+        <Heart
+          size={16}
+          color="#2C1E18"
+          strokeWidth={1.8}
+          fill={isWishlisted ? '#2C1E18' : 'none'}
         />
+      </button>
 
-        {/* Rating Badge (bottom-left overlay on image) */}
-        {showRating && product.rating && (
-          <div className="rating-badge">
-            <span>{product.rating}</span>
-            <Star size={11} className="star-icon" />
-            {product.reviewCount && (
-              <span className="reviews-count">({product.reviewCount})</span>
-            )}
-          </div>
-        )}
+      {/* Product Image Area */}
+      <div className="zenvoro-card-img-wrap">
+        <img
+          src={getImage()}
+          alt={product.name}
+          className="zenvoro-card-img"
+          loading="lazy"
+        />
       </div>
 
-      {/* Product Details & Pricing */}
-      <div className="product-details">
-        <h3 className="product-name" title={product.name}>
-          {product.shortName || product.name}
-        </h3>
+      {/* Product Information */}
+      <div className="zenvoro-card-info">
+        <span className="zenvoro-card-brand">ZENVORO</span>
+        <h4 className="zenvoro-card-title">{cleanTitle || product.name}</h4>
 
-        <div className="price-row">
-          <span className="price-current">₹{product.price}</span>
-          {product.originalPrice && Number(product.originalPrice) > Number(product.price) && (
-            <span className="price-original">₹{product.originalPrice}</span>
-          )}
-          {product.discountPercent && Number(product.discountPercent) > 0 && (
-            <span className="price-discount">{product.discountPercent}% off</span>
-          )}
-        </div>
-
-        {Array.isArray(product.availableSizes) && product.availableSizes.length > 1 && (
-          <div style={{ marginTop: '4px' }}>
-            <span style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              fontSize: '10.5px',
-              fontWeight: 700,
-              color: '#0284C7',
-              backgroundColor: '#F0F9FF',
-              border: '1px solid #BAE6FD',
-              borderRadius: '4px',
-              padding: '1.5px 6px'
-            }}>
-              {product.availableSizes.length} Sizes Available
-            </span>
+        {/* Rating and Price Row */}
+        <div className="zenvoro-card-footer">
+          <div className="zenvoro-card-rating">
+            <Star size={12} fill="#F59E0B" color="#F59E0B" />
+            <span>{displayRating}</span>
           </div>
-        )}
+          <span className="zenvoro-card-price">₹{displayPrice}</span>
+        </div>
       </div>
     </article>
   );
 });
 
-ProductCard.displayName = 'ProductCard';
+export default ProductCard;

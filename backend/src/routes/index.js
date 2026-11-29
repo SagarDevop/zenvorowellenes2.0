@@ -1,4 +1,4 @@
-const express = require('express');
+﻿const express = require('express');
 const router = express.Router();
 const productRoutes = require('./productRoutes');
 const categoryRoutes = require('./categoryRoutes');
@@ -29,7 +29,7 @@ router.get('/health', (req, res) => {
 router.get('/ping', (req, res) => {
   res.status(200).json({
     status: 'active',
-    message: 'ASM Shine backend is awake and active',
+    message: 'ZENVORO Wellness backend is awake and active',
     timestamp: new Date().toISOString(),
     uptime: Math.floor(process.uptime())
   });
@@ -38,7 +38,7 @@ router.get('/ping', (req, res) => {
 router.get('/keep-alive', (req, res) => {
   res.status(200).json({
     status: 'active',
-    message: 'ASM Shine backend is awake and active',
+    message: 'ZENVORO Wellness backend is awake and active',
     timestamp: new Date().toISOString(),
     uptime: Math.floor(process.uptime())
   });
@@ -59,3 +59,4 @@ router.use('/about', aboutRoutes);
 router.use('/payment', paymentRoutes);
 
 module.exports = router;
+

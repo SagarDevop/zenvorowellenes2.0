@@ -10,7 +10,6 @@ const { initialCategories } = require('../data/seedData');
  */
 exports.getPublicAbout = async (req, res, next) => {
   try {
-    res.set('Cache-Control', 'public, max-age=600, stale-while-revalidate=3600');
     const published = await AboutContent.getPublishedContent();
 
     // Fetch live product categories to dynamically showcase on About Us
@@ -19,12 +18,15 @@ exports.getPublicAbout = async (req, res, next) => {
       categories = initialCategories;
     }
 
+    const responseData = {
+      ...(published ? published.toObject() : {}),
+      categories
+    };
+
     res.status(200).json({
       success: true,
-      data: {
-        ...published.toObject(),
-        categories
-      }
+      data: responseData,
+      about: responseData
     });
   } catch (error) {
     next(error);
@@ -174,7 +176,7 @@ exports.publishAbout = async (req, res, next) => {
  */
 exports.uploadImage = async (req, res, next) => {
   try {
-    const { imageBase64, imageUrl, folder = 'asm-shine/about' } = req.body;
+    const { imageBase64, imageUrl, folder = 'zenvoro/about' } = req.body;
     const imagePayload = imageBase64 || imageUrl;
 
     if (!imagePayload) {

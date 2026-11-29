@@ -3,7 +3,7 @@ const bcrypt = require('bcryptjs');
 require('dotenv').config({ path: require('path').resolve(__dirname, '../../.env') });
 const User = require('../models/User');
 
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/cleanora';
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/zenvoro_wellness';
 
 async function seedDemoUser() {
   try {
@@ -11,8 +11,8 @@ async function seedDemoUser() {
     await mongoose.connect(MONGODB_URI);
     console.log('[Seed] Connected to MongoDB.');
 
-    const demoEmail = 'demo@asmshine.com';
-    const rawPassword = 'asmshine123';
+    const demoEmail = 'patron@zenvoro.com';
+    const rawPassword = 'ZenvoroPatron2026!';
 
     // Remove existing demo user if present to ensure clean state
     await User.deleteOne({ email: demoEmail });

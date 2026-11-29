@@ -1,4 +1,4 @@
-const crypto = require('crypto');
+﻿const crypto = require('crypto');
 const mongoose = require('mongoose');
 const { getRazorpayInstance } = require('../config/razorpay');
 const Order = require('../models/Order');
@@ -316,7 +316,7 @@ const handleRazorpayWebhook = async (req, res) => {
 
       const paymentId = paymentEntity.id;
       const razorpayOrderId = paymentEntity.order_id || orderEntity.id;
-      const orderIdFromNotes = paymentEntity.notes?.orderId || orderEntity.notes?.orderId || paymentEntity.notes?.cleanoraOrderId;
+      const orderIdFromNotes = paymentEntity.notes?.orderId || orderEntity.notes?.orderId || paymentEntity.notes?.ZENVOROOrderId;
 
       if (orderIdFromNotes || razorpayOrderId) {
         const query = [];
@@ -417,3 +417,4 @@ module.exports = {
   logPaymentFailure,
   getRazorpayKey
 };
+

@@ -1,14 +1,14 @@
 /**
- * ASM Shine - Production SEO & Structured Data (Schema.org) Helpers
+ * ZENVORO Wellness - Production SEO & Structured Data (Schema.org) Helpers
  */
 
-export const SITE_URL = 'https://www.asmshine.com';
+export const SITE_URL = 'https://www.zenvoro.com';
 
 /**
  * Generates an absolute HTTPS URL for any image or asset path
  */
 export function getAbsoluteImageUrl(imagePath) {
-  if (!imagePath) return `${SITE_URL}/images/banners/hero_banner_photo.png`;
+  if (!imagePath) return `${SITE_URL}/images/banners/zenvoro_banner_shilajit.jpg`;
   if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) {
     return imagePath;
   }
@@ -23,26 +23,26 @@ export function buildOrganizationSchema(customSettings = {}) {
     '@context': 'https://schema.org',
     '@type': 'OnlineStore',
     '@id': `${SITE_URL}/#organization`,
-    name: 'ASM Shine',
-    legalName: 'ASM Shine Private Limited',
+    name: 'ZENVORO Wellness',
+    legalName: 'ZENVORO Wellness Maison',
     url: SITE_URL,
     logo: `${SITE_URL}/images/logo.png`,
-    image: `${SITE_URL}/images/banners/hero_banner_photo.png`,
-    description: "India's premier home hygiene brand. High-performance toilet cleaners, Colin-style glass sprays, bathroom descalers, floor disinfectants, and dishwash gels.",
-    telephone: customSettings.supportPhone || '+91 8901 271 271',
-    email: customSettings.supportEmail || 'support@asmshine.com',
+    image: `${SITE_URL}/images/banners/zenvoro_banner_shilajit.jpg`,
+    description: "Pure Himalayan Shilajit, Stress-Relief Ashwagandha, and Complete Daily Multivitamin Gummies. 100% Vegetarian functional nutrition.",
+    telephone: customSettings.supportPhone || '+91 90566 06053',
+    email: customSettings.supportEmail || 'support@zenvoro.com',
     priceRange: '₹₹',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: customSettings.businessAddress?.street || 'Shop No. 11, Paras Enclave',
-      addressLocality: customSettings.businessAddress?.city || 'Kurukshetra',
-      addressRegion: customSettings.businessAddress?.state || 'Haryana',
-      postalCode: customSettings.businessAddress?.pincode || '136118',
+      streetAddress: customSettings.businessAddress?.street || 'Connaught Place',
+      addressLocality: customSettings.businessAddress?.city || 'New Delhi',
+      addressRegion: customSettings.businessAddress?.state || 'Delhi',
+      postalCode: customSettings.businessAddress?.pincode || '110001',
       addressCountry: 'IN'
     },
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: customSettings.supportPhone || '+91 8901 271 271',
+      telephone: customSettings.supportPhone || '+91 90566 06053',
       contactType: 'customer support',
       areaServed: 'IN',
       availableLanguage: ['English', 'Hindi']
@@ -69,87 +69,35 @@ export function buildBreadcrumbSchema(items = []) {
 /**
  * Builds Schema.org Product structured data
  */
-export function buildProductSchema(product, selectedVariant = null) {
+export function buildProductSchema(product) {
   if (!product) return null;
-
-  const currentPrice = Number(selectedVariant?.price ?? product.price ?? 0);
-  const isAvailable = selectedVariant
-    ? (selectedVariant.inStock !== false && (selectedVariant.stockQuantity ?? 1) > 0)
-    : (product.inStock !== false && (product.availableStock ?? product.stockQuantity ?? 1) > 0);
-
-  const images = [];
-  if (selectedVariant?.image) images.push(getAbsoluteImageUrl(selectedVariant.image));
-  if (product.image) images.push(getAbsoluteImageUrl(product.image));
-  if (Array.isArray(product.images)) {
-    product.images.forEach(img => {
-      if (img) images.push(getAbsoluteImageUrl(img));
-    });
-  }
-  const uniqueImages = Array.from(new Set(images)).slice(0, 5);
-
-  const schema = {
+  return {
     '@context': 'https://schema.org',
     '@type': 'Product',
-    '@id': `${SITE_URL}/product/${product.id}#product`,
     name: product.name,
-    description: (product.description || '').replace(/\s+/g, ' ').trim() || `${product.name} by ASM Shine. Hospital-grade cleanliness and powerful hygiene.`,
-    image: uniqueImages.length > 0 ? uniqueImages : [`${SITE_URL}/images/logo.png`],
-    sku: selectedVariant?.sku || product.id,
-    mpn: product.id,
+    image: [getAbsoluteImageUrl(product.image)],
+    description: product.description,
     brand: {
       '@type': 'Brand',
-      name: product.brand || 'ASM SHINE'
+      name: 'ZENVORO'
     },
-    category: product.category,
     offers: {
       '@type': 'Offer',
-      '@id': `${SITE_URL}/product/${product.id}#offer`,
       url: `${SITE_URL}/product/${product.id}`,
       priceCurrency: 'INR',
-      price: currentPrice,
-      priceValidUntil: '2027-12-31',
+      price: product.price,
+      priceValidUntil: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
       itemCondition: 'https://schema.org/NewCondition',
-      availability: isAvailable ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+      availability: product.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
       seller: {
         '@type': 'Organization',
-        name: 'ASM Shine',
-        url: SITE_URL
+        name: 'ZENVORO Wellness'
       }
-    }
-  };
-
-  // Include AggregateRating ONLY if genuine ratings exist
-  if (Array.isArray(product.reviews) && product.reviews.length > 0) {
-    const total = product.reviews.length;
-    const sum = product.reviews.reduce((acc, r) => acc + (Number(r.rating) || 5), 0);
-    const avg = Number((sum / total).toFixed(1));
-
-    schema.aggregateRating = {
+    },
+    aggregateRating: product.rating ? {
       '@type': 'AggregateRating',
-      ratingValue: avg,
-      reviewCount: total,
-      bestRating: '5',
-      worstRating: '1'
-    };
-
-    schema.review = product.reviews.slice(0, 5).map((r, idx) => ({
-      '@type': 'Review',
-      '@id': `${SITE_URL}/product/${product.id}#review-${idx + 1}`,
-      author: {
-        '@type': 'Person',
-        name: r.author || 'Verified Buyer'
-      },
-      datePublished: r.date && r.date !== 'Today' ? r.date : new Date().toISOString().split('T')[0],
-      reviewBody: r.comment || r.title || 'Verified experience',
-      reviewRating: {
-        '@type': 'Rating',
-        ratingValue: Number(r.rating) || 5,
-        bestRating: '5',
-        worstRating: '1'
-      }
-    }));
-  }
-
-  return schema;
+      ratingValue: product.rating,
+      reviewCount: parseInt(String(product.reviewCount || '100').replace(/[^0-9]/g, ''), 10) || 100
+    } : undefined
+  };
 }
-

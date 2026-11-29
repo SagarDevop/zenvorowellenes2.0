@@ -6,16 +6,9 @@ const availableSizeSchema = new mongoose.Schema({
   price: { type: Number, required: true },
   originalPrice: { type: Number },
   discount: { type: String },
-  stockQuantity: { type: Number, default: 20, min: 0 },
+  stockQuantity: { type: Number, default: 50, min: 0 },
   inStock: { type: Boolean, default: true },
-  image: { type: String }, // Local path or Cloudinary HTTPS URL
-  images: [{ type: String }], // Up to 3 gallery images for this variant
-  imageData: {
-    url: { type: String },
-    secureUrl: { type: String },
-    publicId: { type: String },
-    alt: { type: String }
-  }
+  image: { type: String }
 }, { _id: false });
 
 const reviewSchema = new mongoose.Schema({
@@ -28,89 +21,150 @@ const reviewSchema = new mongoose.Schema({
   comment: { type: String }
 }, { _id: false });
 
-const imageMetaSchema = new mongoose.Schema({
-  url: { type: String },
-  secureUrl: { type: String },
-  publicId: { type: String },
-  alt: { type: String },
-  format: { type: String },
-  bytes: { type: Number },
-  width: { type: Number },
-  height: { type: Number }
-}, { _id: false });
-
-const productSchema = new mongoose.Schema({
-  id: { type: String, required: true, unique: true, index: true },
-  name: { type: String, required: true, index: true },
-  shortName: { type: String },
-  brand: { type: String, default: 'ASM SHINE' },
-  category: { type: String, required: true, index: true },
-  section: { type: String, required: true, index: true }, // best_sellers | everyday_essentials | recommended
-  size: { type: String, required: true },
-  price: { type: Number, required: true },
-  originalPrice: { type: Number, required: true },
-  discountPercent: { type: Number, required: true },
-  rating: { type: Number, default: 4.5 },
-  reviewCount: { type: String, default: '1k' },
-  ratingsCount: { type: String },
-  image: { type: String, required: true }, // Primary HTTPS URL (or local path fallback)
-  images: [{ type: String }],               // Up to 4 product gallery images (index 0 = main)
-  imageData: imageMetaSchema,               // Full Cloudinary metadata
-  gallery: [imageMetaSchema],               // Optional gallery images
-  marketplaceLinks: {
-    flipkart: { type: String, default: '', trim: true },
-    amazon: { type: String, default: '', trim: true },
-    meesho: { type: String, default: '', trim: true }
-  },
-  badge: { type: String }, // 'BEST SELLER', 'TRENDING', 'HOT', etc.
-  isFestiveDeal: { type: Boolean, default: false, index: true },
-  festiveBadge: { type: String, default: '' },
-  sku: { type: String, unique: true, sparse: true, trim: true },
-  stockQuantity: { type: Number, default: 20, min: 0 },
-  reservedQuantity: { type: Number, default: 0, min: 0 },
-  lowStockThreshold: { type: Number, default: 5, min: 0 },
-  costPrice: { type: Number, default: 0 },
-  status: { type: String, enum: ['active', 'inactive', 'archived'], default: 'active', index: true },
-  inStock: { type: Boolean, default: true },
-  assured: { type: Boolean, default: true },
-  companionId: { type: String },
-  comboDiscount: { type: Number, default: 0 },
-  comboSavingsPercent: { type: Number, default: 0 },
-  description: { type: String },
-  availableSizes: [availableSizeSchema],
-  highlights: [{ type: String }],
-  specifications: { type: mongoose.Schema.Types.Mixed, default: {} },
-  reviews: [reviewSchema]
-}, {
-  timestamps: true,
-  toJSON: { virtuals: true },
-  toObject: { virtuals: true },
-  strict: true
-});
-
-// Compound and text indexes for rapid catalog navigation and ReDoS-immune search
-productSchema.index({ category: 1, status: 1 });
-productSchema.index({ section: 1, status: 1 });
-productSchema.index({ isFestiveDeal: 1, status: 1 });
-productSchema.index({ name: 'text', description: 'text', brand: 'text' });
-
-// Virtual for available stock (onHand - reserved)
-productSchema.virtual('availableStock').get(function () {
-  return Math.max(0, (this.stockQuantity || 0) - (this.reservedQuantity || 0));
-});
-
-// Pre-save hook: guarantee backward compatibility between primary image and images[]
-productSchema.pre('save', function (next) {
-  if (Array.isArray(this.images) && this.images.length > 0) {
-    this.images = this.images.map((img) => (typeof img === 'string' ? img.trim() : '')).filter(Boolean).slice(0, 4);
-    if (this.images[0]) {
-      this.image = this.images[0];
+const productSchema = new mongoose.Schema(
+  {
+    id: {
+      type: String,
+      required: true,
+      unique: true,
+      trim: true,
+      index: true
+    },
+    name: {
+      type: String,
+      required: [true, 'Product title is required'],
+      trim: true,
+      maxlength: [200, 'Product title cannot exceed 200 characters']
+    },
+    shortName: {
+      type: String,
+      trim: true
+    },
+    slug: {
+      type: String,
+      trim: true,
+      lowercase: true
+    },
+    brand: {
+      type: String,
+      default: 'ZENVORO',
+      trim: true
+    },
+    category: {
+      type: String,
+      required: [true, 'Category is required'],
+      trim: true,
+      index: true
+    },
+    section: {
+      type: String,
+      default: 'best_sellers',
+      index: true
+    },
+    size: {
+      type: String,
+      default: '30 Gummies'
+    },
+    price: {
+      type: Number,
+      required: [true, 'Product selling price is required'],
+      min: [0, 'Price must be positive']
+    },
+    originalPrice: {
+      type: Number,
+      min: [0, 'Original price must be positive']
+    },
+    discountPercent: {
+      type: Number,
+      default: 0
+    },
+    stockQuantity: {
+      type: Number,
+      default: 100,
+      min: [0, 'Stock cannot be negative']
+    },
+    inStock: {
+      type: Boolean,
+      default: true,
+      index: true
+    },
+    rating: {
+      type: Number,
+      default: 4.8,
+      min: 1,
+      max: 5
+    },
+    reviewCount: {
+      type: String,
+      default: '100'
+    },
+    ratingsCount: {
+      type: String,
+      default: '250'
+    },
+    image: {
+      type: String,
+      required: [true, 'Primary image is required']
+    },
+    backImage: {
+      type: String,
+      default: ''
+    },
+    images: [{ type: String }],
+    badge: {
+      type: String,
+      default: ''
+    },
+    assured: {
+      type: Boolean,
+      default: true
+    },
+    companionId: {
+      type: String,
+      default: ''
+    },
+    comboDiscount: {
+      type: Number,
+      default: 0
+    },
+    comboSavingsPercent: {
+      type: Number,
+      default: 0
+    },
+    description: {
+      type: String,
+      required: [true, 'Product description is required']
+    },
+    availableSizes: [availableSizeSchema],
+    highlights: [{ type: String }],
+    specifications: {
+      type: Map,
+      of: String
+    },
+    marketplaceLinks: {
+      amazon: { type: String, default: '' },
+      flipkart: { type: String, default: '' },
+      meesho: { type: String, default: '' }
+    },
+    reviews: [reviewSchema],
+    status: {
+      type: String,
+      enum: ['active', 'archived', 'inactive'],
+      default: 'active',
+      index: true
+    },
+    isActive: {
+      type: Boolean,
+      default: true,
+      index: true
     }
-  } else if (this.image) {
-    this.images = [this.image];
+  },
+  {
+    timestamps: true
   }
-  next();
-});
+);
+
+productSchema.index({ category: 1, isActive: 1 });
+productSchema.index({ name: 'text', description: 'text' });
 
 module.exports = mongoose.model('Product', productSchema);
-

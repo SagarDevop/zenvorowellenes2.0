@@ -231,7 +231,8 @@ const updateOrderStatus = async (req, res, next) => {
     res.status(200).json({
       success: true,
       message: `Order status successfully updated to '${status}'.`,
-      data: order
+      data: order,
+      order
     });
   } catch (error) {
     next(error);

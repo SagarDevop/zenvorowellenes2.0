@@ -85,11 +85,11 @@ export const LoginPage = () => {
         <div className="auth-brand-header">
           <img
             src="/images/logo.png"
-            alt="ASM SHINE"
+            alt="ZENVORO"
             className="auth-brand-logo"
           />
-          <h1 className="auth-title">Welcome to ASM Shine</h1>
-          <p className="auth-subtitle">Log in to manage your clean home hygiene account</p>
+          <h1 className="auth-title">Welcome to ZENVORO Wellness</h1>
+          <p className="auth-subtitle">Log in to manage your wellness ritual and orders</p>
         </div>
 
         {/* Server Error Alert */}
@@ -171,7 +171,7 @@ export const LoginPage = () => {
         </form>
 
         <div className="auth-switch-prompt">
-          <span>New to ASM Shine?</span>
+          <span>New to ZENVORO?</span>
           <Link to="/signup" state={{ from: location.state?.from }} className="auth-switch-link">
             Create an Account
           </Link>

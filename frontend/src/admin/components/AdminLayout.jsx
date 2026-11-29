@@ -173,10 +173,10 @@ const AdminLayoutInner = () => {
       {/* 1. Left Obsidian Sidebar */}
       <aside className={`admin-sidebar ${mobileMenuOpen ? 'open' : ''}`}>
         <div className="admin-sidebar-header">
-          <img src="/images/logo.png" alt="ASM Shine" className="admin-sidebar-logo" />
+          <img src="/images/logo.png" alt="ZENVORO" className="admin-sidebar-logo" />
           <div style={{ display: 'flex', flexDirection: 'column' }}>
-            <div className="admin-sidebar-brand-name">ASM SHINE</div>
-            <span className="admin-sidebar-brand-badge">ADMIN CONSOLE</span>
+            <div className="admin-sidebar-brand-name">ZENVORO</div>
+            <span className="admin-sidebar-brand-badge">MAISON CONSOLE</span>
           </div>
           {mobileMenuOpen && (
             <button

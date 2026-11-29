@@ -4,10 +4,10 @@ import { useLocation } from 'react-router-dom';
 /**
  * Business WhatsApp Phone Number:
  * Stored in international format without '+', spaces, or hyphens (India: 91 + 10 digits).
- * Configured from verified official ASM Shine helpline: +91 8901 271 271.
+ * Configured from verified official ZENVORO helpline: +91 90566 06053.
  */
-const WHATSAPP_PHONE = import.meta.env.VITE_WHATSAPP_NUMBER || '918901271271';
-const PREDEFINED_MESSAGE = 'Hello! I need some assistance regarding your products.';
+const WHATSAPP_PHONE = import.meta.env.VITE_WHATSAPP_NUMBER || '919056606053';
+const PREDEFINED_MESSAGE = 'Hello ZENVORO Wellness! I need some assistance regarding your functional gummies.';
 
 /**
  * Route Exclusion List:
@@ -53,7 +53,7 @@ export const FloatingWhatsApp = () => {
   return (
     <>
       <style>{`
-        .asm-whatsapp-float {
+        .zenvoro-whatsapp-float {
           position: fixed;
           bottom: 24px;
           right: 24px;
@@ -72,27 +72,27 @@ export const FloatingWhatsApp = () => {
           transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
           -webkit-tap-highlight-color: transparent;
         }
-        .asm-whatsapp-float:hover {
+        .zenvoro-whatsapp-float:hover {
           transform: scale(1.08);
           box-shadow: 0 6px 18px rgba(37, 211, 102, 0.55), 0 3px 8px rgba(0, 0, 0, 0.16);
           color: #FFFFFF;
         }
-        .asm-whatsapp-float:active {
+        .zenvoro-whatsapp-float:active {
           transform: scale(0.94);
         }
-        .asm-whatsapp-float svg {
+        .zenvoro-whatsapp-float svg {
           width: 30px;
           height: 30px;
           fill: #FFFFFF;
         }
         @media (max-width: 768px) {
-          .asm-whatsapp-float {
+          .zenvoro-whatsapp-float {
             bottom: 76px;
             right: 18px;
             width: 50px;
             height: 50px;
           }
-          .asm-whatsapp-float svg {
+          .zenvoro-whatsapp-float svg {
             width: 28px;
             height: 28px;
           }
@@ -102,8 +102,8 @@ export const FloatingWhatsApp = () => {
         href={clickToChatUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="asm-whatsapp-float"
-        aria-label="Chat with ASM Shine on WhatsApp"
+        className="zenvoro-whatsapp-float"
+        aria-label="Chat with ZENVORO on WhatsApp"
         title="Chat on WhatsApp"
       >
         <svg

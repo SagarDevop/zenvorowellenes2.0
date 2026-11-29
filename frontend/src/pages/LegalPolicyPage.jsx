@@ -90,9 +90,9 @@ export const LegalPolicyPage = ({ policyType, fallbackTitle }) => {
 
   // Set browser tab title
   useEffect(() => {
-    document.title = `${pageTitle} — ASM Shine`;
+    document.title = `${pageTitle} — ZENVORO Wellness`;
     return () => {
-      document.title = 'ASM Shine — Hygiene & Cleaning Formulations';
+      document.title = 'ZENVORO Wellness — Luxury Functional Nutrition';
     };
   }, [pageTitle]);
 
@@ -124,8 +124,8 @@ export const LegalPolicyPage = ({ policyType, fallbackTitle }) => {
   return (
     <div className="legal-document-wrapper">
       <SEOHead
-        title={`${pageTitle} — ASM Shine`}
-        description={`Read ASM Shine's official ${pageTitle}. Published policies for online ordering, customer data protection, delivery, and refunds.`}
+        title={`${pageTitle} — ZENVORO Wellness`}
+        description={`Read ZENVORO's official ${pageTitle}. Published policies for online ordering, customer data protection, delivery, and refunds.`}
         canonical={canonicalPath}
       />
       <style>{`

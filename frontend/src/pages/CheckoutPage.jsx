@@ -438,7 +438,7 @@ export const CheckoutPage = () => {
           throw new Error('Razorpay SDK failed to load. Please check your internet connection.');
         }
 
-        // 2. Register authoritative order in Cleanora database (status: PENDING_PAYMENT)
+        // 2. Register authoritative order in ZENVORO database (status: PENDING_PAYMENT)
         const orderResponse = await api.createOrder(orderPayload, {
           idempotencyKey: idempotencyKeyRef.current
         });
@@ -457,6 +457,7 @@ export const CheckoutPage = () => {
           currency: 'INR',
           receipt: placedOrderId,
           notes: {
+            zenvoroOrderId: placedOrderId,
             cleanoraOrderId: placedOrderId,
             customerPhone: cleanPhone,
             customerEmail: user?.email || ''
@@ -479,8 +480,8 @@ export const CheckoutPage = () => {
           key: keyId,
           amount: razorpayOrder.amount,
           currency: razorpayOrder.currency || 'INR',
-          name: 'ASM Shine',
-          description: 'Hygiene & Cleaning Solutions',
+          name: 'ZENVORO Wellness',
+          description: 'Ayurvedic Functional Nutrition',
           image: '/images/logo.png',
           order_id: razorpayOrder.order_id,
           prefill: {
@@ -690,7 +691,7 @@ export const CheckoutPage = () => {
             </div>
             <h1 className="asm-celebrate-title">Order Placed Successfully!</h1>
             <p className="asm-celebrate-subtitle">
-              Thank you for choosing SM Shine. Your home hygiene formulation order is verified and ready for packaging.
+              Thank you for choosing ZENVORO WELLNESS. Your premium wellness gummies order is verified and being prepared with care.
             </p>
 
             <div className="asm-order-pill">
@@ -734,7 +735,7 @@ export const CheckoutPage = () => {
               </h3>
               <span style={{ fontSize: '11.5px', color: '#16A34A', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                 <ShieldCheck size={13} color="#16A34A" />
-                <span>Authentic ASM Shine</span>
+                <span>Authentic ZENVORO Formulation</span>
               </span>
             </div>
 
@@ -884,7 +885,7 @@ export const CheckoutPage = () => {
           </button>
           <div className="fk-checkout-title-wrap">
             <h1 className="fk-checkout-title">Order Summary</h1>
-            <span className="fk-checkout-subtitle">Step 2 of 3 • ASM Shine Official</span>
+            <span className="fk-checkout-subtitle">Step 2 of 3 • ZENVORO Official</span>
           </div>
           <div className="fk-checkout-secure-pill">
             <Lock size={12} />
@@ -1091,7 +1092,7 @@ export const CheckoutPage = () => {
                 <div className="fk-item-details-box">
                   <h3 className="fk-item-title">{item.product.name}</h3>
                   <div className="fk-item-seller-line">
-                    <span className="fk-seller-name">Seller: ASM Shine Official Store</span>
+                    <span className="fk-seller-name">Seller: ZENVORO Wellness Maison</span>
                     <span className="fk-certified-tag">
                       <CheckCircle2 size={11} color="#15803D" /> Certified
                     </span>
@@ -1372,7 +1373,7 @@ export const CheckoutPage = () => {
           <ShieldCheck size={20} color="#1C8E8F" />
           <div className="fk-secure-assurance-text">
             <strong>Safe and Secure Payments. 100% Authentic Products.</strong>
-            <span>Directly dispatched from ASM Shine Hygiene Labs</span>
+            <span>Directly dispatched from ZENVORO Wellness Maison</span>
           </div>
         </div>
 
@@ -1389,7 +1390,7 @@ export const CheckoutPage = () => {
           color: '#475569',
           textAlign: 'center'
         }}>
-          By placing your order, you agree to ASM Shine's{' '}
+          By placing your order, you agree to ZENVORO's{' '}
           <Link
             to="/terms-and-conditions"
             target="_blank"

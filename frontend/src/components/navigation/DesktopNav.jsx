@@ -7,14 +7,9 @@ import {
   ChevronDown,
   Sparkles,
   User,
-  ShieldCheck,
-  Bath,
-  SprayCan,
-  Brush,
-  Utensils,
-  CookingPot,
-  Shirt,
-  Droplets,
+  Zap,
+  Brain,
+  Moon,
   Layers
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -24,15 +19,11 @@ import { SearchOverlay } from '../search/SearchOverlay';
 import { AddressSelectModal } from '../ui/AddressSelectModal';
 
 const CATEGORY_ITEMS = [
-  { id: 'all-products', label: 'All Products', icon: Layers },
-  { id: 'toilet-cleaner', label: 'Toilet Cleaner', icon: ShieldCheck },
-  { id: 'bathroom-tiles', label: 'Bathroom & Tiles', icon: Bath },
-  { id: 'glass-colin', label: 'Glass & Colin', icon: SprayCan },
-  { id: 'floor-cleaner', label: 'Floor Cleaner', icon: Brush },
-  { id: 'dish-wash-gel', label: 'Dish Wash Gel', icon: Utensils },
-  { id: 'kitchen-chimney', label: 'Kitchen & Chimney', icon: CookingPot },
-  { id: 'laundry-detergent', label: 'Laundry Detergent', icon: Shirt },
-  { id: 'hand-hygiene', label: 'Hand Hygiene', icon: Droplets }
+  { id: 'all', label: 'All Formulations', icon: Layers },
+  { id: 'inner_power', label: 'Inner Power (Shilajit)', icon: Zap },
+  { id: 'brain_focus', label: 'Brain & Focus (Ashwagandha)', icon: Brain },
+  { id: 'deep_recovery', label: 'Deep Recovery (Multivitamin)', icon: Moon },
+  { id: 'trio_ritual', label: 'The Gummy Trio', icon: Sparkles }
 ];
 
 export const DesktopNav = ({ onSearch, onSwitchTab }) => {
@@ -43,7 +34,7 @@ export const DesktopNav = ({ onSearch, onSwitchTab }) => {
   const [isAddressModalOpen, setIsAddressModalOpen] = useState(false);
 
   const displayLocation = selectedAddress
-    ? `${selectedAddress.city} - ${selectedAddress.pincode}`
+    ? `${selectedAddress.city || selectedAddress.state} - ${selectedAddress.pincode}`
     : 'Select Location';
 
   const handleNav = (tab) => {
@@ -70,15 +61,15 @@ export const DesktopNav = ({ onSearch, onSwitchTab }) => {
           >
             <img 
               src="/images/logo.png" 
-              alt="ASM SHINE Logo" 
-              style={{ width: '46px', height: '46px', objectFit: 'contain' }} 
+              alt="ZENVORO Logo" 
+              style={{ width: '44px', height: '44px', objectFit: 'contain' }} 
             />
             <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <span style={{ fontSize: '1.25rem', fontWeight: '900', letterSpacing: '0.8px', color: '#1E293B', lineHeight: 1.1 }}>
-                ASM <span style={{ color: '#2874F0' }}>SHINE</span>
+              <span style={{ fontSize: '1.25rem', fontWeight: '900', letterSpacing: '0.8px', color: '#38251E', lineHeight: 1.1, fontFamily: 'var(--font-serif)' }}>
+                ZENVORO <span style={{ color: '#A77B5B' }}>WELLNESS</span>
               </span>
-              <span style={{ fontSize: '0.6rem', fontWeight: '700', letterSpacing: '1.4px', color: '#2874F0', marginTop: '1px' }}>
-                HYGIENE &amp; CLEANING
+              <span style={{ fontSize: '0.62rem', fontWeight: '700', letterSpacing: '1.4px', color: '#654332', marginTop: '1px' }}>
+                AYURVEDIC GUMMY RITUALS
               </span>
             </div>
           </div>
@@ -89,16 +80,16 @@ export const DesktopNav = ({ onSearch, onSwitchTab }) => {
             onClick={() => setIsAddressModalOpen(true)}
             title="Click to select or change delivery address"
           >
-            <MapPin size={15} color="#2874F0" style={{ flexShrink: 0 }} />
+            <MapPin size={15} color="#654332" style={{ flexShrink: 0 }} />
             <div className="location-text-col">
               <span className="location-sub">Deliver to</span>
               <span className="location-name">{displayLocation}</span>
             </div>
-            <ChevronDown size={14} color="#64748B" style={{ flexShrink: 0 }} />
+            <ChevronDown size={14} color="#A77B5B" style={{ flexShrink: 0 }} />
           </button>
         </div>
 
-        {/* Global Search Bar (Flipkart Style) */}
+        {/* Global Search Bar */}
         <div className="desktop-search-bar">
           <div
             className="search-input-wrapper"
@@ -109,11 +100,11 @@ export const DesktopNav = ({ onSearch, onSwitchTab }) => {
               if (e.key === 'Enter' || e.key === ' ') setIsSearchOpen(true);
             }}
           >
-            <Search size={18} className="search-icon" />
+            <Search size={18} className="search-icon" style={{ color: '#654332' }} />
             <input
               type="text"
               className="search-input"
-              placeholder="Search for Toilet Cleaner, Floor Cleaner, Colin Glass, Dishwash Gel..."
+              placeholder="Search for Shilajit, Ashwagandha, Multivitamin Gummies..."
               onFocus={() => setIsSearchOpen(true)}
               onClick={(e) => {
                 e.stopPropagation();
@@ -124,6 +115,7 @@ export const DesktopNav = ({ onSearch, onSwitchTab }) => {
             <button
               type="button"
               className="search-submit-btn"
+              style={{ background: '#38251E', color: '#FAF7F0' }}
               onClick={(e) => {
                 e.stopPropagation();
                 setIsSearchOpen(true);
@@ -139,8 +131,8 @@ export const DesktopNav = ({ onSearch, onSwitchTab }) => {
           <button
             type="button"
             className="desktop-nav-btn"
-            onClick={() => navigate('/about')}
-            title="Learn about ASM Shine laboratory standard"
+            onClick={() => navigate('/about-us')}
+            title="Learn about ZENVORO purity and philosophy"
           >
             <span>About Us</span>
           </button>
@@ -148,17 +140,17 @@ export const DesktopNav = ({ onSearch, onSwitchTab }) => {
           <button
             type="button"
             className="desktop-nav-btn"
-            onClick={() => showToast(`Wishlist contains ${wishlist.size} saved items`)}
+            onClick={() => showToast(`Wishlist contains ${wishlist.size} saved formulations`)}
             title="Saved items in wishlist"
           >
             <div className="nav-icon-wrap">
               <Heart
                 size={18}
-                color={wishlist.size > 0 ? '#DC2626' : '#475569'}
-                fill={wishlist.size > 0 ? '#DC2626' : 'none'}
+                color={wishlist.size > 0 ? '#38251E' : '#654332'}
+                fill={wishlist.size > 0 ? '#38251E' : 'none'}
               />
               {wishlist.size > 0 && (
-                <span className="nav-badge-pill-count">{wishlist.size}</span>
+                <span className="nav-badge-pill-count" style={{ background: '#38251E' }}>{wishlist.size}</span>
               )}
             </div>
             <span>Wishlist</span>
@@ -171,9 +163,9 @@ export const DesktopNav = ({ onSearch, onSwitchTab }) => {
             title="View Shopping Cart"
           >
             <div className="nav-icon-wrap">
-              <ShoppingBag size={18} color="#2874F0" />
+              <ShoppingBag size={18} color="#38251E" />
               {cartCount > 0 && (
-                <span className="nav-badge-pill-count cart">{cartCount}</span>
+                <span className="nav-badge-pill-count cart" style={{ background: '#38251E' }}>{cartCount}</span>
               )}
             </div>
             <span>Cart</span>
@@ -185,7 +177,7 @@ export const DesktopNav = ({ onSearch, onSwitchTab }) => {
             onClick={() => navigate(user ? '/account' : '/login')}
             id="desktop-account-btn"
           >
-            <User size={18} color="#2874F0" />
+            <User size={18} color="#38251E" />
             <span>{user ? user.name.split(' ')[0] : 'Sign In'}</span>
           </button>
         </div>
@@ -214,13 +206,13 @@ export const DesktopNav = ({ onSearch, onSwitchTab }) => {
         </div>
       </div>
 
-      {/* Flipkart-Style Full White Search Overlay on Desktop */}
+      {/* Full Screen Search Overlay */}
       <SearchOverlay
         isOpen={isSearchOpen}
         onClose={() => setIsSearchOpen(false)}
       />
 
-      {/* Dynamic Address Selection Modal */}
+      {/* Address Selection Modal */}
       <AddressSelectModal
         isOpen={isAddressModalOpen}
         onClose={() => setIsAddressModalOpen(false)}
@@ -228,3 +220,5 @@ export const DesktopNav = ({ onSearch, onSwitchTab }) => {
     </div>
   );
 };
+
+export default DesktopNav;

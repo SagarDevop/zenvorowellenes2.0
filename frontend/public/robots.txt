@@ -1,10 +1,10 @@
-# ASM Shine Official Robots.txt
-# Notice: Legitimate search crawlers are allowed across all public customer storefront pages.
-# Private account, authentication, checkout, and admin routes are protected.
+# ZENVORO Wellness Official Robots.txt
+# Public customer storefront pages allowed; admin and checkout protected.
 
 User-agent: *
 Allow: /
 Allow: /images/
+Allow: /favicon.png
 Allow: /favicon.svg
 Allow: /manifest.webmanifest
 Allow: /assets/
@@ -23,5 +23,4 @@ Disallow: /order/
 Disallow: /track-order
 Disallow: /api/
 
-Sitemap: https://www.asmshine.com/sitemap.xml
-
+Sitemap: https://www.zenvoro.com/sitemap.xml

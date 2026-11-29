@@ -1,6 +1,51 @@
 const Coupon = require('../models/Coupon');
 
 /**
+ * Validates a coupon code against order subtotal and user.
+ */
+const validateCoupon = async (code, orderSubtotal = 0, userId = null) => {
+  if (!code || !code.trim()) {
+    return { valid: false, message: 'Please provide a coupon code.' };
+  }
+
+  const cleanCode = code.trim().toUpperCase();
+  const coupon = await Coupon.findOne({ code: cleanCode, isActive: true });
+
+  if (!coupon) {
+    return {
+      valid: false,
+      message: `Coupon code '${cleanCode}' is invalid or has expired.`
+    };
+  }
+
+  const subtotal = Math.max(0, Number(orderSubtotal) || 0);
+  const validity = coupon.isValidForOrder(subtotal, userId);
+
+  if (!validity.valid) {
+    return {
+      valid: false,
+      message: validity.message
+    };
+  }
+
+  const discountAmount = coupon.calculateDiscount(subtotal);
+
+  return {
+    valid: true,
+    coupon: {
+      code: coupon.code,
+      description: coupon.description || (coupon.discountType === 'percentage' ? `Flat ${coupon.discountValue}% OFF` : `Flat ₹${coupon.discountValue} OFF`),
+      discountType: coupon.discountType,
+      discountValue: coupon.discountValue,
+      minOrderValue: coupon.minOrderValue,
+      maxDiscountAmount: coupon.maxDiscountAmount
+    },
+    discountAmount,
+    message: `Coupon '${coupon.code}' applied! Saved ₹${discountAmount}.`
+  };
+};
+
+/**
  * Idempotently restores coupon usage for a cancelled order.
  * Ensures:
  * 1. Coupon was actually applied and had discountAmount > 0.
@@ -62,6 +107,6 @@ const restoreOrderCoupon = async (order) => {
 };
 
 module.exports = {
+  validateCoupon,
   restoreOrderCoupon
 };
-

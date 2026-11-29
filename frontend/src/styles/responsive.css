@@ -25,12 +25,12 @@
   /* Desktop Header transforms into professional e-commerce navbar */
   .desktop-header-wrapper {
     display: block;
-    background-color: #FFFFFF;
-    border-bottom: 1px solid #E2E8F0;
+    background-color: #FAF7F0;
+    border-bottom: 1px solid #E9DDCC;
     position: sticky;
     top: 0;
     z-index: 50;
-    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    box-shadow: 0 2px 10px rgba(56, 37, 30, 0.05);
   }
 
   .desktop-nav-container {
@@ -74,9 +74,9 @@
   }
 
   .delivery-location-btn:hover {
-    background: #EFF6FF;
-    border-color: #BFDBFE;
-    color: #1D4ED8;
+    background: #E9DDCC;
+    border-color: #A77B5B;
+    color: #38251E;
   }
 
   .location-text-col {
@@ -111,8 +111,8 @@
   .search-input-wrapper {
     display: flex;
     align-items: center;
-    background: #F1F5F9;
-    border: 1.5px solid #E2E8F0;
+    background: #FAF7F0;
+    border: 1.5px solid #E9DDCC;
     border-radius: 10px;
     padding: 0 6px 0 14px;
     height: 42px;
@@ -122,17 +122,17 @@
 
   .search-input-wrapper:hover {
     background: #FFFFFF;
-    border-color: #CBD5E1;
+    border-color: #A77B5B;
   }
 
   .search-input-wrapper:focus-within {
     background: #FFFFFF;
-    border-color: #2874F0;
-    box-shadow: 0 0 0 3px rgba(40, 116, 240, 0.12);
+    border-color: #38251E;
+    box-shadow: 0 0 0 3px rgba(56, 37, 30, 0.12);
   }
 
   .search-icon {
-    color: #2874F0;
+    color: #654332;
     flex-shrink: 0;
   }
 
@@ -142,20 +142,20 @@
     background: transparent;
     height: 100%;
     font-size: 13.5px;
-    color: #1E293B;
+    color: #38251E;
     outline: none;
     padding: 0 10px;
     cursor: pointer;
   }
 
   .search-input::placeholder {
-    color: #64748B;
+    color: #8F7565;
     font-size: 13px;
   }
 
   .search-submit-btn {
-    background: #2874F0;
-    color: #FFFFFF;
+    background: #38251E;
+    color: #FAF7F0;
     font-size: 12.5px;
     font-weight: 700;
     padding: 6px 14px;
@@ -166,7 +166,7 @@
   }
 
   .search-submit-btn:hover {
-    background: #1E40AF;
+    background: #241611;
   }
 
   .desktop-actions-group {
@@ -192,22 +192,22 @@
   }
 
   .desktop-nav-btn:hover {
-    background-color: #EFF6FF;
-    color: #1D4ED8;
+    background-color: #E9DDCC;
+    color: #38251E;
   }
 
   .desktop-cart-btn {
-    background: #EFF6FF;
-    color: #1D4ED8;
-    border-color: #DBEAFE;
+    background: #E9DDCC;
+    color: #38251E;
+    border-color: #D6C4AD;
   }
 
   .desktop-cart-btn:hover {
-    background: #DBEAFE;
+    background: #DFD1BE;
   }
 
   .desktop-account-btn {
-    border: 1px solid #E2E8F0;
+    border: 1px solid #E9DDCC;
   }
 
   .nav-icon-wrap {
@@ -221,8 +221,8 @@
     position: absolute;
     top: -7px;
     right: -8px;
-    background: #2874F0;
-    color: #FFFFFF;
+    background: #38251E;
+    color: #FAF7F0;
     font-size: 10px;
     font-weight: 800;
     min-width: 17px;
@@ -232,19 +232,19 @@
     align-items: center;
     justify-content: center;
     padding: 0 4px;
-    border: 1.5px solid #FFFFFF;
+    border: 1.5px solid #FAF7F0;
   }
 
   .nav-badge-pill-count.cart {
-    background: #16A34A;
+    background: #38251E;
   }
 
   /* Desktop Category Sub-Navbar Strip (Zero Scrollbar) */
   .desktop-category-bar {
-    background: #FFFFFF;
-    border-top: 1px solid #F1F5F9;
-    border-bottom: 1px solid #E2E8F0;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+    background: #FAF7F0;
+    border-top: 1px solid #E9DDCC;
+    border-bottom: 1px solid #E9DDCC;
+    box-shadow: 0 1px 3px rgba(56, 37, 30, 0.03);
     overflow: hidden;
     scrollbar-width: none !important;
     -ms-overflow-style: none !important;
@@ -293,18 +293,18 @@
   }
 
   .desktop-category-pill:hover {
-    color: #2874F0;
-    border-bottom-color: #2874F0;
-    background: #F8FAFC;
+    color: #38251E;
+    border-bottom-color: #38251E;
+    background: #E9DDCC;
   }
 
   .desktop-category-pill .cat-pill-icon {
-    color: #64748B;
+    color: #654332;
     transition: color 0.15s ease;
   }
 
   .desktop-category-pill:hover .cat-pill-icon {
-    color: #2874F0;
+    color: #38251E;
   }
 
   /* Screen container expands elegantly to standard full desktop width */
@@ -435,11 +435,13 @@
     box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
   }
 
-  /* ASM Shine Trending Now Banner on Desktop */
+  /* ZENVORO Trending Rituals Banner on Desktop */
+  .zenvoro-trending-banner-section,
   .asm-trending-banner-section {
     margin: 24px 0;
   }
 
+  .zenvoro-trending-banner-wrap,
   .asm-trending-banner-wrap {
     border-radius: 16px;
     box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);

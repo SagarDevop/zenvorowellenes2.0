@@ -1,11 +1,12 @@
 const mongoose = require('mongoose');
 const Product = require('../models/Product');
-const { initialProducts } = require('../data/seedData');
+const seedData = require('../data/seedData');
+const initialProducts = seedData.initialProducts || seedData.seedProducts || [];
 const { getDbStatus } = require('../config/db');
 const { sanitizeSearchQuery } = require('../utils/sanitize');
 
 // In-memory cache & fallback store
-let memoryProducts = [...initialProducts];
+let memoryProducts = Array.isArray(initialProducts) ? [...initialProducts] : [];
 let hasCheckedSeed = false;
 
 const removeMemoryProduct = (id) => {
@@ -27,7 +28,7 @@ const getAllProducts = async (filters = {}) => {
               { upsert: true, new: true, setDefaultsOnInsert: true }
             );
           }
-          console.log('[Database] Auto-seeded initial ASM Shine products to MongoDB');
+          console.log('[Database] Auto-seeded initial ZENVORO Wellness products to MongoDB');
         }
       }
 
@@ -44,7 +45,7 @@ const getAllProducts = async (filters = {}) => {
         query.section = filters.section;
       }
 
-      if (filters.category && filters.category !== 'all' && filters.category !== 'all-products') {
+      if (filters.category && filters.category !== 'all') {
         query.category = filters.category;
       }
 
@@ -72,7 +73,7 @@ const getAllProducts = async (filters = {}) => {
   return memoryProducts.filter((p) => {
     if (p.status && p.status !== 'active') return false;
     if (filters.section && p.section !== filters.section) return false;
-    if (filters.category && filters.category !== 'all' && filters.category !== 'all-products' && p.category !== filters.category) return false;
+    if (filters.category && filters.category !== 'all' && p.category !== filters.category) return false;
     if (filters.search && filters.search.trim()) {
       const q = filters.search.trim().toLowerCase();
       const matchName = p.name?.toLowerCase().includes(q);
@@ -95,14 +96,12 @@ const getProductById = async (id) => {
       const found = await Product.findOne(
         {
           $or: [{ id }, { _id: isObjectId ? id : null }],
-          status: 'active'
+          status: { $ne: 'archived' }
         },
         { _id: 0, __v: 0 }
       ).lean();
 
       if (found) return found;
-      // If product is deleted or archived, return null immediately
-      return null;
     } catch (e) {
       console.warn('[ProductService] DB lookup failed:', e.message);
     }
@@ -112,3 +111,4 @@ const getProductById = async (id) => {
 };
 
 module.exports = { getAllProducts, getProductById, removeMemoryProduct };
+

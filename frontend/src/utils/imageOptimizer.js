@@ -1,5 +1,5 @@
 /**
- * ASM SHINE Image Optimization Utility
+ * ZENVORO Image Optimization Utility
  * Automatically injects Cloudinary transformations (f_auto, q_auto, responsive widths)
  * to deliver lightweight WebP/AVIF images, reducing page weight by up to 90%.
  */

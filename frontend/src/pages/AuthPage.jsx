@@ -479,7 +479,7 @@ export const AuthPage = ({ initialTab = 'login' }) => {
           </button>
           <div className="minimal-auth-brand-pill">
             <Sparkles size={13} />
-            <span>Pure Home Hygiene</span>
+            <span>Pure Daily Wellness</span>
           </div>
         </div>
 
@@ -488,7 +488,7 @@ export const AuthPage = ({ initialTab = 'login' }) => {
           {/* Header */}
           <div className="minimal-auth-header">
             <div className="minimal-auth-logo-badge">
-              <img src="/images/logo.png" alt="ASM Shine" className="minimal-auth-logo-img" />
+              <img src="/images/logo.png" alt="ZENVORO" className="minimal-auth-logo-img" />
             </div>
             <h1 className="minimal-auth-title">
               {activeTab === 'forgot'
@@ -516,7 +516,7 @@ export const AuthPage = ({ initialTab = 'login' }) => {
                   : 'Sign in to access your orders, wishlist, and rewards.'
                 : signupStep === 'OTP'
                 ? `Enter the 6-digit registration code sent to ${email}`
-                : 'Enter your details to get started with ASM Shine.'}
+                : 'Enter your details to get started with ZENVORO.'}
             </p>
           </div>
 
@@ -1328,10 +1328,10 @@ export const AuthPage = ({ initialTab = 'login' }) => {
           <div className="minimal-auth-footer">
             <div className="minimal-auth-trust">
               <ShieldCheck size={14} color="#059669" />
-              <span>256-Bit SSL Secured • 100% Authentic Home Hygiene</span>
+              <span>256-Bit SSL Secured • 100% Authentic Daily Wellness</span>
             </div>
             <p className="minimal-auth-terms">
-              By continuing, you agree to ASM Shine's{' '}
+              By continuing, you agree to ZENVORO's{' '}
               <Link to="/terms-and-conditions" target="_blank" rel="noopener noreferrer" className="minimal-link">
                 Terms &amp; Conditions
               </Link>{' '}

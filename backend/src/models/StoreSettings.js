@@ -4,15 +4,15 @@ const storeSettingsSchema = new mongoose.Schema(
   {
     storeName: {
       type: String,
-      default: 'ASM SHINE'
+      default: 'ZENVORO Wellness'
     },
     tagline: {
       type: String,
-      default: 'Hygiene & Cleaning Solutions'
+      default: 'Luxury Ayurvedic Wellness'
     },
     supportEmail: {
       type: String,
-      default: 'support@asmshine.com'
+      default: 'support@zenvoro.com'
     },
     supportPhone: {
       type: String,
@@ -68,8 +68,8 @@ storeSettingsSchema.statics.getSettings = async function () {
     settings.supportPhone = '+91 8901 271 271';
     dirty = true;
   }
-  if (!settings.supportEmail || settings.supportEmail === 'care@asmshine.com') {
-    settings.supportEmail = 'support@asmshine.com';
+  if (!settings.supportEmail || settings.supportEmail === 'care@zenvoro.com') {
+    settings.supportEmail = 'support@zenvoro.com';
     dirty = true;
   }
   if (!settings.businessAddress || settings.businessAddress.city !== 'Kurukshetra') {
@@ -91,3 +91,4 @@ storeSettingsSchema.statics.getSettings = async function () {
 };
 
 module.exports = mongoose.model('StoreSettings', storeSettingsSchema);
+

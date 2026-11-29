@@ -1,19 +1,18 @@
 import React from 'react';
-import { Home, Grid2X2, BadgeCheck, ShoppingBag, User } from 'lucide-react';
+import { Home, LayoutGrid, Info, ShoppingCart, User } from 'lucide-react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useCartWishlist } from '../../context/CartWishlistContext';
 import { useAuth } from '../../context/AuthContext';
 
 export const BottomNav = ({ activeTab: activeTabProp, onTabChange }) => {
-  const { cartCount, showToast } = useCartWishlist();
+  const { cartCount } = useCartWishlist();
   const { user } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Determine current active tab from pathname if not explicitly passed
   let activeTab = activeTabProp;
   if (!activeTab) {
-    if (location.pathname === '/categories' || location.pathname === '/products') activeTab = 'categories';
+    if (location.pathname === '/categories' || location.pathname === '/products') activeTab = 'products';
     else if (location.pathname === '/about' || location.pathname === '/about-us') activeTab = 'about';
     else if (location.pathname === '/cart') activeTab = 'cart';
     else if (location.pathname === '/account' || location.pathname === '/login' || location.pathname === '/signup') activeTab = 'account';
@@ -22,60 +21,61 @@ export const BottomNav = ({ activeTab: activeTabProp, onTabChange }) => {
   }
 
   const handleTabClick = (tabId) => {
-    if (tabId === 'account') {
-      navigate(user ? '/account' : '/login');
-      if (onTabChange) onTabChange(tabId);
-      return;
-    }
-
     if (onTabChange) {
       onTabChange(tabId);
       return;
     }
 
     if (tabId === 'home') navigate('/');
-    else if (tabId === 'categories') navigate('/categories');
+    else if (tabId === 'products') navigate('/categories');
     else if (tabId === 'about') navigate('/about-us');
     else if (tabId === 'cart') navigate('/cart');
+    else if (tabId === 'account') navigate(user ? '/account' : '/login');
   };
 
-  const tabs = [
+  const navItems = [
     { id: 'home', label: 'Home', icon: Home },
-    { id: 'categories', label: 'Products', icon: Grid2X2 },
-    { id: 'about', label: 'About', icon: BadgeCheck },
-    { id: 'cart', label: 'Cart', icon: ShoppingBag, badge: cartCount },
+    { id: 'products', label: 'Products', icon: LayoutGrid },
+    { id: 'about', label: 'About', icon: Info },
+    { id: 'cart', label: 'Cart', icon: ShoppingCart, badge: cartCount },
     { id: 'account', label: 'Account', icon: User }
   ];
 
   return (
-    <nav className="bottom-nav" aria-label="Mobile Navigation">
-      <div className="bottom-nav-inner">
-        {tabs.map((tab) => {
-          const IconComponent = tab.icon;
-          const isActive = activeTab === tab.id;
+    <nav className="zenvoro-bottom-bar" aria-label="Bottom Navigation">
+      <div className="zenvoro-bottom-inner">
+        {navItems.map((item) => {
+          const IconComp = item.icon;
+          const isActive = activeTab === item.id;
 
           return (
             <button
-              id={`nav-tab-${tab.id}`}
-              key={tab.id}
-              className={`nav-tab-item ${isActive ? 'active' : ''}`}
-              onClick={() => handleTabClick(tab.id)}
+              key={item.id}
+              type="button"
+              className={`zenvoro-nav-item ${isActive ? 'active' : ''}`}
+              onClick={() => handleTabClick(item.id)}
             >
-              <div className="nav-icon-wrapper">
-                <IconComponent
-                  size={20}
-                  strokeWidth={isActive ? 2.3 : 1.8}
-                  fill={isActive && tab.id === 'home' ? 'rgba(40, 116, 240, 0.15)' : 'none'}
+              <div className="zenvoro-nav-icon-wrap">
+                <IconComp
+                  size={22}
+                  color={isActive ? '#2C1E18' : '#8F7565'}
+                  strokeWidth={isActive ? 2.4 : 1.8}
                 />
-                {tab.badge !== null && tab.badge !== undefined && (
-                  <span className="nav-badge-pill">{tab.badge}</span>
+                {item.badge !== undefined && item.badge !== null && item.badge > 0 && (
+                  <span className="zenvoro-nav-cart-badge">{item.badge}</span>
                 )}
               </div>
-              <span>{tab.label}</span>
+              <span className="zenvoro-nav-label">{item.label}</span>
+              {isActive && <div className="zenvoro-nav-active-bar" />}
             </button>
           );
         })}
       </div>
+
+      {/* Modern Home Indicator Pill */}
+      <div className="zenvoro-home-pill" aria-hidden="true" />
     </nav>
   );
 };
+
+export default BottomNav;

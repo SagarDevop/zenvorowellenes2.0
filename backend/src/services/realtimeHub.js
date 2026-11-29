@@ -1,4 +1,4 @@
-const EventEmitter = require('events');
+﻿const EventEmitter = require('events');
 
 class RealtimeHub extends EventEmitter {
   constructor() {
@@ -31,7 +31,7 @@ class RealtimeHub extends EventEmitter {
 
     // Send initial handshake
     res.write(`event: connected\ndata: ${JSON.stringify({
-      message: 'ASM Shine Realtime Admin Stream connected successfully.',
+      message: 'ZENVORO Wellness Realtime Admin Stream connected successfully.',
       timestamp: new Date().toISOString(),
       activeAdmins: this.adminClients.size
     })}\n\n`);
@@ -136,3 +136,4 @@ class RealtimeHub extends EventEmitter {
 }
 
 module.exports = new RealtimeHub();
+
