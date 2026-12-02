@@ -234,16 +234,16 @@ export const AdminCouponsPage = () => {
             <tbody>
               {loading && coupons.length === 0 ? (
                 <tr>
-                  <td colSpan="7" style={{ textAlign: 'center', padding: '40px', color: '#64748B' }}>
-                    <div style={{ width: '28px', height: '28px', border: '3px solid #E2E8F0', borderTopColor: '#2563EB', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 10px auto' }} />
+                  <td colSpan="7" style={{ textAlign: 'center', padding: '40px', color: '#7A6356' }}>
+                    <div style={{ width: '28px', height: '28px', border: '3px solid #E9DDCC', borderTopColor: '#38251E', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 10px auto' }} />
                     Loading coupons...
                   </td>
                 </tr>
               ) : coupons.length === 0 ? (
                 <tr>
-                  <td colSpan="7" style={{ textAlign: 'center', padding: '48px', color: '#64748B' }}>
-                    <Tag size={32} style={{ margin: '0 auto 10px auto', color: '#CBD5E1' }} />
-                    <p style={{ fontWeight: 700, margin: '0 0 4px 0', color: '#0F172A' }}>No coupons created yet</p>
+                  <td colSpan="7" style={{ textAlign: 'center', padding: '48px', color: '#7A6356' }}>
+                    <Tag size={32} style={{ margin: '0 auto 10px auto', color: '#D8C9B8' }} />
+                    <p style={{ fontWeight: 700, margin: '0 0 4px 0', color: '#2C1E18' }}>No coupons created yet</p>
                     <p style={{ fontSize: '13px', margin: 0 }}>Click "Create Coupon" to launch your first promotional discount.</p>
                   </td>
                 </tr>
@@ -257,11 +257,11 @@ export const AdminCouponsPage = () => {
                             fontWeight: 800,
                             fontFamily: 'monospace',
                             fontSize: '14px',
-                            background: '#EFF6FF',
-                            color: '#1D4ED8',
+                            background: '#FAF3EC',
+                            color: '#2C1E18',
                             padding: '4px 8px',
                             borderRadius: '6px',
-                            border: '1px solid #BFDBFE'
+                            border: '1px solid #E9DDCC'
                           }}
                         >
                           {c.code}
@@ -269,13 +269,13 @@ export const AdminCouponsPage = () => {
                         <button
                           onClick={() => copyToClipboard(c.code)}
                           title="Copy Code"
-                          style={{ background: 'none', border: 'none', color: '#94A3B8', cursor: 'pointer', padding: 0 }}
+                          style={{ background: 'none', border: 'none', color: '#8F7565', cursor: 'pointer', padding: 0 }}
                         >
                           <Copy size={13} />
                         </button>
                       </div>
                       {c.description && (
-                        <div style={{ fontSize: '11.5px', color: '#64748B', marginTop: '4px' }}>
+                        <div style={{ fontSize: '11.5px', color: '#7A6356', marginTop: '4px' }}>
                           {c.description}
                         </div>
                       )}
@@ -285,7 +285,7 @@ export const AdminCouponsPage = () => {
                         {c.discountType === 'percentage' ? `${c.discountValue}% OFF` : `${formatCurrency(c.discountValue)} OFF`}
                       </div>
                       {c.discountType === 'percentage' && c.maxDiscountAmount > 0 && (
-                        <div style={{ fontSize: '11px', color: '#64748B' }}>
+                        <div style={{ fontSize: '11px', color: '#7A6356' }}>
                           Max cap: {formatCurrency(c.maxDiscountAmount)}
                         </div>
                       )}
@@ -294,14 +294,14 @@ export const AdminCouponsPage = () => {
                       {c.minOrderValue > 0 ? formatCurrency(c.minOrderValue) : 'No Minimum'}
                     </td>
                     <td>
-                      <div style={{ fontWeight: 700, color: '#0F172A' }}>
+                      <div style={{ fontWeight: 700, color: '#2C1E18' }}>
                         {c.usageCount || 0} used
                       </div>
-                      <div style={{ fontSize: '11px', color: '#64748B' }}>
+                      <div style={{ fontSize: '11px', color: '#7A6356' }}>
                         {c.usageLimit > 0 ? `Limit: ${c.usageLimit}` : 'Unlimited'}
                       </div>
                     </td>
-                    <td style={{ fontSize: '12px', color: '#475569' }}>
+                    <td style={{ fontSize: '12px', color: '#5E463A' }}>
                       <div>From: {formatDate(c.validFrom)}</div>
                       <div>Until: {c.validUntil ? formatDate(c.validUntil) : 'No Expiry'}</div>
                     </td>
@@ -315,8 +315,8 @@ export const AdminCouponsPage = () => {
                           borderRadius: '6px',
                           fontSize: '11px',
                           fontWeight: 700,
-                          background: c.isActive ? '#ECFDF5' : '#F1F5F9',
-                          color: c.isActive ? '#065F46' : '#64748B'
+                          background: c.isActive ? '#ECFDF5' : '#F5EFE6',
+                          color: c.isActive ? '#065F46' : '#7A6356'
                         }}
                       >
                         {c.isActive ? <CheckCircle size={12} /> : <XCircle size={12} />}
@@ -366,7 +366,7 @@ export const AdminCouponsPage = () => {
               </h2>
               <button
                 onClick={() => setModalOpen(false)}
-                style={{ background: 'none', border: 'none', color: '#94A3B8', cursor: 'pointer' }}
+                style={{ background: 'none', border: 'none', color: '#8F7565', cursor: 'pointer' }}
               >
                 <X size={20} />
               </button>
@@ -491,7 +491,7 @@ export const AdminCouponsPage = () => {
                     onChange={(e) => setForm({ ...form, isActive: e.target.checked })}
                     style={{ width: '16px', height: '16px' }}
                   />
-                  <label htmlFor="couponActiveCheckbox" style={{ fontSize: '13px', fontWeight: 600, color: '#0F172A' }}>
+                  <label htmlFor="couponActiveCheckbox" style={{ fontSize: '13px', fontWeight: 600, color: '#2C1E18' }}>
                     Coupon is Active and Available for Customers at Checkout
                   </label>
                 </div>

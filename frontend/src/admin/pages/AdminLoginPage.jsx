@@ -42,16 +42,16 @@ export const AdminLoginPage = () => {
   };
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#090D16', padding: '24px' }}>
+    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#2C1E18', padding: '24px' }}>
       <div style={{ width: '100%', maxWidth: '400px', background: '#FFFFFF', borderRadius: '16px', padding: '36px 32px', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.4)', border: '1px solid rgba(255, 255, 255, 0.1)' }}>
         <div style={{ textAlign: 'center', marginBottom: '24px' }}>
-          <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: '#EFF6FF', border: '1px solid #BFDBFE', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 14px auto', color: '#2563EB' }}>
+          <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: '#FAF3EC', border: '1px solid #E9DDCC', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 14px auto', color: '#38251E' }}>
             <Shield size={24} />
           </div>
-          <h1 style={{ fontSize: '20px', fontWeight: 800, color: '#0F172A', margin: '0 0 6px 0', letterSpacing: '-0.025em' }}>
+          <h1 style={{ fontSize: '20px', fontWeight: 800, color: '#2C1E18', margin: '0 0 6px 0', letterSpacing: '-0.025em' }}>
             ZENVORO Maison Operations
           </h1>
-          <p style={{ fontSize: '12.5px', color: '#64748B', margin: 0 }}>
+          <p style={{ fontSize: '12.5px', color: '#7A6356', margin: 0 }}>
             Restricted access portal for authorized personnel.
           </p>
         </div>
@@ -67,7 +67,7 @@ export const AdminLoginPage = () => {
           <div style={{ marginBottom: '14px' }}>
             <label className="admin-form-label" htmlFor="admin-email">Administrator Email</label>
             <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-              <span style={{ position: 'absolute', left: '12px', color: '#94A3B8' }}><Mail size={15} /></span>
+              <span style={{ position: 'absolute', left: '12px', color: '#8F7565' }}><Mail size={15} /></span>
               <input
                 id="admin-email"
                 type="email"
@@ -86,7 +86,7 @@ export const AdminLoginPage = () => {
           <div style={{ marginBottom: '20px' }}>
             <label className="admin-form-label" htmlFor="admin-password">Secure Password</label>
             <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-              <span style={{ position: 'absolute', left: '12px', color: '#94A3B8' }}><Lock size={15} /></span>
+              <span style={{ position: 'absolute', left: '12px', color: '#8F7565' }}><Lock size={15} /></span>
               <input
                 id="admin-password"
                 type={showPassword ? 'text' : 'password'}
@@ -102,7 +102,7 @@ export const AdminLoginPage = () => {
               <button
                 type="button"
                 onClick={() => setShowPassword((p) => !p)}
-                style={{ position: 'absolute', right: '10px', background: 'none', border: 'none', color: '#94A3B8', cursor: 'pointer', padding: '4px' }}
+                style={{ position: 'absolute', right: '10px', background: 'none', border: 'none', color: '#8F7565', cursor: 'pointer', padding: '4px' }}
                 tabIndex={-1}
               >
                 {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
@@ -120,11 +120,11 @@ export const AdminLoginPage = () => {
           </button>
         </form>
 
-        <div style={{ marginTop: '20px', textAlign: 'center', borderTop: '1px solid #F1F5F9', paddingTop: '14px' }}>
+        <div style={{ marginTop: '20px', textAlign: 'center', borderTop: '1px solid #F5EFE6', paddingTop: '14px' }}>
           <button
             type="button"
             onClick={() => navigate('/')}
-            style={{ background: 'none', border: 'none', color: '#64748B', fontSize: '12px', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '5px', cursor: 'pointer' }}
+            style={{ background: 'none', border: 'none', color: '#7A6356', fontSize: '12px', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '5px', cursor: 'pointer' }}
           >
             <ArrowLeft size={13} />
             <span>Return to Storefront</span>

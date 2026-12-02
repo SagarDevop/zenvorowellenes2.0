@@ -532,7 +532,7 @@ export const AuthPage = ({ initialTab = 'login' }) => {
                   gap: '6px',
                   background: 'none',
                   border: 'none',
-                  color: '#1C8E8F',
+                  color: '#38251E',
                   fontSize: '13px',
                   fontWeight: 600,
                   cursor: 'pointer',
@@ -583,7 +583,7 @@ export const AuthPage = ({ initialTab = 'login' }) => {
           {activeTab === 'login' && loginStep === 'FORM' && (
             <div>
               {/* Method Switch: Email OTP vs Password */}
-              <div style={{ display: 'flex', gap: '6px', marginBottom: '18px', background: '#F1F5F9', padding: '4px', borderRadius: '10px' }}>
+              <div style={{ display: 'flex', gap: '6px', marginBottom: '18px', background: '#F5EFE6', padding: '4px', borderRadius: '10px' }}>
                 <button
                   type="button"
                   onClick={() => { setLoginMethod('OTP'); setErrorMessage(''); }}
@@ -592,7 +592,7 @@ export const AuthPage = ({ initialTab = 'login' }) => {
                     padding: '8px 12px',
                     fontSize: '12.5px',
                     fontWeight: loginMethod === 'OTP' ? 700 : 500,
-                    color: loginMethod === 'OTP' ? '#1E293B' : '#64748B',
+                    color: loginMethod === 'OTP' ? '#30221C' : '#7A6356',
                     background: loginMethod === 'OTP' ? '#FFFFFF' : 'transparent',
                     border: 'none',
                     borderRadius: '7px',
@@ -614,7 +614,7 @@ export const AuthPage = ({ initialTab = 'login' }) => {
                     padding: '8px 12px',
                     fontSize: '12.5px',
                     fontWeight: loginMethod === 'PASSWORD' ? 700 : 500,
-                    color: loginMethod === 'PASSWORD' ? '#1E293B' : '#64748B',
+                    color: loginMethod === 'PASSWORD' ? '#30221C' : '#7A6356',
                     background: loginMethod === 'PASSWORD' ? '#FFFFFF' : 'transparent',
                     border: 'none',
                     borderRadius: '7px',
@@ -677,12 +677,12 @@ export const AuthPage = ({ initialTab = 'login' }) => {
                       style={{
                         background: 'none',
                         border: 'none',
-                        color: '#64748B',
+                        color: '#7A6356',
                         fontSize: '12px',
                         cursor: 'pointer'
                       }}
                     >
-                      Forgot your password? <strong style={{ color: '#1C8E8F' }}>Reset Password</strong>
+                      Forgot your password? <strong style={{ color: '#38251E' }}>Reset Password</strong>
                     </button>
                   </div>
                 </form>
@@ -728,7 +728,7 @@ export const AuthPage = ({ initialTab = 'login' }) => {
                         style={{
                           background: 'none',
                           border: 'none',
-                          color: '#1C8E8F',
+                          color: '#38251E',
                           fontSize: '12px',
                           fontWeight: 600,
                           cursor: 'pointer',
@@ -798,7 +798,7 @@ export const AuthPage = ({ initialTab = 'login' }) => {
                   <Mail size={22} />
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', marginTop: '4px' }}>
-                  <span style={{ fontSize: '13px', color: '#0F172A', fontWeight: 600 }}>{email}</span>
+                  <span style={{ fontSize: '13px', color: '#2C1E18', fontWeight: 600 }}>{email}</span>
                   <button
                     type="button"
                     onClick={() => {
@@ -837,7 +837,7 @@ export const AuthPage = ({ initialTab = 'login' }) => {
                 <div className="minimal-otp-row">
                   <span>Didn't receive code?</span>
                   {loginCooldown > 0 ? (
-                    <span style={{ color: '#94A3B8', fontWeight: 600 }}>Resend in {loginCooldown}s</span>
+                    <span style={{ color: '#8F7565', fontWeight: 600 }}>Resend in {loginCooldown}s</span>
                   ) : (
                     <button
                       type="button"
@@ -867,7 +867,7 @@ export const AuthPage = ({ initialTab = 'login' }) => {
                       setLoginMethod('PASSWORD');
                       setErrorMessage('');
                     }}
-                    style={{ background: 'none', border: 'none', color: '#2563EB', fontSize: '12px', fontWeight: 600, cursor: 'pointer', textDecoration: 'underline' }}
+                    style={{ background: 'none', border: 'none', color: '#38251E', fontSize: '12px', fontWeight: 600, cursor: 'pointer', textDecoration: 'underline' }}
                   >
                     Sign in with password instead
                   </button>
@@ -985,12 +985,12 @@ export const AuthPage = ({ initialTab = 'login' }) => {
                   gap: '10px',
                   margin: '14px 0 16px 0',
                   padding: '10px 12px',
-                  background: '#F8FAFC',
-                  border: '1px solid #E2E8F0',
+                  background: '#FAF8F5',
+                  border: '1px solid #E9DDCC',
                   borderRadius: '8px',
                   fontSize: '12px',
                   lineHeight: '1.5',
-                  color: '#475569'
+                  color: '#5E463A'
                 }}>
                   <input
                     type="checkbox"
@@ -1001,7 +1001,7 @@ export const AuthPage = ({ initialTab = 'login' }) => {
                     style={{
                       marginTop: '3px',
                       cursor: 'pointer',
-                      accentColor: '#2563EB',
+                      accentColor: '#38251E',
                       width: '16px',
                       height: '16px',
                       flexShrink: 0
@@ -1014,7 +1014,7 @@ export const AuthPage = ({ initialTab = 'login' }) => {
                       to="/terms-and-conditions"
                       target="_blank"
                       rel="noopener noreferrer"
-                      style={{ color: '#2563EB', textDecoration: 'underline', fontWeight: 600 }}
+                      style={{ color: '#38251E', textDecoration: 'underline', fontWeight: 600 }}
                       onClick={(e) => e.stopPropagation()}
                     >
                       Terms & Conditions
@@ -1024,7 +1024,7 @@ export const AuthPage = ({ initialTab = 'login' }) => {
                       to="/privacy-policy"
                       target="_blank"
                       rel="noopener noreferrer"
-                      style={{ color: '#2563EB', textDecoration: 'underline', fontWeight: 600 }}
+                      style={{ color: '#38251E', textDecoration: 'underline', fontWeight: 600 }}
                       onClick={(e) => e.stopPropagation()}
                     >
                       Privacy Policy
@@ -1034,7 +1034,7 @@ export const AuthPage = ({ initialTab = 'login' }) => {
                       to="/refund-policy"
                       target="_blank"
                       rel="noopener noreferrer"
-                      style={{ color: '#2563EB', textDecoration: 'underline', fontWeight: 600 }}
+                      style={{ color: '#38251E', textDecoration: 'underline', fontWeight: 600 }}
                       onClick={(e) => e.stopPropagation()}
                     >
                       Refund & Return Policy
@@ -1075,7 +1075,7 @@ export const AuthPage = ({ initialTab = 'login' }) => {
                   <Mail size={22} />
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', marginTop: '4px' }}>
-                  <span style={{ fontSize: '13px', color: '#0F172A', fontWeight: 600 }}>{email}</span>
+                  <span style={{ fontSize: '13px', color: '#2C1E18', fontWeight: 600 }}>{email}</span>
                   <button
                     type="button"
                     onClick={() => {
@@ -1114,7 +1114,7 @@ export const AuthPage = ({ initialTab = 'login' }) => {
                 <div className="minimal-otp-row">
                   <span>Didn't receive code?</span>
                   {cooldown > 0 ? (
-                    <span style={{ color: '#94A3B8', fontWeight: 600 }}>Resend in {cooldown}s</span>
+                    <span style={{ color: '#8F7565', fontWeight: 600 }}>Resend in {cooldown}s</span>
                   ) : (
                     <button
                       type="button"
@@ -1188,12 +1188,12 @@ export const AuthPage = ({ initialTab = 'login' }) => {
                       style={{
                         background: 'none',
                         border: 'none',
-                        color: '#64748B',
+                        color: '#7A6356',
                         fontSize: '12.5px',
                         cursor: 'pointer'
                       }}
                     >
-                      Remember your password? <strong style={{ color: '#1C8E8F' }}>Sign In</strong>
+                      Remember your password? <strong style={{ color: '#38251E' }}>Sign In</strong>
                     </button>
                   </div>
                 </form>
@@ -1205,7 +1205,7 @@ export const AuthPage = ({ initialTab = 'login' }) => {
                       <Mail size={22} />
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', marginTop: '4px' }}>
-                      <span style={{ fontSize: '13px', color: '#0F172A', fontWeight: 600 }}>{forgotEmail}</span>
+                      <span style={{ fontSize: '13px', color: '#2C1E18', fontWeight: 600 }}>{forgotEmail}</span>
                       <button
                         type="button"
                         onClick={() => {
@@ -1244,7 +1244,7 @@ export const AuthPage = ({ initialTab = 'login' }) => {
                     <div className="minimal-otp-row">
                       <span>Didn't receive code?</span>
                       {forgotCooldown > 0 ? (
-                        <span style={{ color: '#94A3B8', fontWeight: 600 }}>Resend in {forgotCooldown}s</span>
+                        <span style={{ color: '#8F7565', fontWeight: 600 }}>Resend in {forgotCooldown}s</span>
                       ) : (
                         <button
                           type="button"

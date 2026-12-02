@@ -1,23 +1,23 @@
 :root {
   /* ========================================================
      ZENVORO WELLNESS — LUXURY AYURVEDIC PALETTE & THEME
-     Exact match to UI Mockup:
+     Unified Brand Tokens (Zero Blue / Single Font System):
      - Primary: Deep Espresso Brown #2C1E18 / #38251E
      - Secondary / Muted: Earth Brown #654332 / #8F7565
      - Accent: Golden Tan #A77B5B / #C68A4C
      - Background: Clean Off-White #FAF8F5
-     - Surface: Pure White #FFFFFF
-     - Card Border: Subtle Sand #EFEAE1 / #F0ECE4
+     - Surface: Pure White #FFFFFF / Warm Cream #FAF7F0
+     - Card Border: Subtle Sand #EFEAE1 / #E9DDCC
      - Price Green: Emerald #00A86B / #059669
      - Rating Gold: Amber #F59E0B
-     - Badge Pink/Red: #E11D48 / #FF3B30
+     - Badge Pink/Red: #E11D48 / #DC2626
      ======================================================== */
 
   /* Primary Brand Colors */
-  --color-primary: #2C1E18;
-  --color-primary-dark: #1E140F;
+  --color-primary: #38251E;
+  --color-primary-dark: #2C1E18;
   --color-primary-light: #F7F2EB;
-  --color-primary-hover: #453127;
+  --color-primary-hover: #4B332A;
 
   /* Secondary & Accent Colors */
   --color-secondary: #654332;
@@ -25,25 +25,41 @@
   --color-accent: #A77B5B;
   --color-accent-gold: #C68A4C;
 
-  /* State Colors */
+  /* Text Hierarchy */
+  --text-primary: #2C1E18;
+  --text-secondary: #654332;
+  --text-muted: #8F7565;
+
+  /* State & Feedback Colors */
   --color-price-green: #00A86B;
+  --color-discount: #00A86B;
+  --color-star: #F59E0B;
   --color-star-gold: #F59E0B;
   --color-badge-red: #E11D48;
+  --color-hot-bg: #FDF5ED;
+  --color-hot-text: #8F4F24;
 
-  /* Surfaces & Backgrounds */
+  /* Surfaces & Borders */
   --bg-page: #FAF8F5;
   --bg-surface: #FFFFFF;
   --bg-card: #FFFFFF;
-  --bg-card-border: #F0ECE4;
+  --bg-category: #FAF7F0;
+  --bg-card-border: #EFEAE1;
+  --border-light: #E9DDCC;
   --bg-banner: #F7F1E7;
   --bg-filter-active: #FDF5ED;
   --border-filter-active: #F5DEC9;
 
-  /* Typography */
+  /* Unified Typography */
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-base: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-serif: 'Playfair Display', Georgia, serif;
 
-  /* Dimensions */
+  /* Radii & Layout Dimensions */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
   --mobile-max-width: 480px;
+  --desktop-max-width: 1280px;
   --bottom-nav-height: 72px;
 }

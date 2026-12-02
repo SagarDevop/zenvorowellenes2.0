@@ -67,8 +67,8 @@ export const AdminDashboardPage = () => {
   if (loading && !data) {
     return (
       <div style={{ textAlign: 'center', padding: '80px 0' }}>
-        <div style={{ width: '32px', height: '32px', border: '3px solid #E2E8F0', borderTopColor: '#2563EB', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 12px auto' }} />
-        <p style={{ color: '#64748B', fontSize: '13px', fontWeight: 500 }}>Loading real-time operational data...</p>
+        <div style={{ width: '32px', height: '32px', border: '3px solid #E9DDCC', borderTopColor: '#38251E', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 12px auto' }} />
+        <p style={{ color: '#7A6356', fontSize: '13px', fontWeight: 500 }}>Loading real-time operational data...</p>
       </div>
     );
   }
@@ -175,8 +175,8 @@ export const AdminDashboardPage = () => {
 
       {/* 2. Order Fulfillment Status Pipeline */}
       <div className="admin-card" style={{ marginBottom: '24px', padding: '16px 20px' }}>
-        <div style={{ fontSize: '13px', fontWeight: 700, color: '#334155', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-          <Clock size={15} color="#2563EB" />
+        <div style={{ fontSize: '13px', fontWeight: 700, color: '#4A362C', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+          <Clock size={15} color="#38251E" />
           <span>Order Fulfillment Pipeline</span>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '10px' }}>
@@ -188,13 +188,13 @@ export const AdminDashboardPage = () => {
             <div style={{ fontSize: '10.5px', color: '#065F46', fontWeight: 700, letterSpacing: '0.04em' }}>CONFIRMED</div>
             <div style={{ fontSize: '20px', fontWeight: 800, color: '#047857', marginTop: '2px' }}>{statuses.confirmed || 0}</div>
           </div>
-          <div style={{ background: '#EFF6FF', padding: '10px 14px', borderRadius: '8px', border: '1px solid #BFDBFE' }}>
-            <div style={{ fontSize: '10.5px', color: '#1E40AF', fontWeight: 700, letterSpacing: '0.04em' }}>PROCESSING</div>
-            <div style={{ fontSize: '20px', fontWeight: 800, color: '#1D4ED8', marginTop: '2px' }}>{statuses.processing || 0}</div>
+          <div style={{ background: '#FAF3EC', padding: '10px 14px', borderRadius: '8px', border: '1px solid #E9DDCC' }}>
+            <div style={{ fontSize: '10.5px', color: '#2C1E18', fontWeight: 700, letterSpacing: '0.04em' }}>PROCESSING</div>
+            <div style={{ fontSize: '20px', fontWeight: 800, color: '#2C1E18', marginTop: '2px' }}>{statuses.processing || 0}</div>
           </div>
-          <div style={{ background: '#F5F3FF', padding: '10px 14px', borderRadius: '8px', border: '1px solid #DDD6FE' }}>
-            <div style={{ fontSize: '10.5px', color: '#5B21B6', fontWeight: 700, letterSpacing: '0.04em' }}>SHIPPED</div>
-            <div style={{ fontSize: '20px', fontWeight: 800, color: '#6D28D9', marginTop: '2px' }}>{statuses.shipped || 0}</div>
+          <div style={{ background: '#FAF8F5', padding: '10px 14px', borderRadius: '8px', border: '1px solid #E9DDCC' }}>
+            <div style={{ fontSize: '10.5px', color: '#38251E', fontWeight: 700, letterSpacing: '0.04em' }}>SHIPPED</div>
+            <div style={{ fontSize: '20px', fontWeight: 800, color: '#654332', marginTop: '2px' }}>{statuses.shipped || 0}</div>
           </div>
           <div style={{ background: '#F0FDF4', padding: '10px 14px', borderRadius: '8px', border: '1px solid #BBF7D0' }}>
             <div style={{ fontSize: '10.5px', color: '#166534', fontWeight: 700, letterSpacing: '0.04em' }}>DELIVERED</div>
@@ -235,7 +235,7 @@ export const AdminDashboardPage = () => {
               <tbody>
                 {recentOrders.length === 0 ? (
                   <tr>
-                    <td colSpan="4" style={{ textAlign: 'center', padding: '36px', color: '#94A3B8' }}>
+                    <td colSpan="4" style={{ textAlign: 'center', padding: '36px', color: '#8F7565' }}>
                       No orders placed yet.
                     </td>
                   </tr>
@@ -247,15 +247,15 @@ export const AdminDashboardPage = () => {
                       style={{ cursor: 'pointer' }}
                     >
                       <td>
-                        <span style={{ fontWeight: 700, color: '#2563EB', fontFamily: 'monospace', fontSize: '12.5px' }}>
+                        <span style={{ fontWeight: 700, color: '#38251E', fontFamily: 'monospace', fontSize: '12.5px' }}>
                           #{ord.orderId}
                         </span>
-                        <div style={{ fontSize: '11px', color: '#64748B' }}>
+                        <div style={{ fontSize: '11px', color: '#7A6356' }}>
                           {new Date(ord.createdAt).toLocaleDateString('en-IN', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
                         </div>
                       </td>
                       <td>
-                        <div style={{ fontWeight: 600, color: '#0F172A' }}>{ord.customerName}</div>
+                        <div style={{ fontWeight: 600, color: '#2C1E18' }}>{ord.customerName}</div>
                       </td>
                       <td style={{ fontWeight: 700, fontFeatureSettings: "'tnum' 1" }}>
                         ₹{(ord.totalAmount || 0).toLocaleString('en-IN')}
@@ -312,10 +312,10 @@ export const AdminDashboardPage = () => {
                           <img
                             src={prod.image}
                             alt=""
-                            style={{ width: '30px', height: '30px', borderRadius: '6px', objectFit: 'contain', background: '#F8FAFC', border: '1px solid #E2E8F0', flexShrink: 0 }}
+                            style={{ width: '30px', height: '30px', borderRadius: '6px', objectFit: 'contain', background: '#FAF8F5', border: '1px solid #E9DDCC', flexShrink: 0 }}
                             onError={(e) => { e.target.src = '/favicon.svg'; }}
                           />
-                          <span style={{ fontWeight: 600, color: '#0F172A' }}>{prod.name}</span>
+                          <span style={{ fontWeight: 600, color: '#2C1E18' }}>{prod.name}</span>
                         </div>
                       </td>
                       <td>
@@ -323,7 +323,7 @@ export const AdminDashboardPage = () => {
                           {prod.stockQuantity} units
                         </span>
                       </td>
-                      <td style={{ color: '#64748B', fontFeatureSettings: "'tnum' 1" }}>
+                      <td style={{ color: '#7A6356', fontFeatureSettings: "'tnum' 1" }}>
                         {prod.lowStockThreshold || 5} units
                       </td>
                       <td>

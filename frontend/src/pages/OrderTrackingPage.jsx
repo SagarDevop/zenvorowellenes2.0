@@ -282,8 +282,8 @@ export const OrderTrackingPage = () => {
                   width: '54px',
                   height: '54px',
                   borderRadius: '50%',
-                  background: error ? '#FEF2F2' : '#EFF6FF',
-                  color: error ? '#DC2626' : '#2874F0',
+                  background: error ? '#FEF2F2' : '#FAF3EC',
+                  color: error ? '#DC2626' : '#38251E',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -316,7 +316,7 @@ export const OrderTrackingPage = () => {
                     minWidth: '220px',
                     padding: '10px 14px',
                     borderRadius: '6px',
-                    border: '1.5px solid #CBD5E1',
+                    border: '1.5px solid #D8C9B8',
                     fontSize: '13.5px',
                     outline: 'none'
                   }}
@@ -325,7 +325,7 @@ export const OrderTrackingPage = () => {
                 <button
                   type="submit"
                   style={{
-                    background: '#2874F0',
+                    background: '#38251E',
                     color: '#FFFFFF',
                     border: 'none',
                     padding: '10px 18px',
@@ -340,7 +340,7 @@ export const OrderTrackingPage = () => {
               </form>
 
               <div style={{ marginTop: '24px', paddingTop: '16px', borderTop: '1px solid #F1F3F6' }}>
-                <Link to="/account" style={{ fontSize: '13px', color: '#2874F0', fontWeight: 600, textDecoration: 'none' }}>
+                <Link to="/account" style={{ fontSize: '13px', color: '#38251E', fontWeight: 600, textDecoration: 'none' }}>
                   ← View All Orders in My Account
                 </Link>
               </div>
@@ -603,7 +603,7 @@ export const OrderTrackingPage = () => {
                   <img
                     src={it.image || '/favicon.svg'}
                     alt={it.name}
-                    style={{ width: '48px', height: '48px', objectFit: 'contain', border: '1px solid #E5E7EB', borderRadius: '4px' }}
+                    style={{ width: '48px', height: '48px', objectFit: 'contain', border: '1px solid #EFEAE1', borderRadius: '4px' }}
                     onError={(e) => { e.currentTarget.src = '/favicon.svg'; }}
                   />
                   <div style={{ flex: 1, minWidth: 0 }}>
@@ -626,7 +626,7 @@ export const OrderTrackingPage = () => {
         {/* Shipping Details Card */}
         <div className="fk-track-card">
           <h4 className="fk-details-header">
-            <MapPin size={15} color="#2874F0" />
+            <MapPin size={15} color="#38251E" />
             <span>Shipping Details</span>
           </h4>
           <div className="fk-person-name">
@@ -647,7 +647,7 @@ export const OrderTrackingPage = () => {
         {/* Price Details Card */}
         <div className="fk-track-card">
           <h4 className="fk-details-header">
-            <CreditCard size={15} color="#2874F0" />
+            <CreditCard size={15} color="#38251E" />
             <span>Price Details</span>
           </h4>
           <div className="fk-price-table">
@@ -677,7 +677,7 @@ export const OrderTrackingPage = () => {
             </div>
             <div className="fk-price-row total">
               <span>Total Amount</span>
-              <span style={{ color: '#2874F0' }}>
+              <span style={{ color: '#38251E' }}>
                 {formatINR(order.pricing?.finalAmount || order.totalAmount)}
               </span>
             </div>
@@ -822,7 +822,7 @@ export const OrderTrackingPage = () => {
                             : 'Package is dispatched with courier (locked)'}
                         </div>
                       </div>
-                      <ChevronRight size={16} color="#94A3B8" />
+                      <ChevronRight size={16} color="#8F7565" />
                     </button>
 
                     {/* Topic 2: Track Delivery */}
@@ -842,7 +842,7 @@ export const OrderTrackingPage = () => {
                           Courier partner, live AWB number &amp; expected delivery date
                         </div>
                       </div>
-                      <ChevronRight size={16} color="#94A3B8" />
+                      <ChevronRight size={16} color="#8F7565" />
                     </button>
 
                     {/* Topic 3: Address Change */}
@@ -864,7 +864,7 @@ export const OrderTrackingPage = () => {
                             : 'Address cannot be edited after dispatch'}
                         </div>
                       </div>
-                      <ChevronRight size={16} color="#94A3B8" />
+                      <ChevronRight size={16} color="#8F7565" />
                     </button>
 
                     {/* Topic 4: Quality Issue */}
@@ -884,7 +884,7 @@ export const OrderTrackingPage = () => {
                           Hassle-free replacement for defective or wrong formulation
                         </div>
                       </div>
-                      <ChevronRight size={16} color="#94A3B8" />
+                      <ChevronRight size={16} color="#8F7565" />
                     </button>
                   </div>
 
@@ -1052,24 +1052,24 @@ export const OrderTrackingPage = () => {
               {/* View 3: Delivery Details Topic */}
               {supportTopic === 'delivery' && (
                 <div className="fk-help-subview">
-                  <div style={{ background: '#F8FAFC', padding: '14px', borderRadius: '10px', border: '1px solid #E2E8F0', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                  <div style={{ background: '#FAF8F5', padding: '14px', borderRadius: '10px', border: '1px solid #E9DDCC', display: 'flex', flexDirection: 'column', gap: '10px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <span style={{ fontSize: '12.5px', color: '#64748B' }}>Fulfillment Status:</span>
+                      <span style={{ fontSize: '12.5px', color: '#7A6356' }}>Fulfillment Status:</span>
                       <strong className={`fk-help-status-tag ${currentStatus}`}>{currentStatus.replace('_', ' ')}</strong>
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <span style={{ fontSize: '12.5px', color: '#64748B' }}>Estimated Delivery:</span>
-                      <strong style={{ fontSize: '13px', color: '#0F172A' }}>{getEstimatedDate(order.createdAt)}</strong>
+                      <span style={{ fontSize: '12.5px', color: '#7A6356' }}>Estimated Delivery:</span>
+                      <strong style={{ fontSize: '13px', color: '#2C1E18' }}>{getEstimatedDate(order.createdAt)}</strong>
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <span style={{ fontSize: '12.5px', color: '#64748B' }}>Logistics Partner:</span>
-                      <strong style={{ fontSize: '13px', color: '#0F172A' }}>{carrier}</strong>
+                      <span style={{ fontSize: '12.5px', color: '#7A6356' }}>Logistics Partner:</span>
+                      <strong style={{ fontSize: '13px', color: '#2C1E18' }}>{carrier}</strong>
                     </div>
                     {trackingNumber && (
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '8px', borderTop: '1px solid #E2E8F0' }}>
-                        <span style={{ fontSize: '12.5px', color: '#64748B' }}>AWB / Tracking ID:</span>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '8px', borderTop: '1px solid #E9DDCC' }}>
+                        <span style={{ fontSize: '12.5px', color: '#7A6356' }}>AWB / Tracking ID:</span>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                          <strong style={{ fontSize: '12.5px', color: '#2563EB', fontFamily: 'monospace' }}>{trackingNumber}</strong>
+                          <strong style={{ fontSize: '12.5px', color: '#38251E', fontFamily: 'var(--font-sans)', letterSpacing: '0.4px' }}>{trackingNumber}</strong>
                           <button
                             type="button"
                             className="fk-copy-chip"
@@ -1089,7 +1089,7 @@ export const OrderTrackingPage = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="fk-action-btn-outline"
-                      style={{ textDecoration: 'none', background: '#2874F0', color: '#FFFFFF', borderColor: '#2874F0' }}
+                      style={{ textDecoration: 'none', background: '#38251E', color: '#FFFFFF', borderColor: '#38251E' }}
                     >
                       <span>Track Live on Courier Portal</span>
                       <ExternalLink size={14} />
@@ -1109,7 +1109,7 @@ export const OrderTrackingPage = () => {
               {/* View 4: Address Update Topic */}
               {supportTopic === 'address' && (
                 <div className="fk-help-subview">
-                  <div style={{ padding: '14px', background: isCancellable ? '#EFF6FF' : '#FFFBEB', borderRadius: '10px', border: `1px solid ${isCancellable ? '#BFDBFE' : '#FDE68A'}`, fontSize: '13px', lineHeight: '1.5', color: isCancellable ? '#1E40AF' : '#92400E' }}>
+                  <div style={{ padding: '14px', background: isCancellable ? '#FAF3EC' : '#FFFBEB', borderRadius: '10px', border: `1px solid ${isCancellable ? '#E9DDCC' : '#FDE68A'}`, fontSize: '13px', lineHeight: '1.5', color: isCancellable ? '#2C1E18' : '#92400E' }}>
                     {isCancellable ? (
                       <div>
                         <strong>Order not yet dispatched:</strong>
@@ -1152,7 +1152,7 @@ export const OrderTrackingPage = () => {
               {/* View 5: Product / Quality Topic */}
               {supportTopic === 'product' && (
                 <div className="fk-help-subview">
-                  <div style={{ padding: '14px', background: '#F8FAFC', borderRadius: '10px', border: '1px solid #E2E8F0', fontSize: '13px', lineHeight: '1.5', color: '#334155' }}>
+                  <div style={{ padding: '14px', background: '#FAF8F5', borderRadius: '10px', border: '1px solid #E9DDCC', fontSize: '13px', lineHeight: '1.5', color: '#4A362C' }}>
                     <strong>100% Quality &amp; Tamper-Proof Guarantee</strong>
                     <p style={{ margin: '8px 0 0' }}>
                       All ZENVORO products are sealed with safety seals before dispatch. In the rare case you receive a damaged package or incorrect item, share a quick photo with us on WhatsApp within 48 hours for an instant free replacement.

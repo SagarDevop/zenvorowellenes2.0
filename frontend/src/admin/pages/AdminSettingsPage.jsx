@@ -198,13 +198,13 @@ export const AdminSettingsPage = () => {
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
         {/* Compliance & Legal Policies Quick Link */}
-        <div className="admin-card" style={{ padding: '20px 24px', background: 'linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%)', border: '1px solid #BFDBFE', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }}>
+        <div className="admin-card" style={{ padding: '20px 24px', background: 'linear-gradient(135deg, #FAF8F5 0%, #FAF3EC 100%)', border: '1px solid #E9DDCC', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }}>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-              <Shield size={18} color="#2563EB" />
-              <strong style={{ fontSize: '15px', color: '#1E3A8A' }}>Legal Policies &amp; Consent Management</strong>
+              <Shield size={18} color="#38251E" />
+              <strong style={{ fontSize: '15px', color: '#2C1E18' }}>Legal Policies &amp; Consent Management</strong>
             </div>
-            <p style={{ margin: 0, fontSize: '12.5px', color: '#475569', maxWidth: '620px', lineHeight: '1.5' }}>
+            <p style={{ margin: 0, fontSize: '12.5px', color: '#5E463A', maxWidth: '620px', lineHeight: '1.5' }}>
               Publish immutable revisions for Terms &amp; Conditions, Privacy Policy, and Refund Policy, and review server-verified customer consent audit records for payment gateway compliance.
             </p>
           </div>
@@ -223,7 +223,7 @@ export const AdminSettingsPage = () => {
           <div className="admin-card-header">
             <div>
               <div className="admin-card-title">Business & Logistics Configuration</div>
-              <p style={{ fontSize: '12.5px', color: '#64748B', margin: '2px 0 0 0' }}>
+              <p style={{ fontSize: '12.5px', color: '#7A6356', margin: '2px 0 0 0' }}>
                 Governs shipping charges, free shipping rules, and contact information shown on invoices.
               </p>
             </div>
@@ -353,7 +353,7 @@ export const AdminSettingsPage = () => {
           <div className="admin-card-header">
             <div>
               <div className="admin-card-title">Export Orders & Revenue Data</div>
-              <p style={{ fontSize: '12.5px', color: '#64748B', margin: '2px 0 0 0' }}>
+              <p style={{ fontSize: '12.5px', color: '#7A6356', margin: '2px 0 0 0' }}>
                 Download comprehensive order details, customer addresses, payment statuses, and line items in CSV format.
               </p>
             </div>
@@ -361,7 +361,7 @@ export const AdminSettingsPage = () => {
 
           <div style={{ padding: '20px 24px', display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <label style={{ fontSize: '13px', fontWeight: 700, color: '#334155' }}>Start Date:</label>
+              <label style={{ fontSize: '13px', fontWeight: 700, color: '#4A362C' }}>Start Date:</label>
               <input
                 type="date"
                 value={exportStartDate}
@@ -372,7 +372,7 @@ export const AdminSettingsPage = () => {
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <label style={{ fontSize: '13px', fontWeight: 700, color: '#334155' }}>End Date:</label>
+              <label style={{ fontSize: '13px', fontWeight: 700, color: '#4A362C' }}>End Date:</label>
               <input
                 type="date"
                 value={exportEndDate}
@@ -392,10 +392,10 @@ export const AdminSettingsPage = () => {
         <div className="admin-card">
           <div className="admin-card-header">
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Activity size={18} color="#2563EB" />
+              <Activity size={18} color="#38251E" />
               <div>
                 <div className="admin-card-title">Administrative Audit Trail</div>
-                <div style={{ fontSize: '12.5px', color: '#64748B' }}>
+                <div style={{ fontSize: '12.5px', color: '#7A6356' }}>
                   Immutable log of all operational mutations performed by administrators
                 </div>
               </div>
@@ -440,21 +440,21 @@ export const AdminSettingsPage = () => {
               <tbody>
                 {loadingLogs && auditLogs.length === 0 ? (
                   <tr>
-                    <td colSpan="5" style={{ textAlign: 'center', padding: '36px', color: '#64748B' }}>
-                      <div style={{ width: '24px', height: '24px', border: '3px solid #E2E8F0', borderTopColor: '#2563EB', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 10px auto' }} />
+                    <td colSpan="5" style={{ textAlign: 'center', padding: '36px', color: '#7A6356' }}>
+                      <div style={{ width: '24px', height: '24px', border: '3px solid #E9DDCC', borderTopColor: '#38251E', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 10px auto' }} />
                       Loading audit logs...
                     </td>
                   </tr>
                 ) : auditLogs.length === 0 ? (
                   <tr>
-                    <td colSpan="5" style={{ textAlign: 'center', padding: '40px', color: '#64748B' }}>
+                    <td colSpan="5" style={{ textAlign: 'center', padding: '40px', color: '#7A6356' }}>
                       No audit records found matching criteria.
                     </td>
                   </tr>
                 ) : (
                   auditLogs.map((log) => (
                     <tr key={log._id}>
-                      <td style={{ fontSize: '12px', color: '#64748B', whiteSpace: 'nowrap' }}>
+                      <td style={{ fontSize: '12px', color: '#7A6356', whiteSpace: 'nowrap' }}>
                         {formatDate(log.createdAt)}
                       </td>
                       <td>
@@ -465,31 +465,31 @@ export const AdminSettingsPage = () => {
                             fontFamily: 'monospace',
                             padding: '3px 7px',
                             borderRadius: '4px',
-                            background: '#F1F5F9',
-                            color: '#0F172A'
+                            background: '#F5EFE6',
+                            color: '#2C1E18'
                           }}
                         >
                           {log.action}
                         </span>
                       </td>
                       <td>
-                        <div style={{ fontWeight: 700, fontSize: '12.5px', color: '#0F172A' }}>
+                        <div style={{ fontWeight: 700, fontSize: '12.5px', color: '#2C1E18' }}>
                           {log.actor?.name || 'Admin'}
                         </div>
-                        <div style={{ fontSize: '11px', color: '#64748B' }}>
+                        <div style={{ fontSize: '11px', color: '#7A6356' }}>
                           Role: {log.actor?.role || 'admin'}
                         </div>
                       </td>
                       <td>
-                        <div style={{ fontSize: '12.5px', fontWeight: 600, color: '#334155' }}>
-                          {log.resourceType}: <strong style={{ color: '#0F172A' }}>{log.resourceId}</strong>
+                        <div style={{ fontSize: '12.5px', fontWeight: 600, color: '#4A362C' }}>
+                          {log.resourceType}: <strong style={{ color: '#2C1E18' }}>{log.resourceId}</strong>
                         </div>
                       </td>
                       <td>
                         <div
                           style={{
                             fontSize: '11.5px',
-                            color: '#475569',
+                            color: '#5E463A',
                             maxWidth: '380px',
                             whiteSpace: 'nowrap',
                             overflow: 'hidden',
@@ -512,14 +512,14 @@ export const AdminSettingsPage = () => {
             <div
               style={{
                 padding: '12px 20px',
-                borderTop: '1px solid #E2E8F0',
+                borderTop: '1px solid #E9DDCC',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 fontSize: '13px'
               }}
             >
-              <span style={{ color: '#64748B' }}>
+              <span style={{ color: '#7A6356' }}>
                 Page {logsPagination.page} of {logsPagination.totalPages}
               </span>
               <div style={{ display: 'flex', gap: '8px' }}>

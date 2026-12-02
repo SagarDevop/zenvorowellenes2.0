@@ -21,7 +21,7 @@
   right: 0;
   width: 100%;
   height: 52px;
-  background-color: #2874F0;
+  background-color: #38251E;
   color: #FFFFFF;
   margin: 0;
   padding: 0;
@@ -147,7 +147,7 @@
 .fk-track-card {
   background: #FFFFFF;
   border-radius: 8px;
-  border: 1px solid #E5E7EB;
+  border: 1px solid #EFEAE1;
   padding: 14px 16px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
@@ -163,7 +163,7 @@
   width: 72px;
   height: 72px;
   border-radius: 6px;
-  border: 1px solid #E5E7EB;
+  border: 1px solid #EFEAE1;
   background: #FFFFFF;
   padding: 4px;
   flex-shrink: 0;
@@ -253,9 +253,9 @@
 }
 
 .fk-copy-chip {
-  background: #EFF6FF;
-  border: 1px solid #BFDBFE;
-  color: #2874F0;
+  background: #FAF3EC;
+  border: 1px solid #E9DDCC;
+  color: #38251E;
   font-size: 11px;
   font-weight: 600;
   padding: 2px 7px;
@@ -279,9 +279,9 @@
 }
 
 .fk-status-pill.CONFIRMED {
-  background: #EFF6FF;
-  color: #2874F0;
-  border: 1px solid #BFDBFE;
+  background: #FAF3EC;
+  color: #38251E;
+  border: 1px solid #E9DDCC;
 }
 
 .fk-status-pill.PROCESSING {
@@ -291,9 +291,9 @@
 }
 
 .fk-status-pill.SHIPPED {
-  background: #F5F3FF;
-  color: #7C3AED;
-  border: 1px solid #DDD6FE;
+  background: #FAF8F5;
+  color: #654332;
+  border: 1px solid #E9DDCC;
 }
 
 .fk-status-pill.DELIVERED {
@@ -362,7 +362,7 @@
   height: 20px;
   border-radius: 50%;
   background: #FFFFFF;
-  border: 2px solid #CBD5E1;
+  border: 2px solid #D8C9B8;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -379,16 +379,16 @@
 
 .fk-v-step-row.active .fk-v-indicator {
   background: #FFFFFF;
-  border: 2px solid #2874F0;
-  color: #2874F0;
-  box-shadow: 0 0 0 3px rgba(40, 116, 240, 0.18);
+  border: 2px solid #38251E;
+  color: #38251E;
+  box-shadow: 0 0 0 3px rgba(56, 37, 30, 0.18);
 }
 
 .fk-v-indicator-inner-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #2874F0;
+  background: #38251E;
 }
 
 .fk-v-step-row.cancelled .fk-v-indicator {
@@ -415,7 +415,7 @@
 }
 
 .fk-v-step-row.active .fk-v-step-name {
-  color: #2874F0;
+  color: #38251E;
 }
 
 .fk-v-step-row.pending .fk-v-step-name {
@@ -431,9 +431,9 @@
 
 .fk-v-step-note {
   font-size: 12px;
-  color: #475569;
+  color: #5E463A;
   margin-top: 3px;
-  background: #F8FAFC;
+  background: #FAF8F5;
   padding: 4px 8px;
   border-radius: 4px;
   display: inline-block;
@@ -441,8 +441,8 @@
 
 /* Courier AWB Strip */
 .fk-courier-strip {
-  background: #F8FAFC;
-  border: 1px solid #E2E8F0;
+  background: #FAF8F5;
+  border: 1px solid #E9DDCC;
   border-radius: 6px;
   padding: 10px 12px;
   margin-top: 10px;
@@ -455,13 +455,13 @@
 
 .fk-courier-left {
   font-size: 12.5px;
-  color: #334155;
+  color: #4A362C;
 }
 
 .fk-courier-track-link {
   font-size: 12px;
   font-weight: 700;
-  color: #2874F0;
+  color: #38251E;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -553,7 +553,7 @@
 .fk-action-btn-outline {
   width: 100%;
   background: #FFFFFF;
-  border: 1px solid #D1D5DB;
+  border: 1px solid #E2D6C5;
   color: #212121;
   padding: 11px 14px;
   border-radius: 8px;
@@ -570,26 +570,26 @@
 }
 
 .fk-action-btn-help {
-  background: #EFF6FF;
-  border-color: #BFDBFE;
-  color: #1D4ED8;
+  background: #FAF3EC;
+  border-color: #E9DDCC;
+  color: #2C1E18;
 }
 
 .fk-action-btn-help:hover {
-  background: #DBEAFE;
-  border-color: #2874F0;
-  color: #1E40AF;
+  background: #EFE6D8;
+  border-color: #38251E;
+  color: #2C1E18;
 }
 
 .fk-action-btn-explore {
   background: #FFFFFF;
-  border-color: #CBD5E1;
-  color: #1E293B;
+  border-color: #D8C9B8;
+  color: #30221C;
 }
 
 .fk-action-btn-explore:hover {
-  background: #F8FAFC;
-  border-color: #94A3B8;
+  background: #FAF8F5;
+  border-color: #8F7565;
 }
 
 /* Subtle cancel link in order card */
@@ -614,7 +614,7 @@
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: rgba(15, 23, 42, 0.65);
+  background: rgba(44, 30, 24, 0.65);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   display: flex;
@@ -660,7 +660,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 14px 18px;
-  background: #2874F0;
+  background: #38251E;
   color: #FFFFFF;
 }
 
@@ -697,7 +697,7 @@
 
 .fk-help-modal-sub {
   font-size: 11.5px;
-  color: #E0E7FF;
+  color: #F5EDE2;
   display: block;
   margin-top: 2px;
 }
@@ -734,8 +734,8 @@
   align-items: center;
   gap: 12px;
   padding: 10px 12px;
-  background: #F8FAFC;
-  border: 1px solid #E2E8F0;
+  background: #FAF8F5;
+  border: 1px solid #E9DDCC;
   border-radius: 8px;
 }
 
@@ -745,13 +745,13 @@
   object-fit: contain;
   border-radius: 6px;
   background: #FFFFFF;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #E9DDCC;
 }
 
 .fk-help-order-name {
   font-size: 13px;
   font-weight: 600;
-  color: #0F172A;
+  color: #2C1E18;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -759,7 +759,7 @@
 
 .fk-help-order-meta {
   font-size: 11.5px;
-  color: #64748B;
+  color: #7A6356;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -781,8 +781,8 @@
 
 .fk-help-status-tag.SHIPPED,
 .fk-help-status-tag.OUT_FOR_DELIVERY {
-  background: #EFF6FF;
-  color: #1D4ED8;
+  background: #FAF3EC;
+  color: #2C1E18;
 }
 
 .fk-help-status-tag.DELIVERED {
@@ -808,7 +808,7 @@
   gap: 12px;
   padding: 12px 14px;
   background: #FFFFFF;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #E9DDCC;
   border-radius: 10px;
   text-align: left;
   cursor: pointer;
@@ -817,8 +817,8 @@
 }
 
 .fk-help-topic-item:hover {
-  border-color: #2874F0;
-  background: #F8FAFC;
+  border-color: #38251E;
+  background: #FAF8F5;
   transform: translateX(2px);
 }
 
@@ -838,8 +838,8 @@
 }
 
 .fk-help-topic-icon-wrap.truck {
-  background: #EFF6FF;
-  color: #2874F0;
+  background: #FAF3EC;
+  color: #38251E;
 }
 
 .fk-help-topic-icon-wrap.address {
@@ -863,13 +863,13 @@
   justify-content: space-between;
   font-size: 13.5px;
   font-weight: 600;
-  color: #1E293B;
+  color: #30221C;
   gap: 8px;
 }
 
 .fk-help-topic-desc {
   font-size: 12px;
-  color: #64748B;
+  color: #7A6356;
   margin-top: 2px;
   line-height: 1.35;
 }
@@ -893,8 +893,8 @@
 }
 
 .fk-help-badge.neutral {
-  background: #F1F5F9;
-  color: #475569;
+  background: #F5EFE6;
+  color: #5E463A;
 }
 
 /* Subview container */
@@ -936,38 +936,38 @@
 .fk-help-label {
   font-size: 12.5px;
   font-weight: 700;
-  color: #1E293B;
+  color: #30221C;
 }
 
 .fk-help-select {
   width: 100%;
   padding: 10px 12px;
   border-radius: 8px;
-  border: 1px solid #CBD5E1;
+  border: 1px solid #D8C9B8;
   font-size: 13px;
-  color: #1E293B;
+  color: #30221C;
   background: #FFFFFF;
   outline: none;
 }
 
 .fk-help-select:focus {
-  border-color: #2874F0;
+  border-color: #38251E;
 }
 
 .fk-help-textarea {
   width: 100%;
   padding: 10px 12px;
   border-radius: 8px;
-  border: 1px solid #CBD5E1;
+  border: 1px solid #D8C9B8;
   font-size: 12.5px;
-  color: #1E293B;
+  color: #30221C;
   outline: none;
   resize: none;
   box-sizing: border-box;
 }
 
 .fk-help-textarea:focus {
-  border-color: #2874F0;
+  border-color: #38251E;
 }
 
 .fk-help-btn-row {
@@ -1002,8 +1002,8 @@
 .fk-help-lock-banner {
   text-align: center;
   padding: 16px 14px;
-  background: #F8FAFC;
-  border: 1px solid #E2E8F0;
+  background: #FAF8F5;
+  border: 1px solid #E9DDCC;
   border-radius: 12px;
 }
 
@@ -1022,19 +1022,19 @@
   margin: 0 0 6px 0;
   font-size: 16px;
   font-weight: 800;
-  color: #0F172A;
+  color: #2C1E18;
 }
 
 .fk-help-lock-desc {
   font-size: 13px;
-  color: #475569;
+  color: #5E463A;
   margin: 0 0 14px 0;
   line-height: 1.45;
 }
 
 .fk-help-lock-policy-box {
   background: #FFFFFF;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #E9DDCC;
   border-radius: 8px;
   padding: 12px 14px;
   text-align: left;
@@ -1042,7 +1042,7 @@
   flex-direction: column;
   gap: 10px;
   font-size: 12.5px;
-  color: #334155;
+  color: #4A362C;
   line-height: 1.45;
 }
 
@@ -1053,14 +1053,14 @@
 }
 
 .fk-point-dot {
-  color: #2874F0;
+  color: #38251E;
   font-size: 14px;
   line-height: 1;
 }
 
 /* Contact Channels */
 .fk-help-contact-section {
-  border-top: 1px solid #E2E8F0;
+  border-top: 1px solid #E9DDCC;
   padding-top: 14px;
   display: flex;
   flex-direction: column;
@@ -1070,7 +1070,7 @@
 .fk-help-contact-title {
   font-size: 12px;
   font-weight: 700;
-  color: #64748B;
+  color: #7A6356;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -1106,14 +1106,14 @@
 }
 
 .fk-help-contact-card.phone {
-  background: #EFF6FF;
-  border: 1px solid #BFDBFE;
-  color: #1E40AF;
+  background: #FAF3EC;
+  border: 1px solid #E9DDCC;
+  color: #2C1E18;
 }
 
 .fk-help-contact-card.phone:hover {
-  background: #DBEAFE;
-  border-color: #60A5FA;
+  background: #EFE6D8;
+  border-color: #A77B5B;
 }
 
 /* ==============================================================
@@ -1122,7 +1122,7 @@
 .fk-skeleton-card {
   background: #FFFFFF;
   border-radius: 8px;
-  border: 1px solid #E5E7EB;
+  border: 1px solid #EFEAE1;
   padding: 16px;
 }
 
@@ -1158,7 +1158,7 @@
 /* Orders List Skeleton in AccountPage */
 .fk-order-card-skeleton {
   background: #FFFFFF;
-  border: 1px solid #E5E7EB;
+  border: 1px solid #EFEAE1;
   border-radius: 8px;
   padding: 16px;
   display: flex;
@@ -1210,7 +1210,7 @@
   right: 0;
   width: 100%;
   height: 52px;
-  background: #2874F0;
+  background: #38251E;
   color: #FFFFFF;
   margin: 0;
   padding: 0;
@@ -1257,7 +1257,7 @@
 .asm-confirm-card {
   background: #FFFFFF;
   border-radius: 10px;
-  border: 1px solid #E5E7EB;
+  border: 1px solid #EFEAE1;
   padding: 16px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
@@ -1268,7 +1268,7 @@
   padding: 24px 18px 20px;
   background: #FFFFFF;
   border-radius: 10px;
-  border: 1px solid #E5E7EB;
+  border: 1px solid #EFEAE1;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
@@ -1294,13 +1294,13 @@
 .asm-celebrate-title {
   font-size: 18px;
   font-weight: 800;
-  color: #111827;
+  color: #2C1E18;
   margin: 0 0 6px 0;
 }
 
 .asm-celebrate-subtitle {
   font-size: 13px;
-  color: #6B7280;
+  color: #7A6356;
   margin: 0 0 14px 0;
   line-height: 1.45;
 }
@@ -1309,24 +1309,24 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #F8FAFC;
-  border: 1px solid #E2E8F0;
+  background: #FAF8F5;
+  border: 1px solid #E9DDCC;
   border-radius: 20px;
   padding: 5px 12px;
   font-size: 12.5px;
-  color: #334155;
+  color: #4A362C;
 }
 
 .asm-order-pill-code {
   font-weight: 800;
-  color: #2563EB;
+  color: #38251E;
   letter-spacing: 0.02em;
 }
 
 .asm-order-pill-btn {
-  background: #EFF6FF;
-  border: 1px solid #BFDBFE;
-  color: #2563EB;
+  background: #FAF3EC;
+  border: 1px solid #E9DDCC;
+  color: #38251E;
   padding: 2px 7px;
   border-radius: 4px;
   font-size: 11px;
@@ -1398,7 +1398,7 @@
   align-items: center;
   justify-content: space-between;
   padding-bottom: 10px;
-  border-bottom: 1px solid #F1F5F9;
+  border-bottom: 1px solid #F5EFE6;
   margin-bottom: 12px;
 }
 
@@ -1408,7 +1408,7 @@
   gap: 8px;
   font-size: 13.5px;
   font-weight: 700;
-  color: #1E293B;
+  color: #30221C;
   margin: 0;
 }
 
@@ -1416,20 +1416,20 @@
 .asm-address-name {
   font-size: 13.5px;
   font-weight: 700;
-  color: #0F172A;
+  color: #2C1E18;
   margin-bottom: 4px;
 }
 
 .asm-address-text {
   font-size: 12.5px;
-  color: #475569;
+  color: #5E463A;
   line-height: 1.5;
   margin: 0 0 8px 0;
 }
 
 .asm-address-phone {
   font-size: 12px;
-  color: #64748B;
+  color: #7A6356;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -1441,7 +1441,7 @@
   align-items: center;
   gap: 12px;
   padding: 10px 0;
-  border-bottom: 1px solid #F1F5F9;
+  border-bottom: 1px solid #F5EFE6;
 }
 
 .asm-item-row:last-child {
@@ -1456,7 +1456,7 @@
   max-width: 68px;
   max-height: 68px;
   border-radius: 8px;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #E9DDCC;
   background: #FFFFFF;
   padding: 4px;
   display: flex;
@@ -1483,7 +1483,7 @@
 .asm-item-name {
   font-size: 13px;
   font-weight: 600;
-  color: #0F172A;
+  color: #2C1E18;
   line-height: 1.35;
   margin: 0 0 4px 0;
   display: -webkit-box;
@@ -1494,15 +1494,15 @@
 
 .asm-item-submeta {
   font-size: 11.5px;
-  color: #64748B;
+  color: #7A6356;
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
 .asm-item-size-tag {
-  background: #F1F5F9;
-  color: #334155;
+  background: #F5EFE6;
+  color: #4A362C;
   padding: 1px 5px;
   border-radius: 4px;
   font-weight: 700;
@@ -1512,7 +1512,7 @@
 .asm-item-price-tag {
   font-size: 13.5px;
   font-weight: 700;
-  color: #0F172A;
+  color: #2C1E18;
   text-align: right;
   flex-shrink: 0;
 }
@@ -1523,7 +1523,7 @@
   justify-content: space-between;
   align-items: center;
   font-size: 13px;
-  color: #475569;
+  color: #5E463A;
   padding: 4px 0;
 }
 
@@ -1533,12 +1533,12 @@
 }
 
 .asm-price-row.total {
-  border-top: 1px dashed #E2E8F0;
+  border-top: 1px dashed #E9DDCC;
   padding-top: 10px;
   margin-top: 6px;
   font-size: 15px;
   font-weight: 800;
-  color: #0F172A;
+  color: #2C1E18;
 }
 
 /* Action Buttons Bar */
@@ -1552,7 +1552,7 @@
 .asm-btn-track {
   width: 100%;
   height: 46px;
-  background: #2874F0;
+  background: #38251E;
   color: #FFFFFF;
   border: none;
   border-radius: 8px;
@@ -1563,20 +1563,20 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  box-shadow: 0 2px 6px rgba(40, 116, 240, 0.25);
+  box-shadow: 0 2px 6px rgba(56, 37, 30, 0.25);
   transition: background 0.15s ease;
 }
 
 .asm-btn-track:hover {
-  background: #1D5FC9;
+  background: #2C1E18;
 }
 
 .asm-btn-shop {
   width: 100%;
   height: 42px;
   background: #FFFFFF;
-  color: #334155;
-  border: 1px solid #CBD5E1;
+  color: #4A362C;
+  border: 1px solid #D8C9B8;
   border-radius: 8px;
   font-size: 13.5px;
   font-weight: 600;
@@ -1589,8 +1589,8 @@
 }
 
 .asm-btn-shop:hover {
-  background: #F8FAFC;
-  border-color: #94A3B8;
-  color: #0F172A;
+  background: #FAF8F5;
+  border-color: #8F7565;
+  color: #2C1E18;
 }
 

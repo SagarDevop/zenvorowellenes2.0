@@ -493,7 +493,7 @@ export const CheckoutPage = () => {
             orderId: placedOrderId
           },
           theme: {
-            color: '#2874F0'
+            color: '#38251E'
           },
           modal: {
             ondismiss: function () {
@@ -598,14 +598,14 @@ export const CheckoutPage = () => {
         <div className="fk-checkout-body" style={{ padding: '16px' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', maxWidth: '800px', margin: '0 auto' }}>
             {/* Delivery address skeleton */}
-            <div className="fk-order-card-skeleton" style={{ padding: '16px', background: '#FFFFFF', borderRadius: '10px', border: '1px solid #E2E8F0' }}>
+            <div className="fk-order-card-skeleton" style={{ padding: '16px', background: '#FFFFFF', borderRadius: '10px', border: '1px solid #E9DDCC' }}>
               <div className="fk-sk-line skeleton-shimmer" style={{ width: '130px', height: '14px', marginBottom: '10px' }} />
               <div className="fk-sk-line skeleton-shimmer" style={{ width: '60%', height: '13px', marginBottom: '6px' }} />
               <div className="fk-sk-line skeleton-shimmer" style={{ width: '40%', height: '12px' }} />
             </div>
 
             {/* Item preview skeleton */}
-            <div className="fk-order-card-skeleton" style={{ padding: '16px', background: '#FFFFFF', borderRadius: '10px', border: '1px solid #E2E8F0' }}>
+            <div className="fk-order-card-skeleton" style={{ padding: '16px', background: '#FFFFFF', borderRadius: '10px', border: '1px solid #E9DDCC' }}>
               <div style={{ display: 'flex', gap: '14px' }}>
                 <div className="fk-sk-box skeleton-shimmer" style={{ width: '70px', height: '70px', borderRadius: '8px', flexShrink: 0 }} />
                 <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -617,7 +617,7 @@ export const CheckoutPage = () => {
             </div>
 
             {/* Price breakdown skeleton */}
-            <div className="fk-order-card-skeleton" style={{ padding: '16px', background: '#FFFFFF', borderRadius: '10px', border: '1px solid #E2E8F0' }}>
+            <div className="fk-order-card-skeleton" style={{ padding: '16px', background: '#FFFFFF', borderRadius: '10px', border: '1px solid #E9DDCC' }}>
               <div className="fk-sk-line skeleton-shimmer" style={{ width: '110px', height: '13px', marginBottom: '12px' }} />
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
                 <div className="fk-sk-line skeleton-shimmer" style={{ width: '90px', height: '12px' }} />
@@ -627,7 +627,7 @@ export const CheckoutPage = () => {
                 <div className="fk-sk-line skeleton-shimmer" style={{ width: '80px', height: '12px' }} />
                 <div className="fk-sk-line skeleton-shimmer" style={{ width: '40px', height: '12px' }} />
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: '8px', borderTop: '1px solid #F1F5F9' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: '8px', borderTop: '1px solid #F5EFE6' }}>
                 <div className="fk-sk-line skeleton-shimmer" style={{ width: '100px', height: '14px' }} />
                 <div className="fk-sk-line skeleton-shimmer" style={{ width: '60px', height: '14px' }} />
               </div>
@@ -730,7 +730,7 @@ export const CheckoutPage = () => {
           <div className="asm-confirm-card">
             <div className="asm-card-header">
               <h3 className="asm-card-header-title">
-                <ShoppingBag size={16} color="#2563EB" />
+                <ShoppingBag size={16} color="#38251E" />
                 <span>Items Ordered ({orderedList.length})</span>
               </h3>
               <span style={{ fontSize: '11.5px', color: '#16A34A', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
@@ -781,10 +781,10 @@ export const CheckoutPage = () => {
           <div className="asm-confirm-card">
             <div className="asm-card-header">
               <h3 className="asm-card-header-title">
-                <MapPin size={16} color="#2563EB" />
+                <MapPin size={16} color="#38251E" />
                 <span>Delivery Destination</span>
               </h3>
-              <span style={{ fontSize: '11px', fontWeight: 700, background: '#EFF6FF', color: '#2563EB', padding: '2px 7px', borderRadius: '4px' }}>
+              <span style={{ fontSize: '11px', fontWeight: 700, background: '#FAF3EC', color: '#38251E', padding: '2px 7px', borderRadius: '4px' }}>
                 {(address.type || 'HOME').toUpperCase()}
               </span>
             </div>
@@ -795,7 +795,7 @@ export const CheckoutPage = () => {
               {address.city}, {address.state} - <strong>{address.pincode}</strong>
             </p>
             <div className="asm-address-phone">
-              <Phone size={13} color="#64748B" />
+              <Phone size={13} color="#7A6356" />
               <span>Mobile: <strong>{address.phone}</strong></span>
             </div>
           </div>
@@ -804,10 +804,10 @@ export const CheckoutPage = () => {
           <div className="asm-confirm-card">
             <div className="asm-card-header">
               <h3 className="asm-card-header-title">
-                <CreditCard size={16} color="#2563EB" />
+                <CreditCard size={16} color="#38251E" />
                 <span>Payment Summary</span>
               </h3>
-              <span style={{ fontSize: '11.5px', fontWeight: 800, background: '#F1F5F9', color: '#334155', padding: '3px 8px', borderRadius: '6px' }}>
+              <span style={{ fontSize: '11.5px', fontWeight: 800, background: '#F5EFE6', color: '#4A362C', padding: '3px 8px', borderRadius: '6px' }}>
                 {paymentMethod === 'upi' ? 'UPI Instant Prepaid' : paymentMethod.toUpperCase()}
               </span>
             </div>
@@ -839,7 +839,7 @@ export const CheckoutPage = () => {
               </div>
               <div className="asm-price-row total">
                 <span>Total Amount:</span>
-                <span style={{ color: '#2563EB' }}>₹{pricingFinal}</span>
+                <span style={{ color: '#38251E' }}>₹{pricingFinal}</span>
               </div>
             </div>
           </div>
@@ -961,9 +961,9 @@ export const CheckoutPage = () => {
                             alignItems: 'center',
                             gap: '6px',
                             fontSize: '12.5px',
-                            color: '#2874F0',
-                            background: '#EFF6FF',
-                            border: '1px solid #BAE6FD',
+                            color: '#38251E',
+                            background: '#FAF3EC',
+                            border: '1px solid #E9DDCC',
                             padding: '7px 14px',
                             borderRadius: '6px',
                             cursor: 'pointer',
@@ -1055,9 +1055,9 @@ export const CheckoutPage = () => {
                     padding: '0 16px',
                     height: '42px',
                     borderRadius: '6px',
-                    border: '1px solid #CBD5E1',
+                    border: '1px solid #D8C9B8',
                     background: '#FFFFFF',
-                    color: '#475569',
+                    color: '#5E463A',
                     fontSize: '13px',
                     fontWeight: 600,
                     cursor: 'pointer'
@@ -1109,7 +1109,7 @@ export const CheckoutPage = () => {
                   </div>
 
                   <div className="fk-item-delivery-pill">
-                    <Truck size={12} color={isFreeDelivery ? "#15803D" : "#0284C7"} />
+                    <Truck size={12} color={isFreeDelivery ? "#15803D" : "#38251E"} />
                     <span>{isFreeDelivery ? 'Free Delivery' : 'Standard Delivery'} by {deliveryDate}</span>
                   </div>
 
@@ -1145,7 +1145,7 @@ export const CheckoutPage = () => {
         {/* 4. Dynamic Coupon & Offers Strip */}
         <section className="fk-checkout-card fk-coupon-card">
           <div className="fk-coupon-header">
-            <Tag size={16} color="#1C8E8F" />
+            <Tag size={16} color="#38251E" />
             <div className="fk-coupon-text-block">
               <strong>Coupons &amp; Offers</strong>
               {appliedCoupon ? (
@@ -1279,7 +1279,7 @@ export const CheckoutPage = () => {
               <div className="fk-opt-info">
                 <div className="fk-opt-title-row">
                   <strong>Credit / Debit / ATM Card</strong>
-                  <span style={{ fontSize: '10.5px', fontWeight: 700, background: '#EFF6FF', color: '#1D4ED8', padding: '2px 8px', borderRadius: '4px' }}>
+                  <span style={{ fontSize: '10.5px', fontWeight: 700, background: '#FAF3EC', color: '#2C1E18', padding: '2px 8px', borderRadius: '4px' }}>
                     CARDS &amp; EMI
                   </span>
                 </div>
@@ -1298,7 +1298,7 @@ export const CheckoutPage = () => {
               <div className="fk-opt-info">
                 <div className="fk-opt-title-row">
                   <strong>Net Banking</strong>
-                  <span style={{ fontSize: '10.5px', fontWeight: 700, background: '#EFF6FF', color: '#1D4ED8', padding: '2px 8px', borderRadius: '4px' }}>
+                  <span style={{ fontSize: '10.5px', fontWeight: 700, background: '#FAF3EC', color: '#2C1E18', padding: '2px 8px', borderRadius: '4px' }}>
                     ALL BANKS
                   </span>
                 </div>
@@ -1346,7 +1346,7 @@ export const CheckoutPage = () => {
                   <span className="fk-striked">₹{standardDeliveryFee}</span> FREE
                 </span>
               ) : (
-                <span style={{ fontWeight: 700, color: '#0F172A' }}>₹{standardDeliveryFee}</span>
+                <span style={{ fontWeight: 700, color: '#2C1E18' }}>₹{standardDeliveryFee}</span>
               )}
             </div>
 
@@ -1370,7 +1370,7 @@ export const CheckoutPage = () => {
 
         {/* 7. Flipkart Safe & Secure Guarantee */}
         <div className="fk-secure-assurance">
-          <ShieldCheck size={20} color="#1C8E8F" />
+          <ShieldCheck size={20} color="#38251E" />
           <div className="fk-secure-assurance-text">
             <strong>Safe and Secure Payments. 100% Authentic Products.</strong>
             <span>Directly dispatched from ZENVORO Wellness Maison</span>
@@ -1382,12 +1382,12 @@ export const CheckoutPage = () => {
           marginTop: '16px',
           marginBottom: '20px',
           padding: '12px 14px',
-          background: '#F8FAFC',
+          background: '#FAF8F5',
           borderRadius: '8px',
-          border: '1px solid #E2E8F0',
+          border: '1px solid #E9DDCC',
           fontSize: '12px',
           lineHeight: '1.5',
-          color: '#475569',
+          color: '#5E463A',
           textAlign: 'center'
         }}>
           By placing your order, you agree to ZENVORO's{' '}
@@ -1395,7 +1395,7 @@ export const CheckoutPage = () => {
             to="/terms-and-conditions"
             target="_blank"
             rel="noopener noreferrer"
-            style={{ color: '#1C8E8F', fontWeight: 600, textDecoration: 'underline' }}
+            style={{ color: '#38251E', fontWeight: 600, textDecoration: 'underline' }}
           >
             Terms &amp; Conditions
           </Link>{' '}
@@ -1404,7 +1404,7 @@ export const CheckoutPage = () => {
             to="/refund-policy"
             target="_blank"
             rel="noopener noreferrer"
-            style={{ color: '#1C8E8F', fontWeight: 600, textDecoration: 'underline' }}
+            style={{ color: '#38251E', fontWeight: 600, textDecoration: 'underline' }}
           >
             Refund &amp; Return Policy
           </Link>

@@ -376,7 +376,7 @@ export const AdminPoliciesPage = () => {
       </div>
 
       {/* Primary Tab Navigation */}
-      <div style={{ display: 'flex', gap: '8px', borderBottom: '1px solid #E2E8F0', marginBottom: '24px' }}>
+      <div style={{ display: 'flex', gap: '8px', borderBottom: '1px solid #E9DDCC', marginBottom: '24px' }}>
         <button
           type="button"
           onClick={() => setActiveTab('policies')}
@@ -384,8 +384,8 @@ export const AdminPoliciesPage = () => {
             padding: '10px 18px',
             background: 'none',
             border: 'none',
-            borderBottom: activeTab === 'policies' ? '2px solid #2563EB' : '2px solid transparent',
-            color: activeTab === 'policies' ? '#2563EB' : '#64748B',
+            borderBottom: activeTab === 'policies' ? '2px solid #38251E' : '2px solid transparent',
+            color: activeTab === 'policies' ? '#38251E' : '#7A6356',
             fontWeight: activeTab === 'policies' ? 700 : 500,
             fontSize: '14px',
             cursor: 'pointer',
@@ -405,8 +405,8 @@ export const AdminPoliciesPage = () => {
             padding: '10px 18px',
             background: 'none',
             border: 'none',
-            borderBottom: activeTab === 'consents' ? '2px solid #2563EB' : '2px solid transparent',
-            color: activeTab === 'consents' ? '#2563EB' : '#64748B',
+            borderBottom: activeTab === 'consents' ? '2px solid #38251E' : '2px solid transparent',
+            color: activeTab === 'consents' ? '#38251E' : '#7A6356',
             fontWeight: activeTab === 'consents' ? 700 : 500,
             fontSize: '14px',
             cursor: 'pointer',
@@ -426,20 +426,20 @@ export const AdminPoliciesPage = () => {
       {activeTab === 'policies' && (
         <div>
           {loadingOverview ? (
-            <div style={{ textAlign: 'center', padding: '60px 20px', color: '#64748B' }}>
-              <div style={{ width: '28px', height: '28px', border: '3px solid #E2E8F0', borderTopColor: '#2563EB', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 12px auto' }} />
+            <div style={{ textAlign: 'center', padding: '60px 20px', color: '#7A6356' }}>
+              <div style={{ width: '28px', height: '28px', border: '3px solid #E9DDCC', borderTopColor: '#38251E', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 12px auto' }} />
               Loading policy publication states...
             </div>
           ) : (
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '20px' }}>
               {overview.map((item) => (
                 <div key={item.policyType} className="admin-card" style={{ display: 'flex', flexDirection: 'column' }}>
-                  <div className="admin-card-header" style={{ padding: '18px 20px', borderBottom: '1px solid #F1F5F9' }}>
+                  <div className="admin-card-header" style={{ padding: '18px 20px', borderBottom: '1px solid #F5EFE6' }}>
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-                        <span style={{ fontSize: '15px', fontWeight: 700, color: '#0F172A' }}>{item.title}</span>
+                        <span style={{ fontSize: '15px', fontWeight: 700, color: '#2C1E18' }}>{item.title}</span>
                       </div>
-                      <span style={{ fontSize: '11px', fontFamily: 'monospace', color: '#64748B', background: '#F1F5F9', padding: '2px 6px', borderRadius: '4px' }}>
+                      <span style={{ fontSize: '11px', fontFamily: 'monospace', color: '#7A6356', background: '#F5EFE6', padding: '2px 6px', borderRadius: '4px' }}>
                         {item.policyType}
                       </span>
                     </div>
@@ -478,24 +478,24 @@ export const AdminPoliciesPage = () => {
                     </div>
                   </div>
 
-                  <div style={{ padding: '18px 20px', flex: 1, display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '12.5px', color: '#475569' }}>
+                  <div style={{ padding: '18px 20px', flex: 1, display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '12.5px', color: '#5E463A' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <Clock size={14} color="#64748B" />
+                      <Clock size={14} color="#7A6356" />
                       <span>
                         Published: <strong>{formatDate(item.currentPublished?.publishedAt)}</strong>
                       </span>
                     </div>
 
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <User size={14} color="#64748B" />
+                      <User size={14} color="#7A6356" />
                       <span>
                         Publisher: <strong>{item.currentPublished?.publishedBy?.name || item.currentPublished?.publishedBy?.email || 'ZENVORO Legal Compliance'}</strong>
                       </span>
                     </div>
 
                     {item.currentPublished?.summary && (
-                      <div style={{ background: '#F8FAFC', padding: '8px 10px', borderRadius: '6px', border: '1px solid #E2E8F0', fontSize: '11.5px' }}>
-                        <span style={{ color: '#64748B', display: 'block', fontWeight: 600, marginBottom: '2px' }}>Changelog:</span>
+                      <div style={{ background: '#FAF8F5', padding: '8px 10px', borderRadius: '6px', border: '1px solid #E9DDCC', fontSize: '11.5px' }}>
+                        <span style={{ color: '#7A6356', display: 'block', fontWeight: 600, marginBottom: '2px' }}>Changelog:</span>
                         {item.currentPublished.summary}
                       </div>
                     )}
@@ -505,8 +505,8 @@ export const AdminPoliciesPage = () => {
                   <div
                     style={{
                       padding: '14px 20px',
-                      background: '#F8FAFC',
-                      borderTop: '1px solid #F1F5F9',
+                      background: '#FAF8F5',
+                      borderTop: '1px solid #F5EFE6',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
@@ -562,7 +562,7 @@ export const AdminPoliciesPage = () => {
           <div className="admin-card-header" style={{ padding: '16px 20px', display: 'flex', flexWrap: 'wrap', gap: '14px', alignItems: 'center', justifyContent: 'space-between' }}>
             <div>
               <div className="admin-card-title">Immutable Customer Consent Log</div>
-              <p style={{ fontSize: '12px', color: '#64748B', margin: '2px 0 0 0' }}>
+              <p style={{ fontSize: '12px', color: '#7A6356', margin: '2px 0 0 0' }}>
                 Server-validated UTC records capturing policy acceptance upon Signup and Checkout.
               </p>
             </div>
@@ -589,9 +589,9 @@ export const AdminPoliciesPage = () => {
           </div>
 
           {/* Filter Bar */}
-          <div style={{ padding: '14px 20px', background: '#F8FAFC', borderBottom: '1px solid #E2E8F0', display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
-            <div style={{ display: 'flex', alignItems: 'center', background: '#FFFFFF', border: '1px solid #CBD5E1', borderRadius: '6px', padding: '6px 10px', minWidth: '220px', flex: '1 1 200px' }}>
-              <Search size={14} color="#94A3B8" style={{ marginRight: '8px' }} />
+          <div style={{ padding: '14px 20px', background: '#FAF8F5', borderBottom: '1px solid #E9DDCC', display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
+            <div style={{ display: 'flex', alignItems: 'center', background: '#FFFFFF', border: '1px solid #D8C9B8', borderRadius: '6px', padding: '6px 10px', minWidth: '220px', flex: '1 1 200px' }}>
+              <Search size={14} color="#8F7565" style={{ marginRight: '8px' }} />
               <input
                 type="text"
                 placeholder="Search by customer email..."
@@ -639,21 +639,21 @@ export const AdminPoliciesPage = () => {
               <tbody>
                 {loadingConsents && consentRecords.length === 0 ? (
                   <tr>
-                    <td colSpan="6" style={{ textAlign: 'center', padding: '36px', color: '#64748B' }}>
-                      <div style={{ width: '24px', height: '24px', border: '3px solid #E2E8F0', borderTopColor: '#2563EB', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 10px auto' }} />
+                    <td colSpan="6" style={{ textAlign: 'center', padding: '36px', color: '#7A6356' }}>
+                      <div style={{ width: '24px', height: '24px', border: '3px solid #E9DDCC', borderTopColor: '#38251E', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 10px auto' }} />
                       Loading consent audit records...
                     </td>
                   </tr>
                 ) : consentRecords.length === 0 ? (
                   <tr>
-                    <td colSpan="6" style={{ textAlign: 'center', padding: '40px', color: '#64748B' }}>
+                    <td colSpan="6" style={{ textAlign: 'center', padding: '40px', color: '#7A6356' }}>
                       No consent records found matching criteria.
                     </td>
                   </tr>
                 ) : (
                   consentRecords.map((record) => (
                     <tr key={record._id}>
-                      <td style={{ fontSize: '12px', color: '#475569', whiteSpace: 'nowrap' }}>
+                      <td style={{ fontSize: '12px', color: '#5E463A', whiteSpace: 'nowrap' }}>
                         {formatDate(record.timestamp || record.createdAt)}
                       </td>
                       <td>
@@ -663,16 +663,16 @@ export const AdminPoliciesPage = () => {
                             fontSize: '11px',
                             padding: '3px 7px',
                             borderRadius: '4px',
-                            background: record.consentType === 'SIGNUP' ? '#ECFDF5' : '#EFF6FF',
-                            color: record.consentType === 'SIGNUP' ? '#047857' : '#1D4ED8',
-                            border: `1px solid ${record.consentType === 'SIGNUP' ? '#A7F3D0' : '#BFDBFE'}`
+                            background: record.consentType === 'SIGNUP' ? '#ECFDF5' : '#FAF3EC',
+                            color: record.consentType === 'SIGNUP' ? '#047857' : '#2C1E18',
+                            border: `1px solid ${record.consentType === 'SIGNUP' ? '#A7F3D0' : '#E9DDCC'}`
                           }}
                         >
                           {record.consentType}
                         </span>
                       </td>
                       <td>
-                        <div style={{ fontWeight: 600, fontSize: '13px', color: '#0F172A' }}>
+                        <div style={{ fontWeight: 600, fontSize: '13px', color: '#2C1E18' }}>
                           {record.userEmail || (record.user?.email) || 'Anonymous'}
                         </div>
                       </td>
@@ -685,8 +685,8 @@ export const AdminPoliciesPage = () => {
                                 fontSize: '10.5px',
                                 fontFamily: 'monospace',
                                 padding: '2px 5px',
-                                background: '#F1F5F9',
-                                color: '#334155',
+                                background: '#F5EFE6',
+                                color: '#4A362C',
                                 borderRadius: '3px'
                               }}
                             >
@@ -699,16 +699,16 @@ export const AdminPoliciesPage = () => {
                         {record.orderId ? (
                           <Link
                             to={`/admin/orders`}
-                            style={{ fontSize: '12.5px', fontWeight: 600, color: '#2563EB', textDecoration: 'underline' }}
+                            style={{ fontSize: '12.5px', fontWeight: 600, color: '#38251E', textDecoration: 'underline' }}
                           >
                             {record.orderId}
                           </Link>
                         ) : (
-                          <span style={{ color: '#94A3B8', fontSize: '12px' }}>N/A (Signup)</span>
+                          <span style={{ color: '#8F7565', fontSize: '12px' }}>N/A (Signup)</span>
                         )}
                       </td>
                       <td>
-                        <div style={{ fontSize: '11.5px', color: '#64748B' }}>
+                        <div style={{ fontSize: '11.5px', color: '#7A6356' }}>
                           <div>{record.ipAddress || '127.0.0.1'}</div>
                           <div
                             style={{
@@ -717,7 +717,7 @@ export const AdminPoliciesPage = () => {
                               textOverflow: 'ellipsis',
                               whiteSpace: 'nowrap',
                               fontSize: '10.5px',
-                              color: '#94A3B8'
+                              color: '#8F7565'
                             }}
                             title={record.userAgent}
                           >
@@ -737,14 +737,14 @@ export const AdminPoliciesPage = () => {
             <div
               style={{
                 padding: '12px 20px',
-                borderTop: '1px solid #E2E8F0',
+                borderTop: '1px solid #E9DDCC',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 fontSize: '13px'
               }}
             >
-              <span style={{ color: '#64748B' }}>
+              <span style={{ color: '#7A6356' }}>
                 Page {consentPagination.page} of {consentPagination.totalPages} ({consentPagination.total} total records)
               </span>
               <div style={{ display: 'flex', gap: '8px' }}>
@@ -776,7 +776,7 @@ export const AdminPoliciesPage = () => {
           style={{
             position: 'fixed',
             inset: 0,
-            backgroundColor: 'rgba(15, 23, 42, 0.65)',
+            backgroundColor: 'rgba(44, 30, 24, 0.65)',
             zIndex: 100,
             display: 'flex',
             alignItems: 'center',
@@ -800,23 +800,23 @@ export const AdminPoliciesPage = () => {
             <div
               style={{
                 padding: '16px 24px',
-                borderBottom: '1px solid #E2E8F0',
+                borderBottom: '1px solid #E9DDCC',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between'
               }}
             >
               <div>
-                <h3 style={{ margin: 0, fontSize: '17px', fontWeight: 700, color: '#0F172A' }}>
+                <h3 style={{ margin: 0, fontSize: '17px', fontWeight: 700, color: '#2C1E18' }}>
                   {editorData.title} – Revision Editor
                 </h3>
-                <span style={{ fontSize: '12px', color: '#64748B' }}>
+                <span style={{ fontSize: '12px', color: '#7A6356' }}>
                   Drafts are private until published. Published versions become legally immutable.
                 </span>
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <div style={{ display: 'flex', background: '#F1F5F9', padding: '3px', borderRadius: '6px' }}>
+                <div style={{ display: 'flex', background: '#F5EFE6', padding: '3px', borderRadius: '6px' }}>
                   <button
                     type="button"
                     onClick={() => setEditorMode('edit')}
@@ -827,7 +827,7 @@ export const AdminPoliciesPage = () => {
                       border: 'none',
                       borderRadius: '4px',
                       background: editorMode === 'edit' ? '#FFFFFF' : 'transparent',
-                      color: editorMode === 'edit' ? '#0F172A' : '#64748B',
+                      color: editorMode === 'edit' ? '#2C1E18' : '#7A6356',
                       cursor: 'pointer',
                       boxShadow: editorMode === 'edit' ? '0 1px 3px rgba(0,0,0,0.1)' : 'none'
                     }}
@@ -844,7 +844,7 @@ export const AdminPoliciesPage = () => {
                       border: 'none',
                       borderRadius: '4px',
                       background: editorMode === 'preview' ? '#FFFFFF' : 'transparent',
-                      color: editorMode === 'preview' ? '#0F172A' : '#64748B',
+                      color: editorMode === 'preview' ? '#2C1E18' : '#7A6356',
                       cursor: 'pointer',
                       boxShadow: editorMode === 'preview' ? '0 1px 3px rgba(0,0,0,0.1)' : 'none'
                     }}
@@ -856,7 +856,7 @@ export const AdminPoliciesPage = () => {
                 <button
                   type="button"
                   onClick={() => setEditorModalOpen(false)}
-                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748B', padding: '4px' }}
+                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#7A6356', padding: '4px' }}
                 >
                   <X size={20} />
                 </button>
@@ -896,7 +896,7 @@ export const AdminPoliciesPage = () => {
                     <label className="admin-form-label" style={{ margin: 0 }}>
                       Policy Body Content (Markdown Supported)
                     </label>
-                    <span style={{ fontSize: '11.5px', color: '#64748B' }}>
+                    <span style={{ fontSize: '11.5px', color: '#7A6356' }}>
                       {wordCount} words | {charCount} characters
                     </span>
                   </div>
@@ -916,7 +916,7 @@ export const AdminPoliciesPage = () => {
               ) : (
                 <div
                   style={{
-                    border: '1px solid #E2E8F0',
+                    border: '1px solid #E9DDCC',
                     borderRadius: '8px',
                     padding: '24px',
                     background: '#FAFAFA',
@@ -925,13 +925,13 @@ export const AdminPoliciesPage = () => {
                     overflowY: 'auto',
                     fontSize: '14px',
                     lineHeight: '1.7',
-                    color: '#1E293B',
+                    color: '#30221C',
                     whiteSpace: 'pre-wrap'
                   }}
                 >
-                  <div style={{ marginBottom: '16px', paddingBottom: '12px', borderBottom: '1px solid #E2E8F0' }}>
-                    <h2 style={{ margin: '0 0 6px 0', fontSize: '20px', color: '#0F172A' }}>{editorData.title}</h2>
-                    <span style={{ fontSize: '12px', color: '#64748B' }}>Version Preview v{editorData.version}</span>
+                  <div style={{ marginBottom: '16px', paddingBottom: '12px', borderBottom: '1px solid #E9DDCC' }}>
+                    <h2 style={{ margin: '0 0 6px 0', fontSize: '20px', color: '#2C1E18' }}>{editorData.title}</h2>
+                    <span style={{ fontSize: '12px', color: '#7A6356' }}>Version Preview v{editorData.version}</span>
                   </div>
                   {editorData.content}
                 </div>
@@ -942,8 +942,8 @@ export const AdminPoliciesPage = () => {
             <div
               style={{
                 padding: '16px 24px',
-                borderTop: '1px solid #E2E8F0',
-                background: '#F8FAFC',
+                borderTop: '1px solid #E9DDCC',
+                background: '#FAF8F5',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between'
@@ -992,7 +992,7 @@ export const AdminPoliciesPage = () => {
           style={{
             position: 'fixed',
             inset: 0,
-            backgroundColor: 'rgba(15, 23, 42, 0.75)',
+            backgroundColor: 'rgba(44, 30, 24, 0.75)',
             zIndex: 110,
             display: 'flex',
             alignItems: 'center',
@@ -1015,17 +1015,17 @@ export const AdminPoliciesPage = () => {
                 <AlertTriangle size={24} />
               </div>
               <div>
-                <h3 style={{ margin: '0 0 6px 0', fontSize: '17px', fontWeight: 700, color: '#0F172A' }}>
+                <h3 style={{ margin: '0 0 6px 0', fontSize: '17px', fontWeight: 700, color: '#2C1E18' }}>
                   Publish Policy Version v{editorData.version}?
                 </h3>
-                <p style={{ margin: 0, fontSize: '13px', color: '#64748B', lineHeight: '1.5' }}>
+                <p style={{ margin: 0, fontSize: '13px', color: '#7A6356', lineHeight: '1.5' }}>
                   Publishing makes this version immediately active on the live website and <strong>strictly immutable</strong>.
                   All future signups and customer checkout orders will bind to this exact version.
                 </p>
               </div>
             </div>
 
-            <div style={{ background: '#F8FAFC', padding: '12px 14px', borderRadius: '8px', border: '1px solid #E2E8F0', marginBottom: '18px', fontSize: '12.5px', color: '#334155' }}>
+            <div style={{ background: '#FAF8F5', padding: '12px 14px', borderRadius: '8px', border: '1px solid #E9DDCC', marginBottom: '18px', fontSize: '12.5px', color: '#4A362C' }}>
               <div><strong>Policy:</strong> {editorData.title}</div>
               <div style={{ marginTop: '4px' }}><strong>Target Version:</strong> v{editorData.version}</div>
               <div style={{ marginTop: '4px' }}><strong>Effective Date:</strong> Immediately upon publication</div>
@@ -1039,7 +1039,7 @@ export const AdminPoliciesPage = () => {
                 cursor: 'pointer',
                 marginBottom: '22px',
                 fontSize: '12.5px',
-                color: '#1E293B',
+                color: '#30221C',
                 lineHeight: '1.5'
               }}
             >
@@ -1047,7 +1047,7 @@ export const AdminPoliciesPage = () => {
                 type="checkbox"
                 checked={publishConsentChecked}
                 onChange={(e) => setPublishConsentChecked(e.target.checked)}
-                style={{ marginTop: '3px', cursor: 'pointer', accentColor: '#2563EB', width: '16px', height: '16px' }}
+                style={{ marginTop: '3px', cursor: 'pointer', accentColor: '#38251E', width: '16px', height: '16px' }}
               />
               <span>
                 I confirm that this policy revision has been legally reviewed, fulfills payment gateway requirements, and should supersede the currently active published version.
@@ -1069,8 +1069,8 @@ export const AdminPoliciesPage = () => {
                 disabled={!publishConsentChecked || publishing}
                 className="admin-btn admin-btn-primary"
                 style={{
-                  background: !publishConsentChecked || publishing ? '#94A3B8' : '#059669',
-                  borderColor: !publishConsentChecked || publishing ? '#94A3B8' : '#059669'
+                  background: !publishConsentChecked || publishing ? '#8F7565' : '#059669',
+                  borderColor: !publishConsentChecked || publishing ? '#8F7565' : '#059669'
                 }}
               >
                 {publishing ? 'Publishing...' : 'Confirm & Publish'}
@@ -1088,7 +1088,7 @@ export const AdminPoliciesPage = () => {
           style={{
             position: 'fixed',
             inset: 0,
-            backgroundColor: 'rgba(15, 23, 42, 0.65)',
+            backgroundColor: 'rgba(44, 30, 24, 0.65)',
             zIndex: 100,
             display: 'flex',
             alignItems: 'center',
@@ -1108,19 +1108,19 @@ export const AdminPoliciesPage = () => {
               boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.2)'
             }}
           >
-            <div style={{ padding: '16px 24px', borderBottom: '1px solid #E2E8F0', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div style={{ padding: '16px 24px', borderBottom: '1px solid #E9DDCC', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <div>
-                <h3 style={{ margin: 0, fontSize: '17px', fontWeight: 700, color: '#0F172A' }}>
+                <h3 style={{ margin: 0, fontSize: '17px', fontWeight: 700, color: '#2C1E18' }}>
                   Version Audit History
                 </h3>
-                <span style={{ fontSize: '12px', color: '#64748B' }}>
+                <span style={{ fontSize: '12px', color: '#7A6356' }}>
                   Policy: <strong>{activePolicyType}</strong>
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setHistoryModalOpen(false)}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748B' }}
+                style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#7A6356' }}
               >
                 <X size={20} />
               </button>
@@ -1128,9 +1128,9 @@ export const AdminPoliciesPage = () => {
 
             <div style={{ padding: '20px 24px', overflowY: 'auto', flex: 1 }}>
               {loadingHistory ? (
-                <div style={{ textAlign: 'center', padding: '40px', color: '#64748B' }}>Loading versions...</div>
+                <div style={{ textAlign: 'center', padding: '40px', color: '#7A6356' }}>Loading versions...</div>
               ) : versionHistory.length === 0 ? (
-                <div style={{ textAlign: 'center', padding: '40px', color: '#64748B' }}>No historical versions found.</div>
+                <div style={{ textAlign: 'center', padding: '40px', color: '#7A6356' }}>No historical versions found.</div>
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                   {versionHistory.map((ver) => (
@@ -1138,7 +1138,7 @@ export const AdminPoliciesPage = () => {
                       key={ver._id}
                       style={{
                         padding: '14px 16px',
-                        border: '1px solid #E2E8F0',
+                        border: '1px solid #E9DDCC',
                         borderRadius: '8px',
                         background: ver.isCurrentPublished ? '#F0FDF4' : '#FFFFFF',
                         display: 'flex',
@@ -1148,21 +1148,21 @@ export const AdminPoliciesPage = () => {
                     >
                       <div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-                          <strong style={{ fontSize: '14px', color: '#0F172A' }}>Version {ver.version}</strong>
+                          <strong style={{ fontSize: '14px', color: '#2C1E18' }}>Version {ver.version}</strong>
                           {ver.isCurrentPublished && (
                             <span style={{ fontSize: '10.5px', fontWeight: 700, background: '#DCFCE7', color: '#166534', padding: '2px 6px', borderRadius: '4px' }}>
                               CURRENT LIVE
                             </span>
                           )}
-                          <span style={{ fontSize: '10.5px', background: '#F1F5F9', color: '#64748B', padding: '2px 6px', borderRadius: '4px' }}>
+                          <span style={{ fontSize: '10.5px', background: '#F5EFE6', color: '#7A6356', padding: '2px 6px', borderRadius: '4px' }}>
                             {ver.status}
                           </span>
                         </div>
-                        <div style={{ fontSize: '12px', color: '#64748B' }}>
+                        <div style={{ fontSize: '12px', color: '#7A6356' }}>
                           Published on {formatDate(ver.publishedAt || ver.createdAt)} by {ver.publishedBy?.name || ver.publishedBy?.email || 'Admin'}
                         </div>
                         {ver.summary && (
-                          <div style={{ fontSize: '11.5px', color: '#475569', marginTop: '4px' }}>
+                          <div style={{ fontSize: '11.5px', color: '#5E463A', marginTop: '4px' }}>
                             Summary: {ver.summary}
                           </div>
                         )}
@@ -1184,15 +1184,15 @@ export const AdminPoliciesPage = () => {
 
               {/* Readonly Historical Version Inspection */}
               {selectedHistoricalVersion && (
-                <div style={{ marginTop: '20px', borderTop: '2px dashed #CBD5E1', paddingTop: '16px' }}>
+                <div style={{ marginTop: '20px', borderTop: '2px dashed #D8C9B8', paddingTop: '16px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-                    <strong style={{ fontSize: '13.5px', color: '#0F172A' }}>
+                    <strong style={{ fontSize: '13.5px', color: '#2C1E18' }}>
                       Historical Content: v{selectedHistoricalVersion.version}
                     </strong>
                     <button
                       type="button"
                       onClick={() => setSelectedHistoricalVersion(null)}
-                      style={{ fontSize: '12px', color: '#2563EB', background: 'none', border: 'none', cursor: 'pointer' }}
+                      style={{ fontSize: '12px', color: '#38251E', background: 'none', border: 'none', cursor: 'pointer' }}
                     >
                       Close Preview
                     </button>
@@ -1200,15 +1200,15 @@ export const AdminPoliciesPage = () => {
                   <div
                     style={{
                       padding: '16px',
-                      background: '#F8FAFC',
-                      border: '1px solid #E2E8F0',
+                      background: '#FAF8F5',
+                      border: '1px solid #E9DDCC',
                       borderRadius: '8px',
                       maxHeight: '260px',
                       overflowY: 'auto',
                       fontSize: '13px',
                       lineHeight: '1.6',
                       whiteSpace: 'pre-wrap',
-                      color: '#334155'
+                      color: '#4A362C'
                     }}
                   >
                     {selectedHistoricalVersion.content}
@@ -1217,7 +1217,7 @@ export const AdminPoliciesPage = () => {
               )}
             </div>
 
-            <div style={{ padding: '14px 24px', borderTop: '1px solid #E2E8F0', background: '#F8FAFC', textAlign: 'right' }}>
+            <div style={{ padding: '14px 24px', borderTop: '1px solid #E9DDCC', background: '#FAF8F5', textAlign: 'right' }}>
               <button
                 type="button"
                 onClick={() => setHistoryModalOpen(false)}

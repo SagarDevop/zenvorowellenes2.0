@@ -31,7 +31,7 @@ export const ProtectedRoute = ({ children }) => {
             borderRadius: '50%'
           }}
         />
-        <span style={{ fontSize: '13px', color: '#64748B', fontWeight: 600 }}>
+        <span style={{ fontSize: '13px', color: '#7A6356', fontWeight: 600 }}>
           Verifying security credentials...
         </span>
       </div>

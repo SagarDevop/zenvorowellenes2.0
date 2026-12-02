@@ -207,7 +207,7 @@ export const AddressSelectModal = ({ isOpen, onClose }) => {
         {/* Header */}
         <div className="addr-modal-header">
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <MapPin size={20} color="#2874F0" />
+            <MapPin size={20} color="#38251E" />
             <h3 className="addr-modal-title">Select Delivery Location</h3>
           </div>
           <button type="button" className="addr-modal-close-btn" onClick={onClose} aria-label="Close">
@@ -220,7 +220,7 @@ export const AddressSelectModal = ({ isOpen, onClose }) => {
           {/* User has saved addresses */}
           {user && addresses.length > 0 && !showAddForm && (
             <div className="addr-modal-list">
-              <div style={{ fontSize: '12px', fontWeight: 700, color: '#64748B', textTransform: 'uppercase', marginBottom: '8px' }}>
+              <div style={{ fontSize: '12px', fontWeight: 700, color: '#7A6356', textTransform: 'uppercase', marginBottom: '8px' }}>
                 Your Saved Addresses
               </div>
 
@@ -275,8 +275,8 @@ export const AddressSelectModal = ({ isOpen, onClose }) => {
 
           {/* User has NO saved addresses */}
           {user && addresses.length === 0 && !showAddForm && (
-            <div style={{ textAlign: 'center', padding: '16px 0', borderBottom: '1px solid #E2E8F0', marginBottom: '16px' }}>
-              <p style={{ fontSize: '13px', color: '#64748B', marginBottom: '12px' }}>
+            <div style={{ textAlign: 'center', padding: '16px 0', borderBottom: '1px solid #E9DDCC', marginBottom: '16px' }}>
+              <p style={{ fontSize: '13px', color: '#7A6356', marginBottom: '12px' }}>
                 You don't have any saved delivery address yet.
               </p>
               <button
@@ -307,11 +307,11 @@ export const AddressSelectModal = ({ isOpen, onClose }) => {
           {showAddForm && (
             <div className="addr-modal-add-form">
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
-                <strong style={{ fontSize: '14px', color: '#0F172A' }}>New Delivery Address</strong>
+                <strong style={{ fontSize: '14px', color: '#2C1E18' }}>New Delivery Address</strong>
                 <button
                   type="button"
                   onClick={() => setShowAddForm(false)}
-                  style={{ background: 'none', border: 'none', color: '#2874F0', fontSize: '12px', fontWeight: 700, cursor: 'pointer' }}
+                  style={{ background: 'none', border: 'none', color: '#38251E', fontSize: '12px', fontWeight: 700, cursor: 'pointer' }}
                 >
                   Back to List
                 </button>
@@ -355,7 +355,7 @@ export const AddressSelectModal = ({ isOpen, onClose }) => {
                       required
                     />
                     {detectingFormPin && (
-                      <span style={{ position: 'absolute', right: '10px', top: '12px', fontSize: '11px', color: '#2874F0', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                      <span style={{ position: 'absolute', right: '10px', top: '12px', fontSize: '11px', color: '#38251E', display: 'flex', alignItems: 'center', gap: '4px' }}>
                         <Loader2 size={12} className="animate-spin" /> Detecting...
                       </span>
                     )}
@@ -413,8 +413,8 @@ export const AddressSelectModal = ({ isOpen, onClose }) => {
 
           {/* Quick Pincode check / Select city for guests or any user */}
           {(!user || addresses.length === 0 || !showAddForm) && (
-            <div style={{ borderTop: user && addresses.length > 0 ? '1px solid #E2E8F0' : 'none', paddingTop: user && addresses.length > 0 ? '16px' : '0', marginTop: user && addresses.length > 0 ? '16px' : '0' }}>
-              <div style={{ fontSize: '12px', fontWeight: 700, color: '#64748B', textTransform: 'uppercase', marginBottom: '8px' }}>
+            <div style={{ borderTop: user && addresses.length > 0 ? '1px solid #E9DDCC' : 'none', paddingTop: user && addresses.length > 0 ? '16px' : '0', marginTop: user && addresses.length > 0 ? '16px' : '0' }}>
+              <div style={{ fontSize: '12px', fontWeight: 700, color: '#7A6356', textTransform: 'uppercase', marginBottom: '8px' }}>
                 Enter Delivery Pincode
               </div>
 
@@ -445,7 +445,7 @@ export const AddressSelectModal = ({ isOpen, onClose }) => {
               </form>
 
               {/* Popular Cities Pills */}
-              <div style={{ fontSize: '11px', color: '#64748B', fontWeight: 600, marginBottom: '6px' }}>
+              <div style={{ fontSize: '11px', color: '#7A6356', fontWeight: 600, marginBottom: '6px' }}>
                 Or select major city:
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '14px' }}>
@@ -477,8 +477,8 @@ export const AddressSelectModal = ({ isOpen, onClose }) => {
               {!user && (
                 <div
                   style={{
-                    backgroundColor: '#EFF6FF',
-                    border: '1px solid #BAE6FD',
+                    backgroundColor: '#FAF3EC',
+                    border: '1px solid #E9DDCC',
                     borderRadius: '8px',
                     padding: '12px 14px',
                     display: 'flex',
@@ -488,8 +488,8 @@ export const AddressSelectModal = ({ isOpen, onClose }) => {
                   }}
                 >
                   <div>
-                    <strong style={{ fontSize: '13px', color: '#1E3A8A' }}>Sign in to see saved addresses</strong>
-                    <p style={{ margin: '2px 0 0 0', fontSize: '11.5px', color: '#475569' }}>
+                    <strong style={{ fontSize: '13px', color: '#2C1E18' }}>Sign in to see saved addresses</strong>
+                    <p style={{ margin: '2px 0 0 0', fontSize: '11.5px', color: '#5E463A' }}>
                       Access your delivery addresses and orders instantly
                     </p>
                   </div>
@@ -500,7 +500,7 @@ export const AddressSelectModal = ({ isOpen, onClose }) => {
                       navigate('/login');
                     }}
                     style={{
-                      backgroundColor: '#2874F0',
+                      backgroundColor: '#38251E',
                       color: '#FFFFFF',
                       border: 'none',
                       borderRadius: '6px',

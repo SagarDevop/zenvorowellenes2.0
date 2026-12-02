@@ -165,8 +165,8 @@ export const ProductDetailSkeleton = ({ onBack }) => {
 
       {/* 8. Bottom Sticky Action Bar Skeleton */}
       <div className="pdp-skeleton-bottom-bar">
-        <div className="pdp-skeleton-btn skeleton-shimmer" style={{ border: '1px solid #CBD5E1' }} />
-        <div className="pdp-skeleton-btn skeleton-shimmer" style={{ background: '#E2E8F0' }} />
+        <div className="pdp-skeleton-btn skeleton-shimmer" style={{ border: '1px solid #D8C9B8' }} />
+        <div className="pdp-skeleton-btn skeleton-shimmer" style={{ background: '#E9DDCC' }} />
       </div>
     </div>
   );

@@ -532,8 +532,8 @@ export const ProductDetailPage = ({
   if (!product) {
     return (
       <div className="pdp-page" style={{ minHeight: '100dvh', padding: '60px 20px', textAlign: 'center' }}>
-        <h2 style={{ fontSize: '20px', color: '#0F172A', marginBottom: '8px' }}>Product Not Found</h2>
-        <p style={{ color: '#64748B', marginBottom: '20px' }}>The product you are looking for does not exist or has been removed.</p>
+        <h2 style={{ fontSize: '20px', color: '#2C1E18', marginBottom: '8px' }}>Product Not Found</h2>
+        <p style={{ color: '#7A6356', marginBottom: '20px' }}>The product you are looking for does not exist or has been removed.</p>
         <button
           type="button"
           onClick={() => navigate('/')}
@@ -636,23 +636,23 @@ export const ProductDetailPage = ({
       <nav aria-label="Breadcrumb" className="pdp-breadcrumbs" style={{
         padding: '8px 16px',
         fontSize: '12px',
-        color: '#64748B',
-        background: '#F8FAFC',
-        borderBottom: '1px solid #E2E8F0',
+        color: '#7A6356',
+        background: '#FAF8F5',
+        borderBottom: '1px solid #E9DDCC',
         display: 'flex',
         alignItems: 'center',
         gap: '6px',
         flexWrap: 'wrap'
       }}>
         <Link to="/" style={{ color: '#654332', textDecoration: 'none', fontWeight: 500 }}>Home</Link>
-        <span style={{ color: '#94A3B8' }}>/</span>
+        <span style={{ color: '#8F7565' }}>/</span>
         <Link to="/products" style={{ color: '#654332', textDecoration: 'none', fontWeight: 500 }}>All Products</Link>
-        <span style={{ color: '#94A3B8' }}>/</span>
+        <span style={{ color: '#8F7565' }}>/</span>
         <Link to={`/categories/${product.category || 'all-products'}`} style={{ color: '#654332', textDecoration: 'none', fontWeight: 500 }}>
           {getCategoryDisplayName(product.category) || 'Cleaners'}
         </Link>
-        <span style={{ color: '#94A3B8' }}>/</span>
-        <span style={{ color: '#0F172A', fontWeight: 600, maxWidth: '240px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+        <span style={{ color: '#8F7565' }}>/</span>
+        <span style={{ color: '#2C1E18', fontWeight: 600, maxWidth: '240px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
           {product.name}
         </span>
       </nav>
@@ -705,7 +705,7 @@ export const ProductDetailPage = ({
               <Heart
                 size={20}
                 fill={isWishlisted ? '#EF4444' : 'none'}
-                color={isWishlisted ? '#EF4444' : '#64748B'}
+                color={isWishlisted ? '#EF4444' : '#7A6356'}
               />
             </button>
 
@@ -772,7 +772,7 @@ export const ProductDetailPage = ({
 
           {/* Dynamic Pack Size Subtitle & Stock Status */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '4px', marginBottom: '8px', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '12.5px', fontWeight: 700, color: '#38251E', background: '#EFF6FF', border: '1px solid #BFDBFE', padding: '2px 8px', borderRadius: '4px' }}>
+            <span style={{ fontSize: '12.5px', fontWeight: 700, color: '#38251E', background: '#FAF3EC', border: '1px solid #E9DDCC', padding: '2px 8px', borderRadius: '4px' }}>
               Pack Size: {selectedVariant?.size || product.size || 'Standard'}
             </span>
             {selectedVariant && selectedVariant.stockQuantity !== undefined && (
@@ -1133,14 +1133,14 @@ export const ProductDetailPage = ({
 
         {/* 9. Product Description */}
         {product.description && (
-          <section className="pdp-section pdp-desc-card" style={{ background: '#FFFFFF', padding: '16px', borderRadius: '12px', border: '1px solid #E2E8F0' }}>
-            <h2 className="pdp-section-heading" style={{ fontSize: '15px', fontWeight: 800, color: '#0F172A', marginBottom: '8px' }}>
+          <section className="pdp-section pdp-desc-card" style={{ background: '#FFFFFF', padding: '16px', borderRadius: '12px', border: '1px solid #E9DDCC' }}>
+            <h2 className="pdp-section-heading" style={{ fontSize: '15px', fontWeight: 800, color: '#2C1E18', marginBottom: '8px' }}>
               Product Description
             </h2>
-            <p style={{ fontSize: '13px', lineHeight: '1.6', color: '#475569', margin: 0 }}>
+            <p style={{ fontSize: '13px', lineHeight: '1.6', color: '#5E463A', margin: 0 }}>
               {product.description}
             </p>
-            <div style={{ marginTop: '8px', fontSize: '12px', color: '#64748B' }}>
+            <div style={{ marginTop: '8px', fontSize: '12px', color: '#7A6356' }}>
               <strong>Selected Pack Size:</strong> {selectedVariant?.size || product.size || 'Standard'}
             </div>
           </section>
@@ -1169,7 +1169,7 @@ export const ProductDetailPage = ({
                 <div className="pdp-specs-table">
                   <div className="pdp-spec-row">
                     <span className="pdp-spec-label">Pack Size / Volume</span>
-                    <span className="pdp-spec-value" style={{ fontWeight: 700, color: '#0F172A' }}>
+                    <span className="pdp-spec-value" style={{ fontWeight: 700, color: '#2C1E18' }}>
                       {selectedVariant?.size || product.size || 'Standard'}
                     </span>
                   </div>
@@ -1201,9 +1201,9 @@ export const ProductDetailPage = ({
                 alignItems: 'center',
                 gap: '6px',
                 padding: '7px 14px',
-                background: '#EFF6FF',
+                background: '#FAF3EC',
                 color: '#38251E',
-                border: '1px solid #BFDBFE',
+                border: '1px solid #E9DDCC',
                 borderRadius: '6px',
                 fontSize: '12px',
                 fontWeight: 700,
@@ -1241,7 +1241,7 @@ export const ProductDetailPage = ({
           {/* Individual Reviews */}
           <div className="pdp-reviews-list">
             {reviewsList.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '24px 12px', color: '#64748B', fontSize: '13px' }}>
+              <div style={{ textAlign: 'center', padding: '24px 12px', color: '#7A6356', fontSize: '13px' }}>
                 <p style={{ margin: '0 0 10px 0' }}>No customer reviews yet. Be the first to share your experience!</p>
                 <button
                   type="button"
@@ -1294,10 +1294,10 @@ export const ProductDetailPage = ({
               className="pdp-btn-cart"
               id="pdp-add-to-cart-btn"
               style={{
-                background: '#F1F5F9',
-                color: '#94A3B8',
+                background: '#F5EFE6',
+                color: '#8F7565',
                 cursor: 'not-allowed',
-                border: '1.5px solid #CBD5E1',
+                border: '1.5px solid #D8C9B8',
                 boxShadow: 'none'
               }}
             >
@@ -1311,8 +1311,8 @@ export const ProductDetailPage = ({
               className="pdp-btn-buy"
               id="pdp-buy-now-btn"
               style={{
-                background: '#E2E8F0',
-                color: '#64748B',
+                background: '#E9DDCC',
+                color: '#7A6356',
                 cursor: 'not-allowed',
                 boxShadow: 'none'
               }}
@@ -1362,7 +1362,7 @@ export const ProductDetailPage = ({
           left: 0,
           right: 0,
           bottom: 0,
-          backgroundColor: 'rgba(15, 23, 42, 0.65)',
+          backgroundColor: 'rgba(44, 30, 24, 0.65)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -1380,13 +1380,13 @@ export const ProductDetailPage = ({
           }} onClick={(e) => e.stopPropagation()}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
               <div>
-                <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#0F172A', margin: 0 }}>Write a Customer Review</h3>
-                <p style={{ fontSize: '12px', color: '#64748B', margin: '3px 0 0 0' }}>Share your feedback for {product.name}</p>
+                <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#2C1E18', margin: 0 }}>Write a Customer Review</h3>
+                <p style={{ fontSize: '12px', color: '#7A6356', margin: '3px 0 0 0' }}>Share your feedback for {product.name}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setReviewModalOpen(false)}
-                style={{ background: 'none', border: 'none', color: '#64748B', cursor: 'pointer', padding: '4px' }}
+                style={{ background: 'none', border: 'none', color: '#7A6356', cursor: 'pointer', padding: '4px' }}
               >
                 <XCircle size={22} />
               </button>
@@ -1398,8 +1398,8 @@ export const ProductDetailPage = ({
                 display: 'flex',
                 alignItems: 'center',
                 gap: '12px',
-                background: '#F8FAFC',
-                border: '1px solid #E2E8F0',
+                background: '#FAF8F5',
+                border: '1px solid #E9DDCC',
                 borderRadius: '10px',
                 padding: '10px 14px'
               }}>
@@ -1415,13 +1415,13 @@ export const ProductDetailPage = ({
                   fontWeight: 800,
                   fontSize: '15px',
                   flexShrink: 0,
-                  boxShadow: '0 2px 4px rgba(14, 116, 144, 0.2)'
+                  boxShadow: '0 2px 4px rgba(56, 37, 30, 0.2)'
                 }}>
                   {user?.name ? user.name.charAt(0).toUpperCase() : 'U'}
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-                    <span style={{ fontSize: '13.5px', fontWeight: 700, color: '#0F172A' }}>
+                    <span style={{ fontSize: '13.5px', fontWeight: 700, color: '#2C1E18' }}>
                       {user?.name || 'Verified Customer'}
                     </span>
                     <span style={{
@@ -1438,7 +1438,7 @@ export const ProductDetailPage = ({
                       <Check size={11} strokeWidth={3} /> Verified Buyer
                     </span>
                   </div>
-                  <div style={{ fontSize: '12px', color: '#64748B', display: 'flex', alignItems: 'center', gap: '4px', marginTop: '2px' }}>
+                  <div style={{ fontSize: '12px', color: '#7A6356', display: 'flex', alignItems: 'center', gap: '4px', marginTop: '2px' }}>
                     <MapPin size={12} color="#654332" />
                     <span>{reviewerLocation}</span>
                   </div>
@@ -1447,7 +1447,7 @@ export const ProductDetailPage = ({
 
               {/* Star Rating Selection */}
               <div>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#4A362C', marginBottom: '6px' }}>
                   Overall Rating *
                 </label>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -1468,8 +1468,8 @@ export const ProductDetailPage = ({
                     >
                       <Star
                         size={30}
-                        fill={reviewRating >= starVal ? '#F59E0B' : '#E2E8F0'}
-                        color={reviewRating >= starVal ? '#F59E0B' : '#CBD5E1'}
+                        fill={reviewRating >= starVal ? '#F59E0B' : '#E9DDCC'}
+                        color={reviewRating >= starVal ? '#F59E0B' : '#D8C9B8'}
                       />
                     </button>
                   ))}
@@ -1481,7 +1481,7 @@ export const ProductDetailPage = ({
 
               {/* Review Textarea */}
               <div>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '4px' }}>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#4A362C', marginBottom: '4px' }}>
                   Your Review *
                 </label>
                 <textarea
@@ -1490,7 +1490,7 @@ export const ProductDetailPage = ({
                   placeholder="Share your experience with this product — quality, performance, fragrance, packaging..."
                   value={reviewComment}
                   onChange={(e) => setReviewComment(e.target.value)}
-                  style={{ width: '100%', padding: '10px 12px', borderRadius: '8px', border: '1px solid #CBD5E1', fontSize: '13px', resize: 'vertical', boxSizing: 'border-box' }}
+                  style={{ width: '100%', padding: '10px 12px', borderRadius: '8px', border: '1px solid #D8C9B8', fontSize: '13px', resize: 'vertical', boxSizing: 'border-box' }}
                 />
               </div>
 
@@ -1502,9 +1502,9 @@ export const ProductDetailPage = ({
                     flex: 1,
                     padding: '10px',
                     borderRadius: '8px',
-                    border: '1px solid #CBD5E1',
+                    border: '1px solid #D8C9B8',
                     background: '#FFFFFF',
-                    color: '#64748B',
+                    color: '#7A6356',
                     fontWeight: 700,
                     cursor: 'pointer'
                   }}

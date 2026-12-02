@@ -95,7 +95,7 @@ function CartSkeletonLoader({ onBack }) {
             <div className="skeleton-text skeleton-shimmer" style={{ width: '80px', height: '12px' }} />
             <div className="skeleton-text skeleton-shimmer" style={{ width: '40px', height: '12px' }} />
           </div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: '10px', borderTop: '1px dashed #E2E8F0' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: '10px', borderTop: '1px dashed #E9DDCC' }}>
             <div className="skeleton-text skeleton-shimmer" style={{ width: '110px', height: '16px' }} />
             <div className="skeleton-text skeleton-shimmer" style={{ width: '70px', height: '16px' }} />
           </div>
@@ -361,7 +361,7 @@ export const CartPage = ({
       {!user ? (
         <div className="cart-empty-view">
           <div className="cart-empty-icon-box">
-            <ShoppingBag size={56} color="#0284C7" />
+            <ShoppingBag size={56} color="#38251E" />
           </div>
           <h2 className="cart-empty-title">Please Log In</h2>
           <p className="cart-empty-subtitle">
@@ -395,7 +395,7 @@ export const CartPage = ({
       ) : orderSuccess ? (
         <div className="cart-order-success-card">
           <div className="order-success-icon-box">
-            <CheckCircle2 size={54} color="#0284C7" />
+            <CheckCircle2 size={54} color="#38251E" />
           </div>
           <h2 className="order-success-title">Order Placed Successfully</h2>
           <div className="order-id-badge">Order ID: #{orderId}</div>
@@ -417,7 +417,7 @@ export const CartPage = ({
             </div>
             <div className="order-summary-row">
               <span>Payment Mode:</span>
-              <strong style={{ color: '#0284C7' }}>Cash on Delivery (COD) / UPI</strong>
+              <strong style={{ color: '#38251E' }}>Cash on Delivery (COD) / UPI</strong>
             </div>
           </div>
           <button
@@ -456,8 +456,8 @@ export const CartPage = ({
             ) : (
               <div
                 style={{
-                  background: '#EFF6FF',
-                  border: '1px solid #BFDBFE',
+                  background: '#FAF3EC',
+                  border: '1px solid #E9DDCC',
                   borderRadius: '8px',
                   padding: '12px 14px',
                   marginBottom: '12px',
@@ -467,17 +467,17 @@ export const CartPage = ({
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '13px' }}>
-                  <span style={{ color: '#1E40AF', fontWeight: 600 }}>
+                  <span style={{ color: '#2C1E18', fontWeight: 600 }}>
                     Add <strong>₹{amountNeededForFree}</strong> more to unlock <strong style={{ color: '#059669' }}>FREE Delivery!</strong>
                   </span>
-                  <span style={{ fontSize: '12px', fontWeight: 700, color: '#2563EB' }}>{freeDeliveryProgress}%</span>
+                  <span style={{ fontSize: '12px', fontWeight: 700, color: '#38251E' }}>{freeDeliveryProgress}%</span>
                 </div>
-                <div style={{ height: '6px', background: '#DBEAFE', borderRadius: '4px', overflow: 'hidden' }}>
+                <div style={{ height: '6px', background: '#EFE6D8', borderRadius: '4px', overflow: 'hidden' }}>
                   <div
                     style={{
                       width: `${freeDeliveryProgress}%`,
                       height: '100%',
-                      background: '#2563EB',
+                      background: '#38251E',
                       borderRadius: '4px',
                       transition: 'width 0.3s ease'
                     }}
@@ -535,8 +535,8 @@ export const CartPage = ({
                       )}
                     </div>
 
-                    <div className="cart-delivery-tag" style={{ color: isFreeDelivery ? '#059669' : '#0284C7' }}>
-                      <Truck size={13} color={isFreeDelivery ? '#059669' : '#0284C7'} />
+                    <div className="cart-delivery-tag" style={{ color: isFreeDelivery ? '#059669' : '#38251E' }}>
+                      <Truck size={13} color={isFreeDelivery ? '#059669' : '#38251E'} />
                       <span>{isFreeDelivery ? 'Free Delivery' : 'Standard Delivery'} by {deliveryDate}</span>
                     </div>
                   </div>
@@ -580,7 +580,7 @@ export const CartPage = ({
           {/* Coupon Code Section */}
           <div className="cart-section-card cart-coupon-card">
             <div className="cart-coupon-header">
-              <Tag size={17} color="#7C3AED" />
+              <Tag size={17} color="#654332" />
               <span>Apply Coupons & Promo Codes</span>
             </div>
 
@@ -668,10 +668,10 @@ export const CartPage = ({
               <span>Delivery Charges</span>
               {isFreeDelivery ? (
                 <span className="green-text">
-                  <del style={{ color: '#94A3B8', marginRight: '4px' }}>₹{standardDeliveryFee}</del> FREE
+                  <del style={{ color: '#8F7565', marginRight: '4px' }}>₹{standardDeliveryFee}</del> FREE
                 </span>
               ) : (
-                <span style={{ fontWeight: 600, color: '#0F172A' }}>₹{standardDeliveryFee}</span>
+                <span style={{ fontWeight: 600, color: '#2C1E18' }}>₹{standardDeliveryFee}</span>
               )}
             </div>
 
@@ -687,7 +687,7 @@ export const CartPage = ({
 
           {/* Trust & Assurance Strip */}
           <div className="cart-trust-banner">
-            <ShieldCheck size={20} color="#0D9488" />
+            <ShieldCheck size={20} color="#38251E" />
             <span>Safe and Secure Payments • 100% Authentic Products</span>
           </div>
         </div>

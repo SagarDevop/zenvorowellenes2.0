@@ -112,7 +112,7 @@ export const AdminCustomersPage = () => {
             <div style={{ position: 'relative' }}>
               <Search
                 size={16}
-                style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: '#94A3B8' }}
+                style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: '#8F7565' }}
               />
               <input
                 type="text"
@@ -128,7 +128,7 @@ export const AdminCustomersPage = () => {
             </div>
           </div>
 
-          <div style={{ fontSize: '12.5px', color: '#64748B', fontWeight: 600 }}>
+          <div style={{ fontSize: '12.5px', color: '#7A6356', fontWeight: 600 }}>
             Total Customers: {pagination.total}
           </div>
         </div>
@@ -150,16 +150,16 @@ export const AdminCustomersPage = () => {
             <tbody>
               {loading && customers.length === 0 ? (
                 <tr>
-                  <td colSpan="7" style={{ textAlign: 'center', padding: '40px', color: '#64748B' }}>
-                    <div style={{ width: '28px', height: '28px', border: '3px solid #E2E8F0', borderTopColor: '#2563EB', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 10px auto' }} />
+                  <td colSpan="7" style={{ textAlign: 'center', padding: '40px', color: '#7A6356' }}>
+                    <div style={{ width: '28px', height: '28px', border: '3px solid #E9DDCC', borderTopColor: '#38251E', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 10px auto' }} />
                     Loading customer directory...
                   </td>
                 </tr>
               ) : customers.length === 0 ? (
                 <tr>
-                  <td colSpan="7" style={{ textAlign: 'center', padding: '48px', color: '#64748B' }}>
-                    <Users size={32} style={{ margin: '0 auto 10px auto', color: '#CBD5E1' }} />
-                    <p style={{ fontWeight: 700, margin: '0 0 4px 0', color: '#0F172A' }}>No customers found</p>
+                  <td colSpan="7" style={{ textAlign: 'center', padding: '48px', color: '#7A6356' }}>
+                    <Users size={32} style={{ margin: '0 auto 10px auto', color: '#D8C9B8' }} />
+                    <p style={{ fontWeight: 700, margin: '0 0 4px 0', color: '#2C1E18' }}>No customers found</p>
                     <p style={{ fontSize: '13px', margin: 0 }}>Try clearing your search query.</p>
                   </td>
                 </tr>
@@ -173,8 +173,8 @@ export const AdminCustomersPage = () => {
                             width: '36px',
                             height: '36px',
                             borderRadius: '50%',
-                            background: '#EFF6FF',
-                            color: '#2563EB',
+                            background: '#FAF3EC',
+                            color: '#38251E',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
@@ -185,35 +185,35 @@ export const AdminCustomersPage = () => {
                           {c.name ? c.name.charAt(0).toUpperCase() : 'U'}
                         </div>
                         <div>
-                          <div style={{ fontWeight: 700, color: '#0F172A' }}>{c.name || 'Unnamed Customer'}</div>
-                          <div style={{ fontSize: '11px', color: '#94A3B8' }}>
+                          <div style={{ fontWeight: 700, color: '#2C1E18' }}>{c.name || 'Unnamed Customer'}</div>
+                          <div style={{ fontSize: '11px', color: '#8F7565' }}>
                             Auth: {c.provider || 'local'}
                           </div>
                         </div>
                       </div>
                     </td>
                     <td>
-                      <div style={{ fontSize: '13px', color: '#0F172A' }}>{c.email || '—'}</div>
-                      <div style={{ fontSize: '12px', color: '#64748B' }}>{c.phone || 'No phone recorded'}</div>
+                      <div style={{ fontSize: '13px', color: '#2C1E18' }}>{c.email || '—'}</div>
+                      <div style={{ fontSize: '12px', color: '#7A6356' }}>{c.phone || 'No phone recorded'}</div>
                     </td>
                     <td>
                       <span
                         style={{
                           fontWeight: 700,
                           fontSize: '13px',
-                          color: c.totalOrders > 0 ? '#0F172A' : '#94A3B8'
+                          color: c.totalOrders > 0 ? '#2C1E18' : '#8F7565'
                         }}
                       >
                         {c.totalOrders} order{c.totalOrders !== 1 ? 's' : ''}
                       </span>
                     </td>
-                    <td style={{ fontWeight: 800, color: c.totalSpend > 0 ? '#059669' : '#64748B' }}>
+                    <td style={{ fontWeight: 800, color: c.totalSpend > 0 ? '#059669' : '#7A6356' }}>
                       {formatCurrency(c.totalSpend)}
                     </td>
-                    <td style={{ fontSize: '12.5px', color: '#64748B' }}>
+                    <td style={{ fontSize: '12.5px', color: '#7A6356' }}>
                       {c.lastOrderDate ? formatDate(c.lastOrderDate) : 'Never'}
                     </td>
-                    <td style={{ fontSize: '12.5px', color: '#64748B' }}>
+                    <td style={{ fontSize: '12.5px', color: '#7A6356' }}>
                       {formatDate(c.createdAt)}
                     </td>
                     <td style={{ textAlign: 'right' }}>
@@ -236,14 +236,14 @@ export const AdminCustomersPage = () => {
           <div
             style={{
               padding: '12px 20px',
-              borderTop: '1px solid #E2E8F0',
+              borderTop: '1px solid #E9DDCC',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               fontSize: '13px'
             }}
           >
-            <span style={{ color: '#64748B' }}>
+            <span style={{ color: '#7A6356' }}>
               Page {pagination.page} of {pagination.totalPages}
             </span>
             <div style={{ display: 'flex', gap: '8px' }}>
@@ -277,13 +277,13 @@ export const AdminCustomersPage = () => {
             <div className="admin-modal-header">
               <div>
                 <h2 className="admin-modal-title">{selectedCustomer.customer?.name}</h2>
-                <div style={{ fontSize: '12.5px', color: '#64748B', marginTop: '2px' }}>
+                <div style={{ fontSize: '12.5px', color: '#7A6356', marginTop: '2px' }}>
                   Customer ID: {selectedCustomer.customer?._id}
                 </div>
               </div>
               <button
                 onClick={() => setSelectedCustomer(null)}
-                style={{ background: 'none', border: 'none', color: '#94A3B8', cursor: 'pointer' }}
+                style={{ background: 'none', border: 'none', color: '#8F7565', cursor: 'pointer' }}
               >
                 <X size={20} />
               </button>
@@ -292,29 +292,29 @@ export const AdminCustomersPage = () => {
             <div className="admin-modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
               {/* Profile Card & KPI Grid */}
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '12px' }}>
-                <div style={{ background: '#F8FAFC', padding: '14px', borderRadius: '10px', border: '1px solid #E2E8F0' }}>
-                  <div style={{ fontSize: '12px', color: '#64748B', fontWeight: 600 }}>Total Completed Spend</div>
+                <div style={{ background: '#FAF8F5', padding: '14px', borderRadius: '10px', border: '1px solid #E9DDCC' }}>
+                  <div style={{ fontSize: '12px', color: '#7A6356', fontWeight: 600 }}>Total Completed Spend</div>
                   <div style={{ fontSize: '20px', fontWeight: 800, color: '#059669', marginTop: '4px' }}>
                     {formatCurrency(selectedCustomer.stats?.totalSpend)}
                   </div>
                 </div>
-                <div style={{ background: '#F8FAFC', padding: '14px', borderRadius: '10px', border: '1px solid #E2E8F0' }}>
-                  <div style={{ fontSize: '12px', color: '#64748B', fontWeight: 600 }}>Total Orders Placed</div>
-                  <div style={{ fontSize: '20px', fontWeight: 800, color: '#2563EB', marginTop: '4px' }}>
+                <div style={{ background: '#FAF8F5', padding: '14px', borderRadius: '10px', border: '1px solid #E9DDCC' }}>
+                  <div style={{ fontSize: '12px', color: '#7A6356', fontWeight: 600 }}>Total Orders Placed</div>
+                  <div style={{ fontSize: '20px', fontWeight: 800, color: '#38251E', marginTop: '4px' }}>
                     {selectedCustomer.stats?.orderCount || 0}
                   </div>
                 </div>
-                <div style={{ background: '#F8FAFC', padding: '14px', borderRadius: '10px', border: '1px solid #E2E8F0' }}>
-                  <div style={{ fontSize: '12px', color: '#64748B', fontWeight: 600 }}>Registered Date</div>
-                  <div style={{ fontSize: '14px', fontWeight: 700, color: '#0F172A', marginTop: '8px' }}>
+                <div style={{ background: '#FAF8F5', padding: '14px', borderRadius: '10px', border: '1px solid #E9DDCC' }}>
+                  <div style={{ fontSize: '12px', color: '#7A6356', fontWeight: 600 }}>Registered Date</div>
+                  <div style={{ fontSize: '14px', fontWeight: 700, color: '#2C1E18', marginTop: '8px' }}>
                     {formatDate(selectedCustomer.customer?.createdAt)}
                   </div>
                 </div>
               </div>
 
               {/* Contact Information & Addresses */}
-              <div style={{ background: '#F8FAFC', padding: '16px', borderRadius: '10px', border: '1px solid #E2E8F0' }}>
-                <div style={{ fontWeight: 800, fontSize: '13.5px', color: '#0F172A', marginBottom: '10px' }}>
+              <div style={{ background: '#FAF8F5', padding: '16px', borderRadius: '10px', border: '1px solid #E9DDCC' }}>
+                <div style={{ fontWeight: 800, fontSize: '13.5px', color: '#2C1E18', marginBottom: '10px' }}>
                   Contact Information & Addresses
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', fontSize: '13px' }}>
@@ -326,16 +326,16 @@ export const AdminCustomersPage = () => {
                   <div>
                     <strong>Saved Addresses ({selectedCustomer.customer?.addresses?.length || 0}):</strong>
                     {selectedCustomer.customer?.addresses?.length > 0 ? (
-                      <div style={{ fontSize: '12px', color: '#475569', marginTop: '4px' }}>
+                      <div style={{ fontSize: '12px', color: '#5E463A', marginTop: '4px' }}>
                         {selectedCustomer.customer.addresses.map((addr, idx) => (
-                          <div key={idx} style={{ marginBottom: '6px', padding: '6px', background: '#FFFFFF', borderRadius: '6px', border: '1px solid #E2E8F0' }}>
+                          <div key={idx} style={{ marginBottom: '6px', padding: '6px', background: '#FFFFFF', borderRadius: '6px', border: '1px solid #E9DDCC' }}>
                             <div>{addr.street || addr.addressLine1}</div>
                             <div>{addr.city}, {addr.state} - {addr.pincode}</div>
                           </div>
                         ))}
                       </div>
                     ) : (
-                      <div style={{ fontSize: '12px', color: '#94A3B8', marginTop: '4px' }}>No saved addresses.</div>
+                      <div style={{ fontSize: '12px', color: '#8F7565', marginTop: '4px' }}>No saved addresses.</div>
                     )}
                   </div>
                 </div>
@@ -343,15 +343,15 @@ export const AdminCustomersPage = () => {
 
               {/* Order History */}
               <div>
-                <div style={{ fontWeight: 800, fontSize: '14px', color: '#0F172A', marginBottom: '10px' }}>
+                <div style={{ fontWeight: 800, fontSize: '14px', color: '#2C1E18', marginBottom: '10px' }}>
                   Order History ({customerOrders.length})
                 </div>
                 {customerOrders.length === 0 ? (
-                  <div style={{ padding: '24px', textAlign: 'center', color: '#64748B', background: '#F8FAFC', borderRadius: '8px' }}>
+                  <div style={{ padding: '24px', textAlign: 'center', color: '#7A6356', background: '#FAF8F5', borderRadius: '8px' }}>
                     No orders placed yet.
                   </div>
                 ) : (
-                  <div style={{ border: '1px solid #E2E8F0', borderRadius: '8px', overflow: 'hidden' }}>
+                  <div style={{ border: '1px solid #E9DDCC', borderRadius: '8px', overflow: 'hidden' }}>
                     <table className="admin-table">
                       <thead>
                         <tr>
@@ -366,10 +366,10 @@ export const AdminCustomersPage = () => {
                       <tbody>
                         {customerOrders.map((o) => (
                           <tr key={o.orderId || o._id}>
-                            <td style={{ fontWeight: 800, color: '#2563EB' }}>#{o.orderId}</td>
-                            <td style={{ fontSize: '12px', color: '#64748B' }}>{formatDate(o.createdAt)}</td>
+                            <td style={{ fontWeight: 800, color: '#38251E' }}>#{o.orderId}</td>
+                            <td style={{ fontSize: '12px', color: '#7A6356' }}>{formatDate(o.createdAt)}</td>
                             <td>{o.items?.length || 0} item{o.items?.length !== 1 ? 's' : ''}</td>
-                            <td style={{ fontWeight: 800, color: '#0F172A' }}>{formatCurrency(o.totalAmount)}</td>
+                            <td style={{ fontWeight: 800, color: '#2C1E18' }}>{formatCurrency(o.totalAmount)}</td>
                             <td>
                               <span className={`admin-status-badge ${o.status}`}>{o.status}</span>
                             </td>

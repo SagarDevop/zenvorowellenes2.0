@@ -175,7 +175,7 @@ export const AdminInventoryPage = () => {
         <div className="admin-card">
           <div style={{ padding: '16px 20px', display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center', justifyContent: 'space-between' }}>
             <form onSubmit={(e) => { e.preventDefault(); fetchInventory(); }} style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-              <span style={{ position: 'absolute', left: '12px', color: '#94A3B8' }}><Search size={15} /></span>
+              <span style={{ position: 'absolute', left: '12px', color: '#8F7565' }}><Search size={15} /></span>
               <input
                 type="text"
                 className="admin-search-input"
@@ -216,13 +216,13 @@ export const AdminInventoryPage = () => {
               <tbody>
                 {loading ? (
                   <tr>
-                    <td colSpan="8" style={{ textAlign: 'center', padding: '40px', color: '#94A3B8' }}>
+                    <td colSpan="8" style={{ textAlign: 'center', padding: '40px', color: '#8F7565' }}>
                       Checking real-time stock levels...
                     </td>
                   </tr>
                 ) : inventory.length === 0 ? (
                   <tr>
-                    <td colSpan="8" style={{ textAlign: 'center', padding: '40px', color: '#94A3B8' }}>
+                    <td colSpan="8" style={{ textAlign: 'center', padding: '40px', color: '#8F7565' }}>
                       No inventory records found.
                     </td>
                   </tr>
@@ -234,12 +234,12 @@ export const AdminInventoryPage = () => {
                           <img
                             src={item.image}
                             alt=""
-                            style={{ width: '36px', height: '36px', borderRadius: '8px', objectFit: 'contain', background: '#F8FAFC', border: '1px solid #E2E8F0' }}
+                            style={{ width: '36px', height: '36px', borderRadius: '8px', objectFit: 'contain', background: '#FAF8F5', border: '1px solid #E9DDCC' }}
                             onError={(e) => { e.target.src = '/favicon.svg'; }}
                           />
                           <div>
-                            <div style={{ fontWeight: 700, color: '#0F172A' }}>{item.name}</div>
-                            <code style={{ fontSize: '11px', color: '#64748B' }}>{item.sku}</code>
+                            <div style={{ fontWeight: 700, color: '#2C1E18' }}>{item.name}</div>
+                            <code style={{ fontSize: '11px', color: '#7A6356' }}>{item.sku}</code>
                           </div>
                         </div>
                       </td>
@@ -249,7 +249,7 @@ export const AdminInventoryPage = () => {
                         </span>
                       </td>
                       <td style={{ fontWeight: 700 }}>{item.onHand}</td>
-                      <td style={{ color: '#64748B' }}>{item.reserved}</td>
+                      <td style={{ color: '#7A6356' }}>{item.reserved}</td>
                       <td>
                         <span style={{
                           fontWeight: 800,
@@ -259,7 +259,7 @@ export const AdminInventoryPage = () => {
                           {item.available} units
                         </span>
                       </td>
-                      <td style={{ color: '#64748B' }}>{item.threshold}</td>
+                      <td style={{ color: '#7A6356' }}>{item.threshold}</td>
                       <td>
                         <span className={`admin-status-badge ${item.stockStatus}`}>
                           {item.stockStatus.replace(/_/g, ' ')}
@@ -311,20 +311,20 @@ export const AdminInventoryPage = () => {
               <tbody>
                 {loading ? (
                   <tr>
-                    <td colSpan="9" style={{ textAlign: 'center', padding: '40px', color: '#94A3B8' }}>
+                    <td colSpan="9" style={{ textAlign: 'center', padding: '40px', color: '#8F7565' }}>
                       Retrieving audit log...
                     </td>
                   </tr>
                 ) : movements.length === 0 ? (
                   <tr>
-                    <td colSpan="9" style={{ textAlign: 'center', padding: '40px', color: '#94A3B8' }}>
+                    <td colSpan="9" style={{ textAlign: 'center', padding: '40px', color: '#8F7565' }}>
                       No stock movements recorded yet.
                     </td>
                   </tr>
                 ) : (
                   movements.map((m) => (
                     <tr key={m._id}>
-                      <td style={{ fontSize: '12px', color: '#64748B', whiteSpace: 'nowrap' }}>
+                      <td style={{ fontSize: '12px', color: '#7A6356', whiteSpace: 'nowrap' }}>
                         {new Date(m.createdAt).toLocaleString()}
                       </td>
                       <td style={{ fontWeight: 600 }}>{m.productName}</td>
@@ -336,15 +336,15 @@ export const AdminInventoryPage = () => {
                           padding: '2px 6px',
                           borderRadius: '4px',
                           backgroundColor:
-                            m.type === 'SALE' ? '#EFF6FF' :
+                            m.type === 'SALE' ? '#FAF3EC' :
                             m.type === 'RESTOCK' ? '#ECFDF5' :
                             m.type === 'CANCELLATION' ? '#FAF5FF' :
-                            m.type === 'DAMAGE' || m.type === 'LOSS' ? '#FEF2F2' : '#F1F5F9',
+                            m.type === 'DAMAGE' || m.type === 'LOSS' ? '#FEF2F2' : '#F5EFE6',
                           color:
-                            m.type === 'SALE' ? '#1D4ED8' :
+                            m.type === 'SALE' ? '#2C1E18' :
                             m.type === 'RESTOCK' ? '#047857' :
-                            m.type === 'CANCELLATION' ? '#7E22CE' :
-                            m.type === 'DAMAGE' || m.type === 'LOSS' ? '#B91C1C' : '#334155'
+                            m.type === 'CANCELLATION' ? '#38251E' :
+                            m.type === 'DAMAGE' || m.type === 'LOSS' ? '#B91C1C' : '#4A362C'
                         }}>
                           {m.type}
                         </span>
@@ -360,12 +360,12 @@ export const AdminInventoryPage = () => {
                       <td style={{ fontSize: '12.5px', maxWidth: '240px' }}>
                         {m.reason}
                         {m.referenceOrder && (
-                          <div style={{ fontSize: '11px', color: '#2563EB', fontWeight: 600 }}>
+                          <div style={{ fontSize: '11px', color: '#38251E', fontWeight: 600 }}>
                             Ref: {m.referenceOrder}
                           </div>
                         )}
                       </td>
-                      <td style={{ fontSize: '12px', color: '#64748B' }}>{m.performedByName || 'System'}</td>
+                      <td style={{ fontSize: '12px', color: '#7A6356' }}>{m.performedByName || 'System'}</td>
                     </tr>
                   ))
                 )}
@@ -383,7 +383,7 @@ export const AdminInventoryPage = () => {
               <h2 className="admin-modal-title">Adjust Inventory: {selectedProduct.name}</h2>
               <button
                 onClick={() => setAdjustModalOpen(false)}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#94A3B8' }}
+                style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#8F7565' }}
               >
                 <X size={20} />
               </button>
@@ -397,14 +397,14 @@ export const AdminInventoryPage = () => {
                   </div>
                 )}
 
-                <div style={{ background: '#F8FAFC', padding: '12px 16px', borderRadius: '10px', marginBottom: '18px', display: 'flex', justifyContent: 'space-between' }}>
+                <div style={{ background: '#FAF8F5', padding: '12px 16px', borderRadius: '10px', marginBottom: '18px', display: 'flex', justifyContent: 'space-between' }}>
                   <div>
-                    <span style={{ fontSize: '12px', color: '#64748B' }}>Current On-Hand:</span>
-                    <div style={{ fontSize: '18px', fontWeight: 800, color: '#0F172A' }}>{selectedProduct.onHand} units</div>
+                    <span style={{ fontSize: '12px', color: '#7A6356' }}>Current On-Hand:</span>
+                    <div style={{ fontSize: '18px', fontWeight: 800, color: '#2C1E18' }}>{selectedProduct.onHand} units</div>
                   </div>
                   <div>
-                    <span style={{ fontSize: '12px', color: '#64748B' }}>SKU Code:</span>
-                    <div style={{ fontSize: '13px', fontWeight: 700, color: '#2563EB' }}>{selectedProduct.sku}</div>
+                    <span style={{ fontSize: '12px', color: '#7A6356' }}>SKU Code:</span>
+                    <div style={{ fontSize: '13px', fontWeight: 700, color: '#38251E' }}>{selectedProduct.sku}</div>
                   </div>
                 </div>
 
@@ -486,7 +486,7 @@ export const AdminInventoryPage = () => {
                     onChange={(e) => setReason(e.target.value)}
                     required
                   />
-                  <span style={{ fontSize: '11px', color: '#64748B' }}>
+                  <span style={{ fontSize: '11px', color: '#7A6356' }}>
                     Every inventory modification is logged with your authenticated administrator identity.
                   </span>
                 </div>

@@ -20,19 +20,19 @@ function renderInlineMarkdown(text) {
     const token = match[0];
     if (token.startsWith('**') && token.endsWith('**')) {
       parts.push(
-        <strong key={match.index} style={{ fontWeight: 600, color: '#172B4D' }}>
+        <strong key={match.index} style={{ fontWeight: 600, color: '#2C1E18' }}>
           {token.slice(2, -2)}
         </strong>
       );
     } else if (token.startsWith('[') && match[2] && match[3]) {
       parts.push(
-        <a key={match.index} href={match[3]} style={{ color: '#2563EB', textDecoration: 'underline' }}>
+        <a key={match.index} href={match[3]} style={{ color: '#38251E', textDecoration: 'underline' }}>
           {match[2]}
         </a>
       );
     } else if (token.includes('@')) {
       parts.push(
-        <a key={match.index} href={`mailto:${token}`} style={{ color: '#2563EB', textDecoration: 'underline' }}>
+        <a key={match.index} href={`mailto:${token}`} style={{ color: '#38251E', textDecoration: 'underline' }}>
           {token}
         </a>
       );
@@ -134,7 +134,7 @@ export const LegalPolicyPage = ({ policyType, fallbackTitle }) => {
           background-color: #FFFFFF !important;
           margin: 0;
           padding: 0;
-          font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+          font-family: var(--font-sans);
           -webkit-font-smoothing: antialiased;
           -moz-osx-font-smoothing: grayscale;
         }
@@ -159,7 +159,7 @@ export const LegalPolicyPage = ({ policyType, fallbackTitle }) => {
           font-size: 30px;
           line-height: 1.25;
           font-weight: 700;
-          color: #172B4D;
+          color: #2C1E18;
           margin: 0 0 10px 0;
           letter-spacing: -0.02em;
         }
@@ -171,10 +171,10 @@ export const LegalPolicyPage = ({ policyType, fallbackTitle }) => {
           gap: 16px;
           font-size: 13px;
           font-weight: 400;
-          color: #64748B;
+          color: #7A6356;
           padding-bottom: 24px;
           margin-bottom: 32px;
-          border-bottom: 1px solid #E2E8F0;
+          border-bottom: 1px solid #E9DDCC;
         }
 
         .legal-doc-meta span {
@@ -186,7 +186,7 @@ export const LegalPolicyPage = ({ policyType, fallbackTitle }) => {
           font-size: 18px;
           line-height: 1.4;
           font-weight: 600;
-          color: #172B4D;
+          color: #2C1E18;
           margin: 32px 0 12px 0;
           letter-spacing: -0.01em;
           page-break-after: avoid;
@@ -197,7 +197,7 @@ export const LegalPolicyPage = ({ policyType, fallbackTitle }) => {
           font-size: 15px;
           line-height: 1.4;
           font-weight: 600;
-          color: #172B4D;
+          color: #2C1E18;
           margin: 20px 0 8px 0;
           page-break-after: avoid;
           break-after: avoid;
@@ -207,7 +207,7 @@ export const LegalPolicyPage = ({ policyType, fallbackTitle }) => {
           font-size: 14.5px;
           line-height: 1.75;
           font-weight: 400;
-          color: #334155;
+          color: #4A362C;
           margin: 0 0 16px 0;
         }
 
@@ -221,13 +221,13 @@ export const LegalPolicyPage = ({ policyType, fallbackTitle }) => {
           font-size: 14.5px;
           line-height: 1.75;
           font-weight: 400;
-          color: #334155;
+          color: #4A362C;
           margin-bottom: 6px;
         }
 
         .legal-doc-divider {
           border: none;
-          border-top: 1px solid #E2E8F0;
+          border-top: 1px solid #E9DDCC;
           margin: 32px 0;
         }
 

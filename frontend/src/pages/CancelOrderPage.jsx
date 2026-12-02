@@ -165,10 +165,10 @@ export const CancelOrderPage = () => {
           <div className="fk-track-container" style={{ paddingTop: '24px' }}>
             <div className="fk-track-card" style={{ textAlign: 'center', padding: '32px 16px' }}>
               <AlertCircle size={44} color="#DC2626" style={{ margin: '0 auto 12px auto' }} />
-              <h3 style={{ fontSize: '18px', fontWeight: 700, color: '#0F172A', margin: '0 0 8px 0' }}>
+              <h3 style={{ fontSize: '18px', fontWeight: 700, color: '#2C1E18', margin: '0 0 8px 0' }}>
                 Order Not Found
               </h3>
-              <p style={{ fontSize: '13.5px', color: '#64748B', margin: '0 0 20px 0' }}>
+              <p style={{ fontSize: '13.5px', color: '#7A6356', margin: '0 0 20px 0' }}>
                 {error || 'We could not locate this order in your account.'}
               </p>
               <button
@@ -239,10 +239,10 @@ export const CancelOrderPage = () => {
               >
                 <XCircle size={32} color="#DC2626" />
               </div>
-              <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#0F172A', margin: '0 0 6px 0' }}>
+              <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#2C1E18', margin: '0 0 6px 0' }}>
                 Order Already Cancelled
               </h3>
-              <p style={{ fontSize: '13.5px', color: '#64748B', margin: '0 0 16px 0', lineHeight: 1.5 }}>
+              <p style={{ fontSize: '13.5px', color: '#7A6356', margin: '0 0 16px 0', lineHeight: 1.5 }}>
                 This order was cancelled on{' '}
                 <strong>
                   {order.cancellation?.cancelledAt
@@ -257,13 +257,13 @@ export const CancelOrderPage = () => {
 
               <div
                 style={{
-                  background: '#F8FAFC',
-                  border: '1px solid #E2E8F0',
+                  background: '#FAF8F5',
+                  border: '1px solid #E9DDCC',
                   borderRadius: '8px',
                   padding: '12px 14px',
                   textAlign: 'left',
                   fontSize: '13px',
-                  color: '#334155',
+                  color: '#4A362C',
                   marginBottom: '20px'
                 }}
               >
@@ -287,7 +287,7 @@ export const CancelOrderPage = () => {
                 <button
                   type="button"
                   className="fk-btn-confirm-cancel"
-                  style={{ background: '#2874F0', borderColor: '#2874F0' }}
+                  style={{ background: '#38251E', borderColor: '#38251E' }}
                   onClick={() => navigate('/categories')}
                 >
                   Shop More
@@ -313,10 +313,10 @@ export const CancelOrderPage = () => {
               >
                 <ShieldAlert size={32} color="#D97706" />
               </div>
-              <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#0F172A', margin: '0 0 8px 0' }}>
+              <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#2C1E18', margin: '0 0 8px 0' }}>
                 Cancellation Not Available
               </h3>
-              <p style={{ fontSize: '13.5px', color: '#475569', margin: '0 0 16px 0', lineHeight: 1.55 }}>
+              <p style={{ fontSize: '13.5px', color: '#5E463A', margin: '0 0 16px 0', lineHeight: 1.55 }}>
                 Your package has already been handed over to courier partner{' '}
                 <strong>{carrier}</strong>
                 {trackingNumber ? ` (AWB: ${trackingNumber})` : ''} and is currently in transit.
@@ -341,7 +341,7 @@ export const CancelOrderPage = () => {
                 <button
                   type="button"
                   className="fk-btn-confirm-cancel"
-                  style={{ background: '#2874F0', borderColor: '#2874F0' }}
+                  style={{ background: '#38251E', borderColor: '#38251E' }}
                   onClick={() => navigate(`/order/${order.orderId || order.id}`)}
                 >
                   Back to Tracking
@@ -376,8 +376,8 @@ export const CancelOrderPage = () => {
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: '4px',
-                        background: '#EFF6FF',
-                        color: '#1E40AF',
+                        background: '#FAF3EC',
+                        color: '#2C1E18',
                         fontSize: '11px',
                         fontWeight: 700,
                         padding: '3px 8px',
@@ -414,7 +414,7 @@ export const CancelOrderPage = () => {
 
               {/* Cancellation Reason Selector Card */}
               <div className="fk-track-card" style={{ marginBottom: '14px' }}>
-                <h4 style={{ margin: '0 0 12px 0', fontSize: '14px', fontWeight: 800, color: '#0F172A' }}>
+                <h4 style={{ margin: '0 0 12px 0', fontSize: '14px', fontWeight: 800, color: '#2C1E18' }}>
                   Please Select Reason for Cancellation:
                 </h4>
 
@@ -449,18 +449,18 @@ export const CancelOrderPage = () => {
 
               {/* Refund & Settlement Summary Card */}
               <div className="fk-track-card" style={{ marginBottom: '18px' }}>
-                <h4 style={{ margin: '0 0 10px 0', fontSize: '13.5px', fontWeight: 800, color: '#0F172A' }}>
+                <h4 style={{ margin: '0 0 10px 0', fontSize: '13.5px', fontWeight: 800, color: '#2C1E18' }}>
                   Refund &amp; Payment Summary
                 </h4>
 
                 <div
                   style={{
-                    background: '#F8FAFC',
-                    border: '1px solid #E2E8F0',
+                    background: '#FAF8F5',
+                    border: '1px solid #E9DDCC',
                     borderRadius: '8px',
                     padding: '12px 14px',
                     fontSize: '13px',
-                    color: '#334155',
+                    color: '#4A362C',
                     lineHeight: 1.55
                   }}
                 >
@@ -474,7 +474,7 @@ export const CancelOrderPage = () => {
                     </div>
                   ) : (
                     <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
-                      <RotateCcw size={16} color="#2563EB" style={{ flexShrink: 0, marginTop: '2px' }} />
+                      <RotateCcw size={16} color="#38251E" style={{ flexShrink: 0, marginTop: '2px' }} />
                       <div>
                         <strong>Online Payment Refund:</strong>
                         <div>
@@ -485,7 +485,7 @@ export const CancelOrderPage = () => {
                   )}
 
                   {couponDiscount > 0 && (
-                    <div style={{ marginTop: '8px', paddingTop: '8px', borderTop: '1px dashed #CBD5E1', color: '#16A34A', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                    <div style={{ marginTop: '8px', paddingTop: '8px', borderTop: '1px dashed #D8C9B8', color: '#16A34A', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                       <CheckCircle2 size={13} color="#16A34A" />
                       <span>Applied coupon will be restored to your account</span>
                     </div>

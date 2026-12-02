@@ -85,7 +85,7 @@ export const SignupPage = () => {
           style={{
             background: 'none',
             border: 'none',
-            color: '#64748B',
+            color: '#7A6356',
             display: 'inline-flex',
             alignItems: 'center',
             gap: '6px',

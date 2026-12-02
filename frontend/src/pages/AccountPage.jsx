@@ -375,11 +375,11 @@ export const AccountPage = () => {
               onClick={() => setActiveTab('orders')}
               id="hub-quick-orders-btn"
             >
-              <Package size={22} color="#2874F0" />
+              <Package size={22} color="#38251E" />
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', lineHeight: 1.2 }}>
                 <span>My Orders</span>
                 {orders.length > 0 && (
-                  <small style={{ fontSize: '11px', color: '#64748B', fontWeight: 500 }}>
+                  <small style={{ fontSize: '11px', color: '#7A6356', fontWeight: 500 }}>
                     {orders.length} placed
                   </small>
                 )}
@@ -392,10 +392,10 @@ export const AccountPage = () => {
               onClick={() => setActiveTab('wishlist')}
               id="hub-quick-wishlist-btn"
             >
-              <Heart size={22} color="#2874F0" />
+              <Heart size={22} color="#38251E" />
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', lineHeight: 1.2 }}>
                 <span>Wishlist</span>
-                <small style={{ fontSize: '11px', color: '#64748B', fontWeight: 500 }}>
+                <small style={{ fontSize: '11px', color: '#7A6356', fontWeight: 500 }}>
                   {wishlist ? wishlist.size : 0} items
                 </small>
               </div>
@@ -407,7 +407,7 @@ export const AccountPage = () => {
               onClick={() => setModalView('coupons')}
               id="hub-quick-coupons-btn"
             >
-              <Gift size={22} color="#2874F0" />
+              <Gift size={22} color="#38251E" />
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', lineHeight: 1.2 }}>
                 <span>Coupons</span>
                 <small style={{ fontSize: '11px', color: '#059669', fontWeight: 700 }}>
@@ -422,10 +422,10 @@ export const AccountPage = () => {
               onClick={() => setModalView('help')}
               id="hub-quick-help-btn"
             >
-              <Headphones size={22} color="#2874F0" />
+              <Headphones size={22} color="#38251E" />
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', lineHeight: 1.2 }}>
                 <span>Help Center</span>
-                <small style={{ fontSize: '11px', color: '#64748B', fontWeight: 500 }}>
+                <small style={{ fontSize: '11px', color: '#7A6356', fontWeight: 500 }}>
                   24x7 Support
                 </small>
               </div>
@@ -703,7 +703,7 @@ export const AccountPage = () => {
                   <button
                     type="button"
                     className="fk-action-primary-btn"
-                    style={{ backgroundColor: '#F1F5F9', color: '#475569' }}
+                    style={{ backgroundColor: '#F5EFE6', color: '#5E463A' }}
                     onClick={() => {
                       setIsEditingProfile(false);
                       setProfileName(user.name || '');
@@ -717,7 +717,7 @@ export const AccountPage = () => {
               )}
             </form>
 
-            <div style={{ borderTop: '1px solid #F1F5F9', paddingTop: '20px', marginTop: '10px' }}>
+            <div style={{ borderTop: '1px solid #F5EFE6', paddingTop: '20px', marginTop: '10px' }}>
               {/* Email Address (Read Only) */}
               <div className="fk-profile-field-group">
                 <div className="fk-profile-field-title">Email Address</div>
@@ -733,16 +733,16 @@ export const AccountPage = () => {
                     <span>Verified</span>
                   </div>
                 </div>
-                <p style={{ fontSize: '12px', color: '#64748B', marginTop: '6px' }}>
+                <p style={{ fontSize: '12px', color: '#7A6356', marginTop: '6px' }}>
                   Your registered email address is securely tied to your order history and account security.
                 </p>
               </div>
 
               {/* Security & Account Metadata */}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '14px', marginTop: '20px' }}>
-                <div style={{ padding: '12px 14px', backgroundColor: '#F8FAFC', borderRadius: '8px', border: '1px solid #E2E8F0' }}>
-                  <div style={{ fontSize: '11.5px', color: '#64748B', fontWeight: 600 }}>SIGN-IN METHOD</div>
-                  <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#0F172A', marginTop: '4px' }}>
+                <div style={{ padding: '12px 14px', backgroundColor: '#FAF8F5', borderRadius: '8px', border: '1px solid #E9DDCC' }}>
+                  <div style={{ fontSize: '11.5px', color: '#7A6356', fontWeight: 600 }}>SIGN-IN METHOD</div>
+                  <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#2C1E18', marginTop: '4px' }}>
                     {user.provider === 'google' ? 'Google OAuth 2.0' : 'Email & Password'}
                   </div>
                 </div>
@@ -782,7 +782,7 @@ export const AccountPage = () => {
             {/* Inline Add Address Form */}
             {showAddAddressForm && (
               <div className="fk-add-address-box">
-                <h3 style={{ margin: '0 0 12px 0', fontSize: '15px', fontWeight: 800, color: '#1E3A8A' }}>
+                <h3 style={{ margin: '0 0 12px 0', fontSize: '15px', fontWeight: 800, color: '#2C1E18' }}>
                   Add a New Address
                 </h3>
 
@@ -931,7 +931,7 @@ export const AccountPage = () => {
                     <button
                       type="button"
                       className="fk-action-primary-btn"
-                      style={{ backgroundColor: '#F1F5F9', color: '#475569' }}
+                      style={{ backgroundColor: '#F5EFE6', color: '#5E463A' }}
                       onClick={() => setShowAddAddressForm(false)}
                     >
                       Cancel
@@ -986,7 +986,7 @@ export const AccountPage = () => {
                       <span className="fk-addr-type-tag">{addr.type || 'HOME'}</span>
                       {addr.isDefault && <span className="fk-addr-default-tag">DEFAULT</span>}
                       {selectedAddress && (selectedAddress._id === addr._id || selectedAddress.id === addr.id) && (
-                        <span className="fk-addr-default-tag" style={{ backgroundColor: '#0284C7', color: '#FFFFFF' }}>
+                        <span className="fk-addr-default-tag" style={{ backgroundColor: '#38251E', color: '#FFFFFF' }}>
                           SELECTED FOR DELIVERY
                         </span>
                       )}
@@ -1006,7 +1006,7 @@ export const AccountPage = () => {
                         <button
                           type="button"
                           className="cart-change-addr-btn"
-                          style={{ padding: '3px 10px', fontSize: '12px', border: '1px solid #0284C7' }}
+                          style={{ padding: '3px 10px', fontSize: '12px', border: '1px solid #38251E' }}
                           onClick={() => {
                             selectAddress(addr);
                             showToast(`Delivery location set to ${addr.city} (${addr.pincode})`);
@@ -1015,8 +1015,8 @@ export const AccountPage = () => {
                           Deliver to this address
                         </button>
                       ) : (
-                        <span style={{ fontSize: '12px', color: '#0284C7', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                          <CheckCircle2 size={13} color="#0284C7" />
+                        <span style={{ fontSize: '12px', color: '#38251E', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                          <CheckCircle2 size={13} color="#38251E" />
                           <span>Active Delivery Address</span>
                         </span>
                       )}
@@ -1062,7 +1062,7 @@ export const AccountPage = () => {
                         <div className="fk-sk-line skeleton-shimmer" style={{ width: '35%', height: '11px' }} />
                       </div>
                     </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '10px', borderTop: '1px solid #F1F5F9' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '10px', borderTop: '1px solid #F5EFE6' }}>
                       <div className="fk-sk-line skeleton-shimmer" style={{ width: '140px', height: '12px' }} />
                       <div className="fk-sk-box skeleton-shimmer" style={{ width: '96px', height: '30px', borderRadius: '6px' }} />
                     </div>
@@ -1093,7 +1093,7 @@ export const AccountPage = () => {
                   <div
                     key={order.id || order._id}
                     style={{
-                      border: '1px solid #E2E8F0',
+                      border: '1px solid #E9DDCC',
                       borderRadius: '10px',
                       padding: '16px',
                       backgroundColor: '#FFFFFF'
@@ -1105,13 +1105,13 @@ export const AccountPage = () => {
                         justifyContent: 'space-between',
                         alignItems: 'center',
                         marginBottom: '8px',
-                        borderBottom: '1px solid #F1F5F9',
+                        borderBottom: '1px solid #F5EFE6',
                         paddingBottom: '8px'
                       }}
                     >
                       <div>
-                        <span style={{ fontSize: '12px', color: '#64748B' }}>Order ID: </span>
-                        <strong style={{ fontSize: '13px', color: '#0F172A' }}>{order.id || order._id}</strong>
+                        <span style={{ fontSize: '12px', color: '#7A6356' }}>Order ID: </span>
+                        <strong style={{ fontSize: '13px', color: '#2C1E18' }}>{order.id || order._id}</strong>
                       </div>
                       <span
                         style={{
@@ -1119,22 +1119,22 @@ export const AccountPage = () => {
                             order.status === 'DELIVERED'
                               ? '#ECFDF5'
                               : order.status === 'SHIPPED'
-                              ? '#EDE9FE'
+                              ? '#FAF3EC'
                               : order.status === 'CANCELLED'
                               ? '#FEF2F2'
                               : order.status === 'PROCESSING'
                               ? '#FEF3C7'
-                              : '#EFF6FF',
+                              : '#FAF3EC',
                           color:
                             order.status === 'DELIVERED'
                               ? '#047857'
                               : order.status === 'SHIPPED'
-                              ? '#6D28D9'
+                              ? '#654332'
                               : order.status === 'CANCELLED'
                               ? '#B91C1C'
                               : order.status === 'PROCESSING'
                               ? '#B45309'
-                              : '#1D4ED8',
+                              : '#2C1E18',
                           padding: '4px 10px',
                           borderRadius: '20px',
                           fontSize: '11px',
@@ -1158,15 +1158,15 @@ export const AccountPage = () => {
                               <img
                                 src={item.image}
                                 alt={item.name}
-                                style={{ width: '44px', height: '44px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #E2E8F0', backgroundColor: '#F8FAFC' }}
+                                style={{ width: '44px', height: '44px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #E9DDCC', backgroundColor: '#FAF8F5' }}
                                 onError={(e) => { e.currentTarget.src = '/favicon.svg'; }}
                               />
                             )}
                             <div style={{ flex: 1, minWidth: 0 }}>
-                              <div style={{ fontSize: '13px', fontWeight: 600, color: '#1E293B', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                              <div style={{ fontSize: '13px', fontWeight: 600, color: '#30221C', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                                 {item.name}
                               </div>
-                              <div style={{ fontSize: '12px', color: '#64748B' }}>
+                              <div style={{ fontSize: '12px', color: '#7A6356' }}>
                                 Qty: {item.quantity} {item.size ? `(${item.size})` : ''} • ₹{item.unitPrice || item.price || 0} each
                               </div>
                             </div>
@@ -1182,12 +1182,12 @@ export const AccountPage = () => {
                         alignItems: 'center',
                         marginTop: '10px',
                         paddingTop: '10px',
-                        borderTop: '1px solid #F1F5F9',
+                        borderTop: '1px solid #F5EFE6',
                         flexWrap: 'wrap',
                         gap: '10px'
                       }}
                     >
-                      <div style={{ fontSize: '12px', color: '#64748B' }}>
+                      <div style={{ fontSize: '12px', color: '#7A6356' }}>
                         <div>
                           {order.createdAt
                             ? new Date(order.createdAt).toLocaleDateString('en-IN', {
@@ -1198,7 +1198,7 @@ export const AccountPage = () => {
                             : 'Recently Placed'}
                           {order.paymentMethod ? ` • ${order.paymentMethod.toUpperCase()}` : ''}
                         </div>
-                        <div style={{ fontSize: '14.5px', fontWeight: 800, color: '#0F172A', marginTop: '2px' }}>
+                        <div style={{ fontSize: '14.5px', fontWeight: 800, color: '#2C1E18', marginTop: '2px' }}>
                           Total: ₹{order.totalAmount}
                         </div>
                       </div>
@@ -1213,7 +1213,7 @@ export const AccountPage = () => {
                             display: 'inline-flex',
                             alignItems: 'center',
                             gap: '6px',
-                            backgroundColor: '#2563EB',
+                            backgroundColor: '#38251E',
                             color: '#FFFFFF',
                             borderRadius: '8px'
                           }}
@@ -1245,7 +1245,7 @@ export const AccountPage = () => {
             {loadingWishlist ? (
               <div className="fk-wishlist-grid" aria-hidden="true">
                 {[1, 2, 3, 4].map((n) => (
-                  <div key={n} className="fk-wishlist-card fk-order-card-skeleton" style={{ padding: '14px', border: '1px solid #E2E8F0', borderRadius: '10px' }}>
+                  <div key={n} className="fk-wishlist-card fk-order-card-skeleton" style={{ padding: '14px', border: '1px solid #E9DDCC', borderRadius: '10px' }}>
                     <div className="fk-wishlist-info-wrap" style={{ display: 'flex', gap: '14px' }}>
                       <div className="fk-sk-box skeleton-shimmer" style={{ width: '80px', height: '80px', borderRadius: '8px', flexShrink: 0 }} />
                       <div className="fk-wishlist-details" style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -1375,7 +1375,7 @@ export const AccountPage = () => {
               {modalView === 'coupons' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                   {loadingCoupons ? (
-                    <div style={{ padding: '24px', textAlign: 'center', color: '#64748B', fontSize: '13px' }}>
+                    <div style={{ padding: '24px', textAlign: 'center', color: '#7A6356', fontSize: '13px' }}>
                       Loading available coupons...
                     </div>
                   ) : availableCoupons.length > 0 ? (
@@ -1383,18 +1383,18 @@ export const AccountPage = () => {
                       <div
                         key={c._id || c.code}
                         style={{
-                          border: '1px dashed #2874F0',
+                          border: '1px dashed #38251E',
                           borderRadius: '8px',
                           padding: '14px',
-                          backgroundColor: '#F0F7FF',
+                          backgroundColor: '#FAF3EC',
                           display: 'flex',
                           justifyContent: 'space-between',
                           alignItems: 'center'
                         }}
                       >
                         <div>
-                          <strong style={{ fontSize: '15px', color: '#1E3A8A', letterSpacing: '0.5px' }}>{c.code}</strong>
-                          <p style={{ margin: '2px 0 0 0', fontSize: '12px', color: '#475569' }}>
+                          <strong style={{ fontSize: '15px', color: '#2C1E18', letterSpacing: '0.5px' }}>{c.code}</strong>
+                          <p style={{ margin: '2px 0 0 0', fontSize: '12px', color: '#5E463A' }}>
                             {c.description || (c.discountType === 'percentage' ? `Flat ${c.discountValue}% OFF` : `Flat ₹${c.discountValue} OFF`)}
                             {c.minOrderValue > 0 ? ` (Min Order ₹${c.minOrderValue})` : ''}
                           </p>
@@ -1409,7 +1409,7 @@ export const AccountPage = () => {
                       </div>
                     ))
                   ) : (
-                    <div style={{ padding: '24px', textAlign: 'center', color: '#64748B', fontSize: '13px' }}>
+                    <div style={{ padding: '24px', textAlign: 'center', color: '#7A6356', fontSize: '13px' }}>
                       No active coupons available right now. Check back soon!
                     </div>
                   )}
@@ -1463,31 +1463,31 @@ export const AccountPage = () => {
               {/* 3. PAYMENT PREFERENCES MODAL */}
               {modalView === 'cards' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                  <div style={{ padding: '12px 14px', border: '1px solid #E2E8F0', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '12px' }}>
-                    <CreditCard size={20} color="#2874F0" />
+                  <div style={{ padding: '12px 14px', border: '1px solid #E9DDCC', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '12px' }}>
+                    <CreditCard size={20} color="#38251E" />
                     <div style={{ flex: 1 }}>
-                      <strong style={{ fontSize: '13.5px', color: '#0F172A', display: 'block' }}>UPI Quick Pay</strong>
-                      <span style={{ fontSize: '11.5px', color: '#64748B' }}>Google Pay, PhonePe, Paytm, BHIM UPI</span>
+                      <strong style={{ fontSize: '13.5px', color: '#2C1E18', display: 'block' }}>UPI Quick Pay</strong>
+                      <span style={{ fontSize: '11.5px', color: '#7A6356' }}>Google Pay, PhonePe, Paytm, BHIM UPI</span>
                     </div>
                     <span style={{ fontSize: '11px', fontWeight: 700, color: '#16A34A', background: '#DCFCE7', padding: '2px 8px', borderRadius: '4px' }}>Active</span>
                   </div>
 
-                  <div style={{ padding: '12px 14px', border: '1px solid #E2E8F0', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '12px' }}>
-                    <ShoppingBag size={20} color="#2874F0" />
+                  <div style={{ padding: '12px 14px', border: '1px solid #E9DDCC', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '12px' }}>
+                    <ShoppingBag size={20} color="#38251E" />
                     <div style={{ flex: 1 }}>
-                      <strong style={{ fontSize: '13.5px', color: '#0F172A', display: 'block' }}>Cash on Delivery (COD)</strong>
-                      <span style={{ fontSize: '11.5px', color: '#64748B' }}>Pay cash or UPI upon delivery at doorstep</span>
+                      <strong style={{ fontSize: '13.5px', color: '#2C1E18', display: 'block' }}>Cash on Delivery (COD)</strong>
+                      <span style={{ fontSize: '11.5px', color: '#7A6356' }}>Pay cash or UPI upon delivery at doorstep</span>
                     </div>
                     <span style={{ fontSize: '11px', fontWeight: 700, color: '#16A34A', background: '#DCFCE7', padding: '2px 8px', borderRadius: '4px' }}>Available</span>
                   </div>
 
-                  <div style={{ padding: '12px 14px', border: '1px solid #E2E8F0', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '12px' }}>
+                  <div style={{ padding: '12px 14px', border: '1px solid #E9DDCC', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '12px' }}>
                     <ShieldCheck size={20} color="#16A34A" />
                     <div style={{ flex: 1 }}>
-                      <strong style={{ fontSize: '13.5px', color: '#0F172A', display: 'block' }}>Cards &amp; Net Banking</strong>
-                      <span style={{ fontSize: '11.5px', color: '#64748B' }}>100% secure payment gateway with SSL encryption</span>
+                      <strong style={{ fontSize: '13.5px', color: '#2C1E18', display: 'block' }}>Cards &amp; Net Banking</strong>
+                      <span style={{ fontSize: '11.5px', color: '#7A6356' }}>100% secure payment gateway with SSL encryption</span>
                     </div>
-                    <span style={{ fontSize: '11px', fontWeight: 700, color: '#2563EB', background: '#EFF6FF', padding: '2px 8px', borderRadius: '4px' }}>Secure</span>
+                    <span style={{ fontSize: '11px', fontWeight: 700, color: '#38251E', background: '#FAF3EC', padding: '2px 8px', borderRadius: '4px' }}>Secure</span>
                   </div>
                 </div>
               )}
@@ -1508,13 +1508,13 @@ export const AccountPage = () => {
                         showToast(`App language set to ${lang.name} (${lang.native})`);
                         setModalView(null);
                       }}
-                      style={{ padding: '12px 14px', border: '1px solid #E2E8F0', borderRadius: '8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer', backgroundColor: lang.code === 'en' ? '#EFF6FF' : '#FFFFFF' }}
+                      style={{ padding: '12px 14px', border: '1px solid #E9DDCC', borderRadius: '8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer', backgroundColor: lang.code === 'en' ? '#FAF3EC' : '#FFFFFF' }}
                     >
                       <div>
-                        <strong style={{ fontSize: '14px', color: '#0F172A' }}>{lang.name}</strong>
-                        <span style={{ fontSize: '12px', color: '#64748B', marginLeft: '8px' }}>({lang.native})</span>
+                        <strong style={{ fontSize: '14px', color: '#2C1E18' }}>{lang.name}</strong>
+                        <span style={{ fontSize: '12px', color: '#7A6356', marginLeft: '8px' }}>({lang.native})</span>
                       </div>
-                      {lang.code === 'en' && <Check size={18} color="#2874F0" />}
+                      {lang.code === 'en' && <Check size={18} color="#38251E" />}
                     </div>
                   ))}
                 </div>
@@ -1532,7 +1532,7 @@ export const AccountPage = () => {
                     <span style={{ fontSize: '11px', fontWeight: 800, color: '#166534' }}>THIS DEVICE</span>
                   </div>
 
-                  <p style={{ fontSize: '12px', color: '#64748B', margin: '4px 0 0 0' }}>
+                  <p style={{ fontSize: '12px', color: '#7A6356', margin: '4px 0 0 0' }}>
                     Your session is protected with secure HTTP-only cookies and token expiry.
                   </p>
 
@@ -1642,7 +1642,7 @@ export const AccountPage = () => {
               {/* 9. REVIEWS / NOTIFICATIONS / PRIVACY */}
               {['reviews', 'notifications', 'privacy'].includes(modalView) && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                  <p style={{ fontSize: '13px', color: '#475569', margin: 0, lineHeight: 1.5 }}>
+                  <p style={{ fontSize: '13px', color: '#5E463A', margin: 0, lineHeight: 1.5 }}>
                     {modalView === 'reviews' && 'You haven’t submitted any product reviews yet. Once your order arrives, share your honest feedback to help fellow homemakers choose the best cleaners!'}
                     {modalView === 'notifications' && 'You will receive real-time order confirmation, dispatch alerts, and tracking links directly via Email and SMS.'}
                     {modalView === 'privacy' && 'Your account data, delivery addresses, and payment details are encrypted using industry-standard SSL/TLS protocols. We never share your information with third parties.'}

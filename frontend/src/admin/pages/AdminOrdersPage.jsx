@@ -312,9 +312,9 @@ export const AdminOrdersPage = () => {
             style={{
               padding: '7px 14px',
               borderRadius: '20px',
-              border: statusFilter === tab.key ? '1.5px solid #2563EB' : '1px solid #E2E8F0',
-              background: statusFilter === tab.key ? '#EFF6FF' : '#FFFFFF',
-              color: statusFilter === tab.key ? '#2563EB' : '#64748B',
+              border: statusFilter === tab.key ? '1.5px solid #38251E' : '1px solid #E9DDCC',
+              background: statusFilter === tab.key ? '#FAF3EC' : '#FFFFFF',
+              color: statusFilter === tab.key ? '#38251E' : '#7A6356',
               fontSize: '13px',
               fontWeight: 700,
               cursor: 'pointer',
@@ -335,7 +335,7 @@ export const AdminOrdersPage = () => {
             <div style={{ position: 'relative' }}>
               <Search
                 size={16}
-                style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: '#94A3B8' }}
+                style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: '#8F7565' }}
               />
               <input
                 type="text"
@@ -364,7 +364,7 @@ export const AdminOrdersPage = () => {
             </select>
           </div>
 
-          <div style={{ fontSize: '12.5px', color: '#64748B', fontWeight: 600 }}>
+          <div style={{ fontSize: '12.5px', color: '#7A6356', fontWeight: 600 }}>
             Showing {orders.length} of {pagination.total} orders
           </div>
         </div>
@@ -387,16 +387,16 @@ export const AdminOrdersPage = () => {
             <tbody>
               {loading && orders.length === 0 ? (
                 <tr>
-                  <td colSpan="8" style={{ textAlign: 'center', padding: '40px', color: '#64748B' }}>
-                    <div style={{ width: '28px', height: '28px', border: '3px solid #E2E8F0', borderTopColor: '#2563EB', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 10px auto' }} />
+                  <td colSpan="8" style={{ textAlign: 'center', padding: '40px', color: '#7A6356' }}>
+                    <div style={{ width: '28px', height: '28px', border: '3px solid #E9DDCC', borderTopColor: '#38251E', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 10px auto' }} />
                     Loading orders...
                   </td>
                 </tr>
               ) : orders.length === 0 ? (
                 <tr>
-                  <td colSpan="8" style={{ textAlign: 'center', padding: '48px', color: '#64748B' }}>
-                    <ShoppingBag size={32} style={{ margin: '0 auto 10px auto', color: '#CBD5E1' }} />
-                    <p style={{ fontWeight: 700, margin: '0 0 4px 0', color: '#0F172A' }}>No orders found</p>
+                  <td colSpan="8" style={{ textAlign: 'center', padding: '48px', color: '#7A6356' }}>
+                    <ShoppingBag size={32} style={{ margin: '0 auto 10px auto', color: '#D8C9B8' }} />
+                    <p style={{ fontWeight: 700, margin: '0 0 4px 0', color: '#2C1E18' }}>No orders found</p>
                     <p style={{ fontSize: '13px', margin: 0 }}>Try clearing filters or check back later.</p>
                   </td>
                 </tr>
@@ -410,7 +410,7 @@ export const AdminOrdersPage = () => {
                           background: 'none',
                           border: 'none',
                           fontWeight: 800,
-                          color: '#2563EB',
+                          color: '#38251E',
                           cursor: 'pointer',
                           padding: 0,
                           fontSize: '13.5px'
@@ -419,24 +419,24 @@ export const AdminOrdersPage = () => {
                         #{o.orderId}
                       </button>
                     </td>
-                    <td style={{ fontSize: '12.5px', color: '#64748B', whiteSpace: 'nowrap' }}>
+                    <td style={{ fontSize: '12.5px', color: '#7A6356', whiteSpace: 'nowrap' }}>
                       {formatDate(o.createdAt)}
                     </td>
                     <td>
-                      <div style={{ fontWeight: 700, color: '#0F172A' }}>{o.customerName}</div>
-                      <div style={{ fontSize: '12px', color: '#64748B' }}>
+                      <div style={{ fontWeight: 700, color: '#2C1E18' }}>{o.customerName}</div>
+                      <div style={{ fontSize: '12px', color: '#7A6356' }}>
                         {o.customerPhone || o.customerEmail || o.shippingCity}
                       </div>
                     </td>
                     <td>
-                      <span style={{ fontWeight: 700, color: '#0F172A' }}>{o.itemCount} item{o.itemCount !== 1 ? 's' : ''}</span>
+                      <span style={{ fontWeight: 700, color: '#2C1E18' }}>{o.itemCount} item{o.itemCount !== 1 ? 's' : ''}</span>
                     </td>
-                    <td style={{ fontWeight: 800, color: '#0F172A' }}>
+                    <td style={{ fontWeight: 800, color: '#2C1E18' }}>
                       {formatCurrency(o.totalAmount)}
                     </td>
                     <td>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
-                        <span style={{ fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', color: '#334155' }}>
+                        <span style={{ fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', color: '#4A362C' }}>
                           {o.paymentMethod === 'cod' ? 'COD' : 'Online'}
                         </span>
                         <span
@@ -490,14 +490,14 @@ export const AdminOrdersPage = () => {
           <div
             style={{
               padding: '12px 20px',
-              borderTop: '1px solid #E2E8F0',
+              borderTop: '1px solid #E9DDCC',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               fontSize: '13px'
             }}
           >
-            <span style={{ color: '#64748B' }}>
+            <span style={{ color: '#7A6356' }}>
               Page {pagination.page} of {pagination.totalPages}
             </span>
             <div style={{ display: 'flex', gap: '8px' }}>
@@ -535,13 +535,13 @@ export const AdminOrdersPage = () => {
                   <h2 className="admin-modal-title">Order #{selectedOrder.orderId}</h2>
                   {getStatusBadge(selectedOrder.status)}
                 </div>
-                <div style={{ fontSize: '12.5px', color: '#64748B', marginTop: '3px' }}>
+                <div style={{ fontSize: '12.5px', color: '#7A6356', marginTop: '3px' }}>
                   Placed on {formatDate(selectedOrder.createdAt)}
                 </div>
               </div>
               <button
                 onClick={() => setSelectedOrder(null)}
-                style={{ background: 'none', border: 'none', color: '#94A3B8', cursor: 'pointer' }}
+                style={{ background: 'none', border: 'none', color: '#8F7565', cursor: 'pointer' }}
               >
                 <X size={20} />
               </button>
@@ -553,8 +553,8 @@ export const AdminOrdersPage = () => {
               {canManageOrders && selectedOrder.status !== 'CANCELLED' && selectedOrder.status !== 'DELIVERED' && (
                 <div
                   style={{
-                    background: '#F8FAFC',
-                    border: '1.5px solid #E2E8F0',
+                    background: '#FAF8F5',
+                    border: '1.5px solid #E9DDCC',
                     borderRadius: '12px',
                     padding: '16px',
                     display: 'flex',
@@ -563,7 +563,7 @@ export const AdminOrdersPage = () => {
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <div style={{ fontWeight: 800, fontSize: '13.5px', color: '#0F172A' }}>
+                    <div style={{ fontWeight: 800, fontSize: '13.5px', color: '#2C1E18' }}>
                       Order Lifecycle Progression
                     </div>
                     <button
@@ -629,7 +629,7 @@ export const AdminOrdersPage = () => {
                           disabled={updatingStatus}
                           onClick={() => handleUpdateStatus('SHIPPED')}
                           className="admin-btn admin-btn-primary"
-                          style={{ width: 'fit-content', background: '#7C3AED' }}
+                          style={{ width: 'fit-content', background: '#654332' }}
                         >
                           <Truck size={15} /> Dispatch & Mark as Shipped
                         </button>
@@ -653,33 +653,33 @@ export const AdminOrdersPage = () => {
               {/* Customer & Shipping Grid */}
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                 {/* Customer Details */}
-                <div style={{ background: '#F8FAFC', borderRadius: '10px', padding: '14px', border: '1px solid #E2E8F0' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 800, fontSize: '13px', color: '#0F172A', marginBottom: '8px' }}>
-                    <UserIcon size={14} color="#2563EB" /> Customer Information
+                <div style={{ background: '#FAF8F5', borderRadius: '10px', padding: '14px', border: '1px solid #E9DDCC' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 800, fontSize: '13px', color: '#2C1E18', marginBottom: '8px' }}>
+                    <UserIcon size={14} color="#38251E" /> Customer Information
                   </div>
-                  <div style={{ fontSize: '13px', lineHeight: '1.6', color: '#334155' }}>
+                  <div style={{ fontSize: '13px', lineHeight: '1.6', color: '#4A362C' }}>
                     <div><strong>Name:</strong> {selectedOrder.shippingAddress?.fullName || selectedOrder.user?.name || 'Customer'}</div>
                     <div><strong>Phone:</strong> {selectedOrder.shippingAddress?.phone || selectedOrder.user?.phone || '—'}</div>
                     <div><strong>Email:</strong> {selectedOrder.user?.email || '—'}</div>
-                    <div style={{ fontSize: '11.5px', color: '#64748B', marginTop: '4px' }}>
+                    <div style={{ fontSize: '11.5px', color: '#7A6356', marginTop: '4px' }}>
                       Account registered: {formatDate(selectedOrder.user?.createdAt)}
                     </div>
                   </div>
                 </div>
 
                 {/* Shipping Address */}
-                <div style={{ background: '#F8FAFC', borderRadius: '10px', padding: '14px', border: '1px solid #E2E8F0' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 800, fontSize: '13px', color: '#0F172A', marginBottom: '8px' }}>
-                    <MapPin size={14} color="#2563EB" /> Shipping Destination
+                <div style={{ background: '#FAF8F5', borderRadius: '10px', padding: '14px', border: '1px solid #E9DDCC' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 800, fontSize: '13px', color: '#2C1E18', marginBottom: '8px' }}>
+                    <MapPin size={14} color="#38251E" /> Shipping Destination
                   </div>
-                  <div style={{ fontSize: '13px', lineHeight: '1.5', color: '#334155' }}>
+                  <div style={{ fontSize: '13px', lineHeight: '1.5', color: '#4A362C' }}>
                     <div>{selectedOrder.shippingAddress?.addressLine1}</div>
                     {selectedOrder.shippingAddress?.landmark && <div>Near {selectedOrder.shippingAddress.landmark}</div>}
                     <div>
                       {selectedOrder.shippingAddress?.city}, {selectedOrder.shippingAddress?.state} - {selectedOrder.shippingAddress?.pincode}
                     </div>
                     {selectedOrder.shippingDetails?.trackingNumber && (
-                      <div style={{ marginTop: '8px', padding: '6px 10px', background: '#F1F5F9', borderRadius: '6px', fontSize: '12px' }}>
+                      <div style={{ marginTop: '8px', padding: '6px 10px', background: '#F5EFE6', borderRadius: '6px', fontSize: '12px' }}>
                         <strong>Carrier:</strong> {selectedOrder.shippingDetails.carrier || 'Standard Courier'} | <strong>AWB:</strong> {selectedOrder.shippingDetails.trackingNumber}
                       </div>
                     )}
@@ -689,10 +689,10 @@ export const AdminOrdersPage = () => {
 
               {/* Items Table Snapshot */}
               <div>
-                <div style={{ fontWeight: 800, fontSize: '14px', color: '#0F172A', marginBottom: '10px' }}>
+                <div style={{ fontWeight: 800, fontSize: '14px', color: '#2C1E18', marginBottom: '10px' }}>
                   Order Items Snapshot ({selectedOrder.items?.length || 0})
                 </div>
-                <div style={{ border: '1px solid #E2E8F0', borderRadius: '10px', overflow: 'hidden' }}>
+                <div style={{ border: '1px solid #E9DDCC', borderRadius: '10px', overflow: 'hidden' }}>
                   <table className="admin-table">
                     <thead>
                       <tr>
@@ -710,17 +710,17 @@ export const AdminOrdersPage = () => {
                               <img
                                 src={item.image || '/favicon.svg'}
                                 alt={item.name}
-                                style={{ width: '40px', height: '40px', objectFit: 'contain', borderRadius: '6px', background: '#F8FAFC' }}
+                                style={{ width: '40px', height: '40px', objectFit: 'contain', borderRadius: '6px', background: '#FAF8F5' }}
                               />
                               <div>
-                                <div style={{ fontWeight: 700, color: '#0F172A' }}>{item.name}</div>
-                                {item.sku && <div style={{ fontSize: '11px', color: '#64748B' }}>SKU: {item.sku}</div>}
+                                <div style={{ fontWeight: 700, color: '#2C1E18' }}>{item.name}</div>
+                                {item.sku && <div style={{ fontSize: '11px', color: '#7A6356' }}>SKU: {item.sku}</div>}
                               </div>
                             </div>
                           </td>
                           <td style={{ fontWeight: 600 }}>{formatCurrency(item.unitPrice || item.price || (item.totalPrice / (item.quantity || 1)) || 0)}</td>
                           <td style={{ fontWeight: 700 }}>× {item.quantity}</td>
-                          <td style={{ textAlign: 'right', fontWeight: 800, color: '#0F172A' }}>
+                          <td style={{ textAlign: 'right', fontWeight: 800, color: '#2C1E18' }}>
                             {formatCurrency(item.totalPrice || ((item.unitPrice || item.price || 0) * (item.quantity || 1)))}
                           </td>
                         </tr>
@@ -733,7 +733,7 @@ export const AdminOrdersPage = () => {
               {/* Financial Breakdown */}
               <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
                 <div style={{ width: '300px', display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '13px' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', color: '#64748B' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', color: '#7A6356' }}>
                     <span>Items Subtotal:</span>
                     <span>{formatCurrency(selectedOrder.pricing?.itemsSubtotal || selectedOrder.itemsTotal || selectedOrder.items?.reduce((s, i) => s + (i.totalPrice || (i.unitPrice || i.price || 0) * (i.quantity || 1)), 0))}</span>
                   </div>
@@ -744,12 +744,12 @@ export const AdminOrdersPage = () => {
                     </div>
                   )}
                   {selectedOrder.pricing?.prepaidDiscount > 0 && (
-                    <div style={{ display: 'flex', justifyContent: 'space-between', color: '#0284C7', fontWeight: 600 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', color: '#38251E', fontWeight: 600 }}>
                       <span>Prepaid Discount:</span>
                       <span>-{formatCurrency(selectedOrder.pricing.prepaidDiscount)}</span>
                     </div>
                   )}
-                  <div style={{ display: 'flex', justifyContent: 'space-between', color: '#64748B' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', color: '#7A6356' }}>
                     <span>Shipping Charges:</span>
                     <span>{selectedOrder.shippingCharges ? formatCurrency(selectedOrder.shippingCharges) : 'FREE'}</span>
                   </div>
@@ -759,9 +759,9 @@ export const AdminOrdersPage = () => {
                       justifyContent: 'space-between',
                       fontWeight: 800,
                       fontSize: '16px',
-                      color: '#0F172A',
+                      color: '#2C1E18',
                       paddingTop: '8px',
-                      borderTop: '1.5px solid #E2E8F0'
+                      borderTop: '1.5px solid #E9DDCC'
                     }}
                   >
                     <span>Final Order Total:</span>
@@ -773,22 +773,22 @@ export const AdminOrdersPage = () => {
               {/* Timeline Audit History */}
               {selectedOrder.timeline && selectedOrder.timeline.length > 0 && (
                 <div>
-                  <div style={{ fontWeight: 800, fontSize: '14px', color: '#0F172A', marginBottom: '12px' }}>
+                  <div style={{ fontWeight: 800, fontSize: '14px', color: '#2C1E18', marginBottom: '12px' }}>
                     Order Timeline & Audit Trail
                   </div>
                   <div className="admin-timeline">
                     {selectedOrder.timeline.map((entry, idx) => (
                       <div key={idx} className="admin-timeline-item">
                         <div className="admin-timeline-dot" />
-                        <div style={{ fontSize: '13px', fontWeight: 700, color: '#0F172A' }}>
+                        <div style={{ fontSize: '13px', fontWeight: 700, color: '#2C1E18' }}>
                           {entry.title || entry.status}
                         </div>
                         {entry.note && (
-                          <div style={{ fontSize: '12px', color: '#475569', marginTop: '2px' }}>
+                          <div style={{ fontSize: '12px', color: '#5E463A', marginTop: '2px' }}>
                             {entry.note}
                           </div>
                         )}
-                        <div style={{ fontSize: '11px', color: '#94A3B8', marginTop: '2px' }}>
+                        <div style={{ fontSize: '11px', color: '#8F7565', marginTop: '2px' }}>
                           {formatDate(entry.timestamp)} • by {entry.updatedBy || 'System'}
                         </div>
                       </div>
@@ -821,14 +821,14 @@ export const AdminOrdersPage = () => {
               </h2>
               <button
                 onClick={() => setCancelModalOpen(false)}
-                style={{ background: 'none', border: 'none', color: '#94A3B8', cursor: 'pointer' }}
+                style={{ background: 'none', border: 'none', color: '#8F7565', cursor: 'pointer' }}
               >
                 <X size={18} />
               </button>
             </div>
             <form onSubmit={handleCancelOrderSubmit}>
               <div className="admin-modal-body">
-                <p style={{ fontSize: '13px', color: '#475569', margin: '0 0 14px 0' }}>
+                <p style={{ fontSize: '13px', color: '#5E463A', margin: '0 0 14px 0' }}>
                   Cancelling will immediately restore all purchased items back into live available inventory. This action is recorded in the audit logs.
                 </p>
 
@@ -855,7 +855,7 @@ export const AdminOrdersPage = () => {
                       onChange={(e) => setRefundPayment(e.target.checked)}
                       style={{ width: '16px', height: '16px' }}
                     />
-                    <label htmlFor="refundPaymentCheckbox" style={{ fontSize: '13px', fontWeight: 600, color: '#0F172A' }}>
+                    <label htmlFor="refundPaymentCheckbox" style={{ fontSize: '13px', fontWeight: 600, color: '#2C1E18' }}>
                       Mark payment status as Refunded
                     </label>
                   </div>

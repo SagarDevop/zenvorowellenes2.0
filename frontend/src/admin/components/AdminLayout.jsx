@@ -132,12 +132,12 @@ const AdminLayoutInner = () => {
                 <Sparkles size={12} />
                 NEW ORDER RECEIVED!
               </span>
-              <span style={{ fontSize: '10.5px', color: '#94A3B8' }}>Live</span>
+              <span style={{ fontSize: '10.5px', color: '#8F7565' }}>Live</span>
             </div>
-            <div style={{ fontSize: '13px', fontWeight: 800, color: '#0F172A', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <div style={{ fontSize: '13px', fontWeight: 800, color: '#2C1E18', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               #{latestAlert.orderId}
             </div>
-            <div style={{ fontSize: '12px', color: '#475569', marginTop: '2px' }}>
+            <div style={{ fontSize: '12px', color: '#5E463A', marginTop: '2px' }}>
               <strong>{latestAlert.customerName}</strong> • ₹{latestAlert.totalAmount} ({(latestAlert.paymentMethod || 'COD').toUpperCase()})
             </div>
             <div style={{ marginTop: '10px', display: 'flex', gap: '8px' }}>
@@ -162,7 +162,7 @@ const AdminLayoutInner = () => {
           </div>
           <button
             onClick={dismissAlert}
-            style={{ background: 'none', border: 'none', color: '#94A3B8', cursor: 'pointer', padding: '2px', marginLeft: '4px' }}
+            style={{ background: 'none', border: 'none', color: '#8F7565', cursor: 'pointer', padding: '2px', marginLeft: '4px' }}
             title="Close"
           >
             <X size={15} />
@@ -181,7 +181,7 @@ const AdminLayoutInner = () => {
           {mobileMenuOpen && (
             <button
               onClick={() => setMobileMenuOpen(false)}
-              style={{ background: 'none', border: 'none', color: '#94A3B8', marginLeft: 'auto', cursor: 'pointer', padding: '4px' }}
+              style={{ background: 'none', border: 'none', color: '#8F7565', marginLeft: 'auto', cursor: 'pointer', padding: '4px' }}
               aria-label="Close navigation"
             >
               <X size={18} />
@@ -235,7 +235,7 @@ const AdminLayoutInner = () => {
             style={{
               background: 'none',
               border: 'none',
-              color: '#94A3B8',
+              color: '#8F7565',
               cursor: 'pointer',
               padding: '6px',
               borderRadius: '6px',
@@ -245,7 +245,7 @@ const AdminLayoutInner = () => {
               transition: 'all 0.15s ease'
             }}
             onMouseEnter={(e) => (e.currentTarget.style.color = '#EF4444')}
-            onMouseLeave={(e) => (e.currentTarget.style.color = '#94A3B8')}
+            onMouseLeave={(e) => (e.currentTarget.style.color = '#8F7565')}
           >
             <LogOut size={16} />
           </button>
@@ -265,7 +265,7 @@ const AdminLayoutInner = () => {
             </button>
             <div className="admin-breadcrumb">
               <span>Admin</span>
-              <ChevronRight size={13} color="#94A3B8" />
+              <ChevronRight size={13} color="#8F7565" />
               <span className="admin-breadcrumb-active">{getPageTitle()}</span>
             </div>
           </div>
@@ -293,8 +293,8 @@ const AdminLayoutInner = () => {
                 </>
               ) : (
                 <>
-                  <VolumeX size={15} style={{ color: '#94A3B8' }} />
-                  <span style={{ fontSize: '11.5px', color: '#94A3B8' }}>Muted</span>
+                  <VolumeX size={15} style={{ color: '#8F7565' }} />
+                  <span style={{ fontSize: '11.5px', color: '#8F7565' }}>Muted</span>
                 </>
               )}
             </button>
@@ -319,7 +319,7 @@ const AdminLayoutInner = () => {
               {bellOpen && (
                 <div className="admin-bell-popover">
                   <div className="admin-bell-popover-header">
-                    <span style={{ fontSize: '12px', fontWeight: 700, color: '#0F172A' }}>
+                    <span style={{ fontSize: '12px', fontWeight: 700, color: '#2C1E18' }}>
                       Live Activity ({incomingOrders.length})
                     </span>
                     <button
@@ -327,14 +327,14 @@ const AdminLayoutInner = () => {
                         markAllAsRead();
                         setBellOpen(false);
                       }}
-                      style={{ background: 'none', border: 'none', color: '#2563EB', fontSize: '11.5px', fontWeight: 600, cursor: 'pointer' }}
+                      style={{ background: 'none', border: 'none', color: '#38251E', fontSize: '11.5px', fontWeight: 600, cursor: 'pointer' }}
                     >
                       Clear
                     </button>
                   </div>
                   <div style={{ maxHeight: '280px', overflowY: 'auto' }}>
                     {incomingOrders.length === 0 ? (
-                      <div style={{ padding: '24px 16px', textAlign: 'center', color: '#94A3B8', fontSize: '12.5px' }}>
+                      <div style={{ padding: '24px 16px', textAlign: 'center', color: '#8F7565', fontSize: '12.5px' }}>
                         No incoming orders received during this session yet.
                       </div>
                     ) : (
@@ -349,10 +349,10 @@ const AdminLayoutInner = () => {
                         >
                           <div style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#10B981', marginTop: '6px', flexShrink: 0 }} />
                           <div style={{ flex: 1, minWidth: 0 }}>
-                            <div style={{ fontSize: '12px', fontWeight: 700, color: '#0F172A' }}>
+                            <div style={{ fontSize: '12px', fontWeight: 700, color: '#2C1E18' }}>
                               #{ord.orderId}
                             </div>
-                            <div style={{ fontSize: '11px', color: '#64748B' }}>
+                            <div style={{ fontSize: '11px', color: '#7A6356' }}>
                               {ord.customerName} • ₹{ord.totalAmount} ({ord.paymentMethod?.toUpperCase()})
                             </div>
                           </div>
@@ -361,13 +361,13 @@ const AdminLayoutInner = () => {
                     )}
                   </div>
                   {incomingOrders.length > 0 && (
-                    <div style={{ padding: '8px 16px', background: '#F8FAFC', borderTop: '1px solid #F1F5F9', textAlign: 'center' }}>
+                    <div style={{ padding: '8px 16px', background: '#FAF8F5', borderTop: '1px solid #F5EFE6', textAlign: 'center' }}>
                       <button
                         onClick={() => {
                           setBellOpen(false);
                           navigate('/admin/orders');
                         }}
-                        style={{ background: 'none', border: 'none', color: '#2563EB', fontSize: '11.5px', fontWeight: 700, cursor: 'pointer' }}
+                        style={{ background: 'none', border: 'none', color: '#38251E', fontSize: '11.5px', fontWeight: 700, cursor: 'pointer' }}
                       >
                         Go to Order Management →
                       </button>
@@ -389,7 +389,7 @@ const AdminLayoutInner = () => {
             </a>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', background: '#EFF6FF', color: '#1D4ED8', padding: '3px 8px', borderRadius: '9999px', fontSize: '11px', fontWeight: 700 }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', background: '#FAF3EC', color: '#2C1E18', padding: '3px 8px', borderRadius: '9999px', fontSize: '11px', fontWeight: 700 }}>
                 <Shield size={12} />
                 <span>{(admin?.role || 'admin').toUpperCase()}</span>
               </div>
@@ -420,10 +420,10 @@ export const AdminLayout = () => {
 
   if (loading) {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#F8FAFC' }}>
+      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#FAF8F5' }}>
         <div style={{ textAlign: 'center' }}>
-          <div style={{ width: '36px', height: '36px', border: '3px solid #E2E8F0', borderTopColor: '#2563EB', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 12px auto' }} />
-          <p style={{ color: '#64748B', fontSize: '13px', fontWeight: 600 }}>Verifying Administrator Session...</p>
+          <div style={{ width: '36px', height: '36px', border: '3px solid #E9DDCC', borderTopColor: '#38251E', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 12px auto' }} />
+          <p style={{ color: '#7A6356', fontSize: '13px', fontWeight: 600 }}>Verifying Administrator Session...</p>
         </div>
       </div>
     );

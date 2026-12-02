@@ -60,11 +60,11 @@ export const GoogleAuthButton = ({ onSuccess, onError, disabled = false }) => {
             style={{
               marginTop: '10px',
               padding: '10px 14px',
-              backgroundColor: '#EFF6FF',
-              border: '1px solid #BFDBFE',
+              backgroundColor: '#FAF3EC',
+              border: '1px solid #E9DDCC',
               borderRadius: '8px',
               fontSize: '12px',
-              color: '#1E40AF',
+              color: '#2C1E18',
               lineHeight: '1.4',
               textAlign: 'center'
             }}

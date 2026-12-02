@@ -18,11 +18,11 @@
 .skeleton-shimmer {
   background: linear-gradient(
     90deg,
-    #F1F5F9 0%,
-    #F8FAFC 25%,
-    #E2E8F0 50%,
-    #F8FAFC 75%,
-    #F1F5F9 100%
+    #F5EFE6 0%,
+    #FAF8F5 25%,
+    #E9DDCC 50%,
+    #FAF8F5 75%,
+    #F5EFE6 100%
   );
   background-size: 200% 100%;
   animation: skeletonShimmer 1.6s ease-in-out infinite;
@@ -32,7 +32,7 @@
 @media (prefers-reduced-motion: reduce) {
   .skeleton-shimmer {
     animation: none;
-    background: #E2E8F0;
+    background: #E9DDCC;
   }
 }
 
@@ -68,14 +68,14 @@
 .product-card.skeleton-card {
   pointer-events: none;
   user-select: none;
-  border-color: #E2E8F0;
+  border-color: #E9DDCC;
   background-color: #FFFFFF;
 }
 
 .product-card.skeleton-card .product-media-container,
 .cat-product-card.skeleton-card .cat-prod-img-wrap,
 .pdp-skeleton-viewport {
-  background-color: #F8FAFC !important;
+  background-color: #FAF8F5 !important;
   background-image: none !important;
 }
 
@@ -151,13 +151,13 @@
 .cat-product-card.skeleton-card {
   pointer-events: none;
   user-select: none;
-  border-color: #E2E8F0;
+  border-color: #E9DDCC;
   background-color: #FFFFFF;
 }
 
 .cat-prod-img-wrap.skeleton-wrap {
-  background-color: #F8FAFC;
-  border-color: #E2E8F0;
+  background-color: #FAF8F5;
+  border-color: #E9DDCC;
 }
 
 .skeleton-cat-thumb {
@@ -232,7 +232,7 @@
 
 .pdp-skeleton-price-block {
   padding-top: 10px;
-  border-top: 1px dashed #E2E8F0;
+  border-top: 1px dashed #E9DDCC;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -261,7 +261,7 @@
 .pdp-skeleton-mp-btn {
   height: 52px;
   border-radius: 10px;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #E9DDCC;
 }
 
 /* Variants Chips Skeleton */
@@ -275,14 +275,14 @@
 .pdp-skeleton-chip {
   height: 64px;
   border-radius: 10px;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #E9DDCC;
 }
 
 /* Offers Strip Skeleton */
 .pdp-skeleton-offer-item {
   height: 48px;
   border-radius: 8px;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #E9DDCC;
   margin-top: 8px;
 }
 
@@ -310,7 +310,7 @@
 .pdp-skeleton-badge-pill {
   height: 36px;
   border-radius: 8px;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #E9DDCC;
 }
 
 /* PDP Bottom Sticky Bar Skeleton */
@@ -321,7 +321,7 @@
   right: 0;
   height: 60px;
   background-color: #FFFFFF;
-  border-top: 1px solid #E2E8F0;
+  border-top: 1px solid #E9DDCC;
   box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
   display: flex;
   align-items: center;
@@ -346,7 +346,7 @@
   align-items: center;
   gap: 12px;
   padding: 12px 14px;
-  border-bottom: 1px solid #F1F5F9;
+  border-bottom: 1px solid #F5EFE6;
 }
 
 .search-skeleton-thumb {
@@ -376,8 +376,8 @@
 }
 
 .img-container-placeholder {
-  background: #F8FAFC;
-  background-image: linear-gradient(90deg, #F1F5F9 0%, #F8FAFC 50%, #F1F5F9 100%);
+  background: #FAF8F5;
+  background-image: linear-gradient(90deg, #F5EFE6 0%, #FAF8F5 50%, #F5EFE6 100%);
   background-size: 200% 100%;
 }
 
@@ -391,7 +391,7 @@
 }
 
 .cart-skeleton-header {
-  background-color: #2874F0;
+  background-color: #38251E;
   color: #FFFFFF;
   padding: 12px 16px;
   display: flex;
@@ -405,7 +405,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #E5E7EB;
+  border-bottom: 1px solid #EFEAE1;
   margin-bottom: 10px;
 }
 
@@ -431,7 +431,7 @@
 .cart-skeleton-card {
   background-color: #FFFFFF;
   border-radius: 10px;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #E9DDCC;
   padding: 14px;
   display: flex;
   flex-direction: column;
@@ -463,13 +463,13 @@
   align-items: center;
   justify-content: space-between;
   padding-top: 10px;
-  border-top: 1px solid #F1F5F9;
+  border-top: 1px solid #F5EFE6;
 }
 
 .cart-skeleton-price-card {
   background-color: #FFFFFF;
   border-radius: 10px;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #E9DDCC;
   padding: 16px;
   display: flex;
   flex-direction: column;

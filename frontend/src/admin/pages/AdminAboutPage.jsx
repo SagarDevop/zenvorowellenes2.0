@@ -245,8 +245,8 @@ export const AdminAboutPage = () => {
 
   if (loading || !content) {
     return (
-      <div className="admin-page-content" style={{ textAlign: 'center', padding: '80px 20px', color: '#64748B' }}>
-        <div style={{ width: '32px', height: '32px', border: '3px solid #E2E8F0', borderTopColor: '#2563EB', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 14px auto' }} />
+      <div className="admin-page-content" style={{ textAlign: 'center', padding: '80px 20px', color: '#7A6356' }}>
+        <div style={{ width: '32px', height: '32px', border: '3px solid #E9DDCC', borderTopColor: '#38251E', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 14px auto' }} />
         <span>Loading About Us CMS configuration...</span>
       </div>
     );
@@ -325,23 +325,23 @@ export const AdminAboutPage = () => {
       </div>
 
       {/* Status Bar */}
-      <div style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '8px', padding: '12px 18px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', marginBottom: '20px', fontSize: '13px' }}>
+      <div style={{ background: '#FAF8F5', border: '1px solid #E9DDCC', borderRadius: '8px', padding: '12px 18px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', marginBottom: '20px', fontSize: '13px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontWeight: 700, color: '#166534', background: '#DCFCE7', padding: '3px 8px', borderRadius: '12px', fontSize: '11.5px' }}>
             <CheckCircle size={13} />
             <span>LIVE: v{publishedVersion}</span>
           </span>
-          <span style={{ color: '#64748B' }}>
+          <span style={{ color: '#7A6356' }}>
             Last published: <strong>{publishedAt ? new Date(publishedAt).toLocaleString('en-IN') : 'Recently'}</strong>
           </span>
         </div>
-        <span style={{ color: '#475569', fontSize: '12px' }}>
+        <span style={{ color: '#5E463A', fontSize: '12px' }}>
           💡 <em>Changes saved in draft are private until you click "Publish to Live".</em>
         </span>
       </div>
 
       {/* CMS Navigation Tabs */}
-      <div style={{ display: 'flex', gap: '8px', borderBottom: '1px solid #E2E8F0', marginBottom: '24px', overflowX: 'auto', paddingBottom: '4px' }}>
+      <div style={{ display: 'flex', gap: '8px', borderBottom: '1px solid #E9DDCC', marginBottom: '24px', overflowX: 'auto', paddingBottom: '4px' }}>
         {[
           { id: 'hero', label: 'Hero & Identity', icon: Sparkles },
           { id: 'story', label: 'Story & Manifesto', icon: FileText },
@@ -362,8 +362,8 @@ export const AdminAboutPage = () => {
                 padding: '10px 16px',
                 background: 'none',
                 border: 'none',
-                borderBottom: isActive ? '2px solid #2563EB' : '2px solid transparent',
-                color: isActive ? '#2563EB' : '#64748B',
+                borderBottom: isActive ? '2px solid #38251E' : '2px solid transparent',
+                color: isActive ? '#38251E' : '#7A6356',
                 fontWeight: isActive ? 700 : 500,
                 fontSize: '13.5px',
                 cursor: 'pointer',
@@ -386,15 +386,15 @@ export const AdminAboutPage = () => {
       {activeTab === 'hero' && (
         <div className="admin-card" style={{ padding: '24px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px' }}>
-            <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 700, color: '#0F172A' }}>
+            <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 700, color: '#2C1E18' }}>
               Hero Section &amp; Brand Introduction
             </h3>
-            <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '13px', fontWeight: 600, color: '#334155' }}>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '13px', fontWeight: 600, color: '#4A362C' }}>
               <input
                 type="checkbox"
                 checked={content.hero?.isVisible !== false}
                 onChange={(e) => setContent({ ...content, hero: { ...content.hero, isVisible: e.target.checked } })}
-                style={{ accentColor: '#2563EB', width: '16px', height: '16px' }}
+                style={{ accentColor: '#38251E', width: '16px', height: '16px' }}
               />
               <span>Section Visible on Website</span>
             </label>
@@ -486,7 +486,7 @@ export const AdminAboutPage = () => {
               </div>
 
               {content.hero?.image && (
-                <div style={{ marginTop: '12px', maxWidth: '300px', border: '1px solid #E2E8F0', borderRadius: '8px', overflow: 'hidden' }}>
+                <div style={{ marginTop: '12px', maxWidth: '300px', border: '1px solid #E9DDCC', borderRadius: '8px', overflow: 'hidden' }}>
                   <img src={content.hero.image} alt="Hero Preview" style={{ width: '100%', height: 'auto', display: 'block' }} />
                 </div>
               )}
@@ -501,15 +501,15 @@ export const AdminAboutPage = () => {
       {activeTab === 'story' && (
         <div className="admin-card" style={{ padding: '24px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px' }}>
-            <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 700, color: '#0F172A' }}>
+            <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 700, color: '#2C1E18' }}>
               The Genesis Story &amp; Brand Purpose
             </h3>
-            <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '13px', fontWeight: 600, color: '#334155' }}>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '13px', fontWeight: 600, color: '#4A362C' }}>
               <input
                 type="checkbox"
                 checked={content.story?.isVisible !== false}
                 onChange={(e) => setContent({ ...content, story: { ...content.story, isVisible: e.target.checked } })}
-                style={{ accentColor: '#2563EB', width: '16px', height: '16px' }}
+                style={{ accentColor: '#38251E', width: '16px', height: '16px' }}
               />
               <span>Section Visible</span>
             </label>
@@ -558,13 +558,13 @@ export const AdminAboutPage = () => {
           {/* Mission Card */}
           <div className="admin-card" style={{ padding: '24px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-              <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 700, color: '#0F172A' }}>Mission</h3>
+              <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 700, color: '#2C1E18' }}>Mission</h3>
               <label style={{ display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer', fontSize: '12.5px' }}>
                 <input
                   type="checkbox"
                   checked={content.mission?.isVisible !== false}
                   onChange={(e) => setContent({ ...content, mission: { ...content.mission, isVisible: e.target.checked } })}
-                  style={{ accentColor: '#2563EB' }}
+                  style={{ accentColor: '#38251E' }}
                 />
                 <span>Visible</span>
               </label>
@@ -596,13 +596,13 @@ export const AdminAboutPage = () => {
           {/* Vision Card */}
           <div className="admin-card" style={{ padding: '24px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-              <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 700, color: '#0F172A' }}>Vision</h3>
+              <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 700, color: '#2C1E18' }}>Vision</h3>
               <label style={{ display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer', fontSize: '12.5px' }}>
                 <input
                   type="checkbox"
                   checked={content.vision?.isVisible !== false}
                   onChange={(e) => setContent({ ...content, vision: { ...content.vision, isVisible: e.target.checked } })}
-                  style={{ accentColor: '#2563EB' }}
+                  style={{ accentColor: '#38251E' }}
                 />
                 <span>Visible</span>
               </label>
@@ -640,10 +640,10 @@ export const AdminAboutPage = () => {
         <div className="admin-card" style={{ padding: '24px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
             <div>
-              <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 700, color: '#0F172A' }}>
+              <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 700, color: '#2C1E18' }}>
                 Scientific Pillars &amp; Reasons to Choose ZENVORO
               </h3>
-              <p style={{ margin: '2px 0 0 0', fontSize: '12.5px', color: '#64748B' }}>
+              <p style={{ margin: '2px 0 0 0', fontSize: '12.5px', color: '#7A6356' }}>
                 Dynamic formulation pillars explaining Himalayan sourcing, bio-absorption, and clean ingredients.
               </p>
             </div>
@@ -664,17 +664,17 @@ export const AdminAboutPage = () => {
               <div
                 key={idx}
                 style={{
-                  border: '1px solid #E2E8F0',
+                  border: '1px solid #E9DDCC',
                   borderRadius: '8px',
                   padding: '16px',
-                  backgroundColor: '#F8FAFC',
+                  backgroundColor: '#FAF8F5',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '12px'
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '13px', fontWeight: 700, color: '#2563EB' }}>
+                  <span style={{ fontSize: '13px', fontWeight: 700, color: '#38251E' }}>
                     Pillar #{idx + 1}
                   </span>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -683,7 +683,7 @@ export const AdminAboutPage = () => {
                         type="checkbox"
                         checked={pillar.isEnabled !== false}
                         onChange={(e) => handleUpdatePillar(idx, 'isEnabled', e.target.checked)}
-                        style={{ accentColor: '#2563EB' }}
+                        style={{ accentColor: '#38251E' }}
                       />
                       <span>Active</span>
                     </label>
@@ -750,10 +750,10 @@ export const AdminAboutPage = () => {
         <div className="admin-card" style={{ padding: '24px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
             <div>
-              <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 700, color: '#0F172A' }}>
+              <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 700, color: '#2C1E18' }}>
                 The Verdict — Comparison Table
               </h3>
-              <p style={{ margin: '2px 0 0 0', fontSize: '12.5px', color: '#64748B' }}>
+              <p style={{ margin: '2px 0 0 0', fontSize: '12.5px', color: '#7A6356' }}>
                 Side-by-side scientific comparison highlighting ZENVORO performance vs ordinary supplements.
               </p>
             </div>
@@ -778,10 +778,10 @@ export const AdminAboutPage = () => {
                   gridTemplateColumns: '2fr 2fr 2fr auto',
                   gap: '12px',
                   alignItems: 'center',
-                  background: '#F8FAFC',
+                  background: '#FAF8F5',
                   padding: '12px 14px',
                   borderRadius: '8px',
-                  border: '1px solid #E2E8F0'
+                  border: '1px solid #E9DDCC'
                 }}
               >
                 <div>
@@ -835,7 +835,7 @@ export const AdminAboutPage = () => {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           {/* Products Section Config */}
           <div className="admin-card" style={{ padding: '24px' }}>
-            <h3 style={{ margin: '0 0 14px 0', fontSize: '16px', fontWeight: 700, color: '#0F172A' }}>
+            <h3 style={{ margin: '0 0 14px 0', fontSize: '16px', fontWeight: 700, color: '#2C1E18' }}>
               Products Showcase Header
             </h3>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '14px' }}>
@@ -863,7 +863,7 @@ export const AdminAboutPage = () => {
 
           {/* Contact Details */}
           <div className="admin-card" style={{ padding: '24px' }}>
-            <h3 style={{ margin: '0 0 14px 0', fontSize: '16px', fontWeight: 700, color: '#0F172A' }}>
+            <h3 style={{ margin: '0 0 14px 0', fontSize: '16px', fontWeight: 700, color: '#2C1E18' }}>
               Customer Concierge &amp; Laboratory Support
             </h3>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
@@ -916,10 +916,10 @@ export const AdminAboutPage = () => {
       {/* ========================================================= */}
       {activeTab === 'seo' && (
         <div className="admin-card" style={{ padding: '24px' }}>
-          <h3 style={{ margin: '0 0 6px 0', fontSize: '16px', fontWeight: 700, color: '#0F172A' }}>
+          <h3 style={{ margin: '0 0 6px 0', fontSize: '16px', fontWeight: 700, color: '#2C1E18' }}>
             Search Engine Optimization (SEO) &amp; Open Graph Tags
           </h3>
-          <p style={{ margin: '0 0 20px 0', fontSize: '12.5px', color: '#64748B' }}>
+          <p style={{ margin: '0 0 20px 0', fontSize: '12.5px', color: '#7A6356' }}>
             Configures organic Google search results, browser tab title, and WhatsApp/social sharing cards.
           </p>
 

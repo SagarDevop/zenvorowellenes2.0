@@ -629,7 +629,7 @@ export const AdminProductsPage = () => {
       <div className="admin-card" style={{ marginBottom: '20px' }}>
         <div style={{ padding: '16px 20px', display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center', justifyContent: 'space-between' }}>
           <form onSubmit={handleSearchSubmit} style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-            <span style={{ position: 'absolute', left: '12px', color: '#94A3B8' }}><Search size={15} /></span>
+            <span style={{ position: 'absolute', left: '12px', color: '#8F7565' }}><Search size={15} /></span>
             <input
               type="text"
               className="admin-search-input"
@@ -692,13 +692,13 @@ export const AdminProductsPage = () => {
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan="7" style={{ textAlign: 'center', padding: '40px', color: '#94A3B8' }}>
+                  <td colSpan="7" style={{ textAlign: 'center', padding: '40px', color: '#8F7565' }}>
                     Loading product catalogue...
                   </td>
                 </tr>
               ) : products.length === 0 ? (
                 <tr>
-                  <td colSpan="7" style={{ textAlign: 'center', padding: '40px', color: '#94A3B8' }}>
+                  <td colSpan="7" style={{ textAlign: 'center', padding: '40px', color: '#8F7565' }}>
                     No products found matching filters.
                   </td>
                 </tr>
@@ -710,11 +710,11 @@ export const AdminProductsPage = () => {
                         <img
                           src={p.image}
                           alt=""
-                          style={{ width: '40px', height: '40px', borderRadius: '8px', objectFit: 'contain', background: '#F8FAFC', border: '1px solid #E2E8F0' }}
+                          style={{ width: '40px', height: '40px', borderRadius: '8px', objectFit: 'contain', background: '#FAF8F5', border: '1px solid #E9DDCC' }}
                           onError={(e) => { e.target.src = '/favicon.svg'; }}
                         />
                         <div>
-                          <div style={{ fontWeight: 700, color: '#0F172A', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                          <div style={{ fontWeight: 700, color: '#2C1E18', display: 'flex', alignItems: 'center', gap: '6px' }}>
                             <span>{p.name}</span>
                             {p.isFestiveDeal && (
                               <span style={{
@@ -734,26 +734,26 @@ export const AdminProductsPage = () => {
                               </span>
                             )}
                           </div>
-                          <div style={{ fontSize: '11px', color: '#64748B', display: 'flex', gap: '6px', flexWrap: 'wrap', marginTop: '3px' }}>
+                          <div style={{ fontSize: '11px', color: '#7A6356', display: 'flex', gap: '6px', flexWrap: 'wrap', marginTop: '3px' }}>
                             {p.availableSizes && p.availableSizes.length > 0 ? (
                               p.availableSizes.map((s, idx) => (
                                 <span
                                   key={idx}
                                   style={{
-                                    background: (s.stockQuantity <= 0 || s.inStock === false) ? '#FEF2F2' : '#EFF6FF',
-                                    color: (s.stockQuantity <= 0 || s.inStock === false) ? '#DC2626' : '#1D4ED8',
+                                    background: (s.stockQuantity <= 0 || s.inStock === false) ? '#FEF2F2' : '#FAF3EC',
+                                    color: (s.stockQuantity <= 0 || s.inStock === false) ? '#DC2626' : '#2C1E18',
                                     padding: '1px 6px',
                                     borderRadius: '4px',
                                     fontSize: '10px',
                                     fontWeight: 700,
-                                    border: `1px solid ${(s.stockQuantity <= 0 || s.inStock === false) ? '#FECACA' : '#BFDBFE'}`
+                                    border: `1px solid ${(s.stockQuantity <= 0 || s.inStock === false) ? '#FECACA' : '#E9DDCC'}`
                                   }}
                                 >
                                   {s.size}: ₹{s.price} {(s.stockQuantity <= 0 || s.inStock === false) ? '(Out of Stock)' : `(${s.stockQuantity || 0} left)`}
                                 </span>
                               ))
                             ) : (
-                              <span style={{ background: '#F1F5F9', color: '#475569', padding: '1px 6px', borderRadius: '4px', fontSize: '10px', fontWeight: 600 }}>
+                              <span style={{ background: '#F5EFE6', color: '#5E463A', padding: '1px 6px', borderRadius: '4px', fontSize: '10px', fontWeight: 600 }}>
                                 Single Product {p.size ? `• ${p.size}` : ''}
                               </span>
                             )}
@@ -762,13 +762,13 @@ export const AdminProductsPage = () => {
                       </div>
                     </td>
                     <td>
-                      <code style={{ fontSize: '11.5px', background: '#F1F5F9', padding: '2px 6px', borderRadius: '4px', color: '#334155' }}>
+                      <code style={{ fontSize: '11.5px', background: '#F5EFE6', padding: '2px 6px', borderRadius: '4px', color: '#4A362C' }}>
                         {p.sku || `SKU-${p.id.toUpperCase()}`}
                       </code>
                     </td>
                     <td>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                        <span style={{ fontSize: '12px', fontWeight: 600, color: '#1E293B' }}>
+                        <span style={{ fontSize: '12px', fontWeight: 600, color: '#30221C' }}>
                           {getCategoryDisplayName(p.category)}
                         </span>
                         {isLegacyCategory(p.category) && (
@@ -789,10 +789,10 @@ export const AdminProductsPage = () => {
                       </div>
                     </td>
                     <td>
-                      <div style={{ fontWeight: 800, color: '#0F172A' }}>₹{p.price}</div>
+                      <div style={{ fontWeight: 800, color: '#2C1E18' }}>₹{p.price}</div>
                       {p.originalPrice > p.price && (
                         <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginTop: '2px' }}>
-                          <span style={{ fontSize: '11px', color: '#94A3B8', textDecoration: 'line-through' }}>
+                          <span style={{ fontSize: '11px', color: '#8F7565', textDecoration: 'line-through' }}>
                             ₹{p.originalPrice}
                           </span>
                           {(p.discountPercent > 0 || Math.round(((p.originalPrice - p.price) / p.originalPrice) * 100) > 0) && (
@@ -811,7 +811,7 @@ export const AdminProductsPage = () => {
                         >
                           {(p.stockQuantity || 0) <= 0 || p.inStock === false ? 'OUT OF STOCK' : `${p.stockQuantity} in stock`}
                         </span>
-                        <div style={{ fontSize: '10.5px', color: '#64748B', marginTop: '3px' }}>
+                        <div style={{ fontSize: '10.5px', color: '#7A6356', marginTop: '3px' }}>
                           Alert Threshold: {p.lowStockThreshold || 5}
                         </div>
                       </div>
@@ -894,16 +894,16 @@ export const AdminProductsPage = () => {
           <div className="admin-modal-card admin-modal-card-lg">
             <div className="admin-modal-header" style={{ padding: '18px 24px' }}>
               <div>
-                <h2 className="admin-modal-title" style={{ fontSize: '16.5px', fontWeight: 700, color: '#0F172A' }}>
+                <h2 className="admin-modal-title" style={{ fontSize: '16.5px', fontWeight: 700, color: '#2C1E18' }}>
                   {editingProduct ? `Edit Product: ${editingProduct.name}` : 'Add New Product'}
                 </h2>
-                <p style={{ margin: '3px 0 0 0', fontSize: '12px', color: '#64748B' }}>
+                <p style={{ margin: '3px 0 0 0', fontSize: '12px', color: '#7A6356' }}>
                   Configure catalog details, pricing rules, inventory variants, and specifications.
                 </p>
               </div>
               <button
                 onClick={() => setModalOpen(false)}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748B', padding: '6px', borderRadius: '6px' }}
+                style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#7A6356', padding: '6px', borderRadius: '6px' }}
                 aria-label="Close"
               >
                 <X size={18} />
@@ -916,8 +916,8 @@ export const AdminProductsPage = () => {
               alignItems: 'center',
               gap: '6px',
               padding: '0 24px',
-              borderBottom: '1px solid #E2E8F0',
-              background: '#F8FAFC'
+              borderBottom: '1px solid #E9DDCC',
+              background: '#FAF8F5'
             }}>
               <button
                 type="button"
@@ -929,8 +929,8 @@ export const AdminProductsPage = () => {
                   padding: '12px 16px',
                   background: 'none',
                   border: 'none',
-                  borderBottom: activeTab === 'general' ? '2.5px solid #2563EB' : '2.5px solid transparent',
-                  color: activeTab === 'general' ? '#1D4ED8' : '#64748B',
+                  borderBottom: activeTab === 'general' ? '2.5px solid #38251E' : '2.5px solid transparent',
+                  color: activeTab === 'general' ? '#2C1E18' : '#7A6356',
                   fontWeight: activeTab === 'general' ? 700 : 500,
                   fontSize: '13px',
                   cursor: 'pointer',
@@ -951,8 +951,8 @@ export const AdminProductsPage = () => {
                   padding: '12px 16px',
                   background: 'none',
                   border: 'none',
-                  borderBottom: activeTab === 'specs' ? '2.5px solid #2563EB' : '2.5px solid transparent',
-                  color: activeTab === 'specs' ? '#1D4ED8' : '#64748B',
+                  borderBottom: activeTab === 'specs' ? '2.5px solid #38251E' : '2.5px solid transparent',
+                  color: activeTab === 'specs' ? '#2C1E18' : '#7A6356',
                   fontWeight: activeTab === 'specs' ? 700 : 500,
                   fontSize: '13px',
                   cursor: 'pointer',
@@ -963,8 +963,8 @@ export const AdminProductsPage = () => {
                 <span>Highlights &amp; Specifications</span>
                 {(highlights.length > 0 || specifications.length > 0) && (
                   <span style={{
-                    background: activeTab === 'specs' ? '#DBEAFE' : '#E2E8F0',
-                    color: activeTab === 'specs' ? '#1D4ED8' : '#475569',
+                    background: activeTab === 'specs' ? '#EFE6D8' : '#E9DDCC',
+                    color: activeTab === 'specs' ? '#2C1E18' : '#5E463A',
                     padding: '1px 7px',
                     borderRadius: '999px',
                     fontSize: '11px',
@@ -987,9 +987,9 @@ export const AdminProductsPage = () => {
                 {activeTab === 'general' && (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
                     {/* Step 1: Basic Common Product Information */}
-                    <div style={{ background: '#F8FAFC', padding: '16px', borderRadius: '12px', border: '1px solid #E2E8F0', display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                      <div style={{ fontWeight: 800, fontSize: '14px', color: '#0F172A', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <Package size={17} color="#2563EB" />
+                    <div style={{ background: '#FAF8F5', padding: '16px', borderRadius: '12px', border: '1px solid #E9DDCC', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                      <div style={{ fontWeight: 800, fontSize: '14px', color: '#2C1E18', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <Package size={17} color="#38251E" />
                         <span>Step 1: Basic Product Information</span>
                       </div>
 
@@ -1088,14 +1088,14 @@ export const AdminProductsPage = () => {
                     </div>
 
                     {/* Step 2 & 3: Flipkart-Style Variant Management */}
-                    <div style={{ background: '#FFFFFF', padding: '16px', borderRadius: '12px', border: '1.5px solid #E2E8F0', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                    <div style={{ background: '#FFFFFF', padding: '16px', borderRadius: '12px', border: '1.5px solid #E9DDCC', display: 'flex', flexDirection: 'column', gap: '14px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
                         <div>
-                          <div style={{ fontWeight: 800, fontSize: '14.5px', color: '#0F172A', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                            <Layers size={18} color="#2563EB" />
+                          <div style={{ fontWeight: 800, fontSize: '14.5px', color: '#2C1E18', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                            <Layers size={18} color="#38251E" />
                             <span>Step 2 &amp; 3: Product Variants &amp; Pack Sizes ({variants.length})</span>
                           </div>
-                          <p style={{ fontSize: '12px', color: '#64748B', margin: '3px 0 0 0' }}>
+                          <p style={{ fontSize: '12px', color: '#7A6356', margin: '3px 0 0 0' }}>
                             Variant #1 is the default storefront variant. Add multiple pack sizes (e.g., 200 ML, 500 ML, 1 Litre, 5 Litre) with independent pricing, stock, and up to 3 images.
                           </p>
                         </div>
@@ -1112,8 +1112,8 @@ export const AdminProductsPage = () => {
                       </div>
 
                       {/* Quick 1-Click Preset Buttons */}
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', padding: '8px 12px', background: '#F8FAFC', borderRadius: '8px', border: '1px solid #E2E8F0' }}>
-                        <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569' }}>Quick Add Presets:</span>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', padding: '8px 12px', background: '#FAF8F5', borderRadius: '8px', border: '1px solid #E9DDCC' }}>
+                        <span style={{ fontSize: '11px', fontWeight: 700, color: '#5E463A' }}>Quick Add Presets:</span>
                         {['200 ML', '500 ML', '1 Litre', '2 Litre', '5 Litre'].map((preset) => (
                           <button
                             key={preset}
@@ -1124,9 +1124,9 @@ export const AdminProductsPage = () => {
                               fontWeight: 700,
                               padding: '3px 9px',
                               borderRadius: '6px',
-                              background: '#EFF6FF',
-                              color: '#1D4ED8',
-                              border: '1px solid #BFDBFE',
+                              background: '#FAF3EC',
+                              color: '#2C1E18',
+                              border: '1px solid #E9DDCC',
                               cursor: 'pointer'
                             }}
                           >
@@ -1149,23 +1149,23 @@ export const AdminProductsPage = () => {
                             key={v.id || vIdx}
                             style={{
                               background: '#FFFFFF',
-                              border: `1.5px solid ${isMain ? '#2563EB' : '#CBD5E1'}`,
+                              border: `1.5px solid ${isMain ? '#38251E' : '#D8C9B8'}`,
                               borderRadius: '12px',
                               padding: '16px',
                               display: 'flex',
                               flexDirection: 'column',
                               gap: '12px',
-                              boxShadow: isMain ? '0 2px 8px rgba(37,99,235,0.08)' : '0 1px 3px rgba(0,0,0,0.04)'
+                              boxShadow: isMain ? '0 2px 8px rgba(56, 37, 30,0.08)' : '0 1px 3px rgba(0,0,0,0.04)'
                             }}
                           >
                             {/* Card Header */}
                             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                                <span style={{ fontSize: '13px', fontWeight: 800, color: isMain ? '#1D4ED8' : '#0F172A' }}>
+                                <span style={{ fontSize: '13px', fontWeight: 800, color: isMain ? '#2C1E18' : '#2C1E18' }}>
                                   {isMain ? 'Variant #1 (Main / Default Variant)' : `Variant #${vIdx + 1}`}
                                 </span>
                                 {isMain && (
-                                  <span style={{ fontSize: '10.5px', fontWeight: 800, background: '#DBEAFE', color: '#1E40AF', padding: '2px 8px', borderRadius: '4px' }}>
+                                  <span style={{ fontSize: '10.5px', fontWeight: 800, background: '#EFE6D8', color: '#2C1E18', padding: '2px 8px', borderRadius: '4px' }}>
                                     DEFAULT STOREFRONT DISPLAY
                                   </span>
                                 )}
@@ -1248,10 +1248,10 @@ export const AdminProductsPage = () => {
                               display: 'grid',
                               gridTemplateColumns: '1fr 1fr 1.3fr',
                               gap: '12px',
-                              background: '#F8FAFC',
+                              background: '#FAF8F5',
                               padding: '12px',
                               borderRadius: '8px',
-                              border: '1px solid #E2E8F0'
+                              border: '1px solid #E9DDCC'
                             }}>
                               <div className="admin-form-group" style={{ marginBottom: 0 }}>
                                 <label className="admin-form-label" style={{ fontSize: '11px', fontWeight: 700 }}>
@@ -1286,7 +1286,7 @@ export const AdminProductsPage = () => {
                               </div>
 
                               <div className="admin-form-group" style={{ marginBottom: 0 }}>
-                                <label className="admin-form-label" style={{ fontSize: '11px', fontWeight: 800, color: '#0F172A' }}>
+                                <label className="admin-form-label" style={{ fontSize: '11px', fontWeight: 800, color: '#2C1E18' }}>
                                   Selling Price (Customer Pays ₹) *
                                 </label>
                                 <input
@@ -1315,9 +1315,9 @@ export const AdminProductsPage = () => {
                             }}>
                               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                                 <span style={{ fontWeight: 800, color: '#166534' }}>Customer Sees:</span>
-                                <span style={{ fontWeight: 800, color: '#0F172A', fontSize: '13.5px' }}>₹{selling || 0}</span>
+                                <span style={{ fontWeight: 800, color: '#2C1E18', fontSize: '13.5px' }}>₹{selling || 0}</span>
                                 {mrp > selling && (
-                                  <span style={{ color: '#94A3B8', textDecoration: 'line-through' }}>₹{mrp}</span>
+                                  <span style={{ color: '#8F7565', textDecoration: 'line-through' }}>₹{mrp}</span>
                                 )}
                                 {discount > 0 && (
                                   <span style={{ fontWeight: 800, color: '#16A34A' }}>{discount}% off</span>
@@ -1331,12 +1331,12 @@ export const AdminProductsPage = () => {
                             </div>
 
                             {/* Row 3: Product Images for this variant (Max 3 Images: Slot 1 Required, 2 & 3 Optional) */}
-                            <div style={{ background: '#F8FAFC', padding: '12px', borderRadius: '8px', border: '1px solid #E2E8F0' }}>
+                            <div style={{ background: '#FAF8F5', padding: '12px', borderRadius: '8px', border: '1px solid #E9DDCC' }}>
                               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-                                <label className="admin-form-label" style={{ fontSize: '11.5px', fontWeight: 800, margin: 0, color: '#0F172A' }}>
+                                <label className="admin-form-label" style={{ fontSize: '11.5px', fontWeight: 800, margin: 0, color: '#2C1E18' }}>
                                   Images for {v.size || `Variant #${vIdx + 1}`} (Up to 3 Images)
                                 </label>
-                                <span style={{ fontSize: '10.5px', color: '#64748B' }}>
+                                <span style={{ fontSize: '10.5px', color: '#7A6356' }}>
                                   Slot 1 is required • Slots 2 &amp; 3 optional
                                 </span>
                               </div>
@@ -1353,9 +1353,9 @@ export const AdminProductsPage = () => {
                                     <div
                                       key={slotIdx}
                                       style={{
-                                        border: `1.5px solid ${isSlotReq ? (imgVal ? '#2563EB' : '#EF4444') : (imgVal ? '#10B981' : '#CBD5E1')}`,
+                                        border: `1.5px solid ${isSlotReq ? (imgVal ? '#38251E' : '#EF4444') : (imgVal ? '#10B981' : '#D8C9B8')}`,
                                         borderRadius: '8px',
-                                        background: isDragging ? '#EFF6FF' : '#FFFFFF',
+                                        background: isDragging ? '#FAF3EC' : '#FFFFFF',
                                         padding: '8px',
                                         display: 'flex',
                                         flexDirection: 'column',
@@ -1376,8 +1376,8 @@ export const AdminProductsPage = () => {
                                           fontWeight: 800,
                                           padding: '1px 5px',
                                           borderRadius: '3px',
-                                          background: isSlotReq ? '#DBEAFE' : '#F1F5F9',
-                                          color: isSlotReq ? '#1D4ED8' : '#475569'
+                                          background: isSlotReq ? '#EFE6D8' : '#F5EFE6',
+                                          color: isSlotReq ? '#2C1E18' : '#5E463A'
                                         }}>
                                           {slotLabel}
                                         </span>
@@ -1397,8 +1397,8 @@ export const AdminProductsPage = () => {
                                         style={{
                                           height: '95px',
                                           borderRadius: '6px',
-                                          border: `1px dashed ${isDragging ? '#2563EB' : '#CBD5E1'}`,
-                                          background: imgVal ? '#FFFFFF' : '#F8FAFC',
+                                          border: `1px dashed ${isDragging ? '#38251E' : '#D8C9B8'}`,
+                                          background: imgVal ? '#FFFFFF' : '#FAF8F5',
                                           display: 'flex',
                                           flexDirection: 'column',
                                           alignItems: 'center',
@@ -1410,8 +1410,8 @@ export const AdminProductsPage = () => {
                                       >
                                         {isUploading ? (
                                           <div style={{ textAlign: 'center', padding: '6px' }}>
-                                            <RefreshCw size={18} className="animate-spin" color="#2563EB" />
-                                            <div style={{ fontSize: '10px', color: '#2563EB', fontWeight: 700, marginTop: '2px' }}>Uploading...</div>
+                                            <RefreshCw size={18} className="animate-spin" color="#38251E" />
+                                            <div style={{ fontSize: '10px', color: '#38251E', fontWeight: 700, marginTop: '2px' }}>Uploading...</div>
                                           </div>
                                         ) : imgVal ? (
                                           <img
@@ -1422,8 +1422,8 @@ export const AdminProductsPage = () => {
                                           />
                                         ) : (
                                           <div style={{ textAlign: 'center', padding: '6px' }}>
-                                            <Upload size={18} color="#94A3B8" />
-                                            <div style={{ fontSize: '10.5px', color: '#64748B', fontWeight: 600, marginTop: '2px' }}>Upload / Drop</div>
+                                            <Upload size={18} color="#8F7565" />
+                                            <div style={{ fontSize: '10.5px', color: '#7A6356', fontWeight: 600, marginTop: '2px' }}>Upload / Drop</div>
                                           </div>
                                         )}
                                         <input
@@ -1461,18 +1461,18 @@ export const AdminProductsPage = () => {
                     <div style={{
                       padding: '16px',
                       borderRadius: '12px',
-                      background: '#F8FAFC',
-                      border: '1px solid #E2E8F0',
+                      background: '#FAF8F5',
+                      border: '1px solid #E9DDCC',
                       display: 'flex',
                       flexDirection: 'column',
                       gap: '12px'
                     }}>
                       <div>
-                        <div style={{ fontWeight: 800, fontSize: '13.5px', color: '#0F172A', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                          <ExternalLink size={16} color="#2563EB" />
+                        <div style={{ fontWeight: 800, fontSize: '13.5px', color: '#2C1E18', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                          <ExternalLink size={16} color="#38251E" />
                           <span>External Marketplace Purchase Links (Optional)</span>
                         </div>
-                        <p style={{ fontSize: '11.5px', color: '#64748B', margin: '2px 0 0 0' }}>
+                        <p style={{ fontSize: '11.5px', color: '#7A6356', margin: '2px 0 0 0' }}>
                           Configure official product URLs for external marketplaces. When set, official &ldquo;Buy on Flipkart/Amazon/Meesho&rdquo; buttons appear on the customer product page. Leave blank to hide.
                         </p>
                       </div>
@@ -1480,7 +1480,7 @@ export const AdminProductsPage = () => {
                       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '12px' }}>
                         <div>
                           <label className="admin-form-label" style={{ fontSize: '11.5px', fontWeight: 700, marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                            <span style={{ color: '#1C8E8F', fontWeight: 800 }}>Flipkart</span> Product URL
+                            <span style={{ color: '#38251E', fontWeight: 800 }}>Flipkart</span> Product URL
                           </label>
                           <input
                             type="url"
@@ -1547,11 +1547,11 @@ export const AdminProductsPage = () => {
                 <div style={{
                   padding: '14px 16px',
                   borderRadius: '10px',
-                  background: isFestiveDeal ? '#FFFBEB' : '#F8FAFC',
-                  border: `1px solid ${isFestiveDeal ? '#FCD34D' : '#E2E8F0'}`,
+                  background: isFestiveDeal ? '#FFFBEB' : '#FAF8F5',
+                  border: `1px solid ${isFestiveDeal ? '#FCD34D' : '#E9DDCC'}`,
                   transition: 'all 0.2s ease'
                 }}>
-                  <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', fontWeight: 700, fontSize: '13px', color: '#1E293B' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', fontWeight: 700, fontSize: '13px', color: '#30221C' }}>
                     <input
                       type="checkbox"
                       checked={isFestiveDeal}
@@ -1563,7 +1563,7 @@ export const AdminProductsPage = () => {
                       <span>Promotional &amp; Festive Banner Placement</span>
                     </div>
                   </label>
-                  <p style={{ fontSize: '11.5px', color: '#64748B', margin: '4px 0 0 27px' }}>
+                  <p style={{ fontSize: '11.5px', color: '#7A6356', margin: '4px 0 0 27px' }}>
                     When checked, this product will appear inside promotional sale cards and festive deal sections on the storefront.
                   </p>
                   {isFestiveDeal && (
@@ -1589,11 +1589,11 @@ export const AdminProductsPage = () => {
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   padding: '12px 14px',
-                  background: '#F1F5F9',
+                  background: '#F5EFE6',
                   borderRadius: '8px',
-                  border: '1px solid #E2E8F0'
+                  border: '1px solid #E9DDCC'
                 }}>
-                  <div style={{ fontSize: '12px', color: '#475569' }}>
+                  <div style={{ fontSize: '12px', color: '#5E463A' }}>
                     Want to add bullet points or technical specs for this product?
                   </div>
                   <button
@@ -1615,18 +1615,18 @@ export const AdminProductsPage = () => {
                 <div style={{
                   padding: '12px 16px',
                   borderRadius: '8px',
-                  background: '#EFF6FF',
-                  border: '1px solid #BFDBFE',
+                  background: '#FAF3EC',
+                  border: '1px solid #E9DDCC',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '12px'
                 }}>
-                  <ListChecks size={20} style={{ color: '#2563EB', flexShrink: 0 }} />
+                  <ListChecks size={20} style={{ color: '#38251E', flexShrink: 0 }} />
                   <div>
-                    <div style={{ fontWeight: 700, fontSize: '12.5px', color: '#1E40AF' }}>
+                    <div style={{ fontWeight: 700, fontSize: '12.5px', color: '#2C1E18' }}>
                       Product Detail Page (PDP) Content
                     </div>
-                    <div style={{ fontSize: '11.5px', color: '#3B82F6', marginTop: '1px' }}>
+                    <div style={{ fontSize: '11.5px', color: '#654332', marginTop: '1px' }}>
                       Bullet points appear under the product title on storefront. Technical specs display in the specification table.
                     </div>
                   </div>
@@ -1636,11 +1636,11 @@ export const AdminProductsPage = () => {
                 <div className="admin-meta-box">
                   <div className="admin-meta-header">
                     <div>
-                      <div style={{ fontWeight: 700, fontSize: '13.5px', color: '#0F172A', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <div style={{ fontWeight: 700, fontSize: '13.5px', color: '#2C1E18', display: 'flex', alignItems: 'center', gap: '6px' }}>
                         <CheckCircle2 size={16} style={{ color: '#10B981' }} />
                         <span>Product Highlights ({highlights.length} Points)</span>
                       </div>
-                      <p style={{ fontSize: '11.5px', color: '#64748B', margin: '2px 0 0 0' }}>
+                      <p style={{ fontSize: '11.5px', color: '#7A6356', margin: '2px 0 0 0' }}>
                         Key feature bullet points shown with stylish checkmarks on the product page.
                       </p>
                     </div>
@@ -1658,12 +1658,12 @@ export const AdminProductsPage = () => {
                   {highlights.length === 0 ? (
                     <div style={{
                       padding: '24px 16px',
-                      background: '#F8FAFC',
-                      border: '1px dashed #CBD5E1',
+                      background: '#FAF8F5',
+                      border: '1px dashed #D8C9B8',
                       borderRadius: '8px',
                       textAlign: 'center'
                     }}>
-                      <p style={{ fontSize: '12.5px', color: '#64748B', margin: '0 0 8px 0' }}>
+                      <p style={{ fontSize: '12.5px', color: '#7A6356', margin: '0 0 8px 0' }}>
                         No highlights added yet. Click &ldquo;+ Add Point&rdquo; to add feature bullet points.
                       </p>
                       <button
@@ -1706,11 +1706,11 @@ export const AdminProductsPage = () => {
                 <div className="admin-meta-box">
                   <div className="admin-meta-header">
                     <div>
-                      <div style={{ fontWeight: 700, fontSize: '13.5px', color: '#0F172A', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                        <Sliders size={16} style={{ color: '#2563EB' }} />
+                      <div style={{ fontWeight: 700, fontSize: '13.5px', color: '#2C1E18', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                        <Sliders size={16} style={{ color: '#38251E' }} />
                         <span>Technical Specifications ({specifications.length} Attributes)</span>
                       </div>
-                      <p style={{ fontSize: '11.5px', color: '#64748B', margin: '2px 0 0 0' }}>
+                      <p style={{ fontSize: '11.5px', color: '#7A6356', margin: '2px 0 0 0' }}>
                         Two-column technical specification table (Attribute &amp; Value).
                       </p>
                     </div>
@@ -1728,12 +1728,12 @@ export const AdminProductsPage = () => {
                   {specifications.length === 0 ? (
                     <div style={{
                       padding: '24px 16px',
-                      background: '#F8FAFC',
-                      border: '1px dashed #CBD5E1',
+                      background: '#FAF8F5',
+                      border: '1px dashed #D8C9B8',
                       borderRadius: '8px',
                       textAlign: 'center'
                     }}>
-                      <p style={{ fontSize: '12.5px', color: '#64748B', margin: '0 0 8px 0' }}>
+                      <p style={{ fontSize: '12.5px', color: '#7A6356', margin: '0 0 8px 0' }}>
                         No specifications added yet. Click &ldquo;+ Add Attribute&rdquo; to add technical specs.
                       </p>
                       <button
@@ -1784,7 +1784,7 @@ export const AdminProductsPage = () => {
 
           <div className="admin-modal-footer">
             <div style={{ marginRight: 'auto', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ fontSize: '12px', color: '#64748B', fontWeight: 500 }}>
+              <span style={{ fontSize: '12px', color: '#7A6356', fontWeight: 500 }}>
                 {activeTab === 'general' ? 'Tab 1: General & Pricing' : 'Tab 2: Highlights & Specifications'}
               </span>
             </div>
