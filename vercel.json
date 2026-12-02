@@ -36,7 +36,7 @@
     },
     {
       "source": "/api/v1/seo/merchant-feed",
-      "destination": "https://asmshine.onrender.com/api/v1/seo/merchant-feed"
+      "destination": "https://zenvorowellenes2-0.onrender.com/api/v1/seo/merchant-feed"
     },
     {
       "source": "/(.*)",

@@ -8,7 +8,7 @@ const getApiBase = () => {
   }
   // In production (e.g. Vercel deployment), fallback to live Render backend
   if (typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
-    return 'https://zenvoro.onrender.com';
+    return 'https://zenvorowellenes2-0.onrender.com';
   }
   return '';
 };
